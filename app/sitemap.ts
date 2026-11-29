@@ -1,11 +1,14 @@
 import type { MetadataRoute } from 'next';
+import { getNewsArchivePageCount, getNewsPosts, newsArchivePath } from '../content/news';
+import { SITE_URL } from '../lib/metadata';
 
 export const dynamic = 'force-static';
 
 const LAST_MODIFIED = '2026-11-27';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://dronepath.dev';
+  const baseUrl = SITE_URL;
+  const newsPosts = getNewsPosts();
 
   return [
     {
@@ -52,5 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [`${baseUrl}/images/app-archive-workspace.jpg`],
     },
+    { url: `${baseUrl}/news/` },
+    ...newsPosts.map((post) => ({
+      url: `${baseUrl}/news/${post.slug}/`,
+    })),
+    ...Array.from({ length: getNewsArchivePageCount(newsPosts.length) }, (_, index) => ({
+      url: `${baseUrl}${newsArchivePath(index + 1)}`,
+    })),
   ];
 }

@@ -5,6 +5,7 @@ const LLMS_FULL_TXT = `# Drone Path — Full Documentation Summary
 > Local-first flight-path map overlays, spatial SQLite archive, and stdio Model Context Protocol (MCP) server for DJI drone recordings. MIT-licensed open-source software by Manuel Warum.
 
 Website: https://dronepath.dev/
+News: https://dronepath.dev/news/
 Repository: https://github.com/MrManny/drone-path
 Releases: https://github.com/MrManny/drone-path/releases
 Full CLI Manual: https://github.com/MrManny/drone-path/blob/main/docs/user/cli.md

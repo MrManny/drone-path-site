@@ -43,6 +43,9 @@ export function SiteFooter() {
           <h2 className="footer-heading">Project</h2>
           <ul className="footer-links">
             <li>
+              <Link href="/news/">News</Link>
+            </li>
+            <li>
               <a
                 href="https://github.com/MrManny/drone-path"
                 target="_blank"

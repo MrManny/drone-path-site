@@ -20,7 +20,7 @@ export const DEFAULT_OG_IMAGE: OgImageSpec = {
 interface PageMetadataOptions {
   title?: string;
   description: string;
-  path: '/' | '/desktop/' | '/cli/' | '/mcp/';
+  path: '/' | '/desktop/' | '/cli/' | '/mcp/' | '/news/' | `/news/${string}/`;
   ogTitle?: string;
   ogDescription?: string;
   twitterTitle?: string;

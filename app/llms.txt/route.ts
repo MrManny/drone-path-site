@@ -16,6 +16,7 @@ Drone Path decodes embedded DJI CAM meta (DVTM protobuf) and \`.SRT\` sidecar te
 - [Desktop app](https://dronepath.dev/desktop/): Electron app for Windows (NSIS / portable) and Linux (AppImage) featuring the Archive workspace (watched folders, multi-flight map, "What filmed here?", shot filters, combined exports) and synchronized Review workspace (split/PiP playback, In–Out loops, live map appearance preview, video/track export).
 - [CLI & spatial archive](https://dronepath.dev/cli/): Command-line reference for Windows, Linux, and macOS (Node.js 24 or 26) covering batch map rendering, track exports, keyframe extraction with \`--sharpness\`, clip-wide sharpness timelines, and the \`node:sqlite\` spatial archive.
 - [MCP server](https://dronepath.dev/mcp/): Root-confined stdio JSON-RPC 2.0 Model Context Protocol server exposing 11 structured tools for AI agents (Claude Desktop, Cursor, and other MCP hosts).
+- [News](https://dronepath.dev/news/): Drone Path release highlights and development notes.
 
 ## Machine-Readable & Source Links
 
