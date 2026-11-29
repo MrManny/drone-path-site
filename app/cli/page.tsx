@@ -175,55 +175,58 @@ export default function CliPage() {
             <TerminalDemo label="CLI render examples" examples={renderExamples} />
           </div>
 
-          <div className="table-scroll" role="region" aria-label="Common CLI render options" tabIndex={0}>
-            <table className="spec-table">
-              <caption>Selected CLI flags and defaults (run npx drone-path --help for all options)</caption>
-              <thead>
-                <tr>
-                  <th scope="col">CLI flag</th>
-                  <th scope="col">Default</th>
-                  <th scope="col">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><code>--out-dir</code>, <code>--out-suffix</code></th>
-                  <td><code>out</code>, <code>_map</code></td>
-                  <td>Output directory and filename suffix (<span className="inline-code">&lt;basename&gt;_map.mp4</span>)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>--width</code>, <code>--height</code></th>
-                  <td><code>768</code> × <code>768</code></td>
-                  <td>Output canvas dimensions in pixels (rounded down to even)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>--style</code>, <code>--trail-color</code></th>
-                  <td><code>satellite</code></td>
-                  <td>Map tiles (<span className="inline-code">satellite</span> or <span className="inline-code">topo</span>) and RGB/RGBA hex trail color</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>--view</code>, <code>--zoom</code>, <code>--zoom-out</code></th>
-                  <td><code>follow</code>, <code>0</code>, <code>1</code></td>
-                  <td>Camera mode (<span className="inline-code">follow</span> or <span className="inline-code">overview</span>), fixed zoom (<span className="inline-code">0</span> = auto-fit), and pull-back</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>--hud</code></th>
-                  <td><code>heading</code></td>
-                  <td>Comma-separated HUD chips (<span className="inline-code">heading,alt,speed</span>) or <span className="inline-code">none</span></td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>--codec</code>, <code>--quality</code>, <code>--preset</code></th>
-                  <td><code>h264</code>, <code>high</code>, <code>medium</code></td>
-                  <td>Encoder (<span className="inline-code">h264</span>/<span className="inline-code">h265</span>), quality (<span className="inline-code">near-lossless</span> to <span className="inline-code">low</span>), and speed</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>--track-out &lt;file&gt;</code></th>
-                  <td>—</td>
-                  <td>Write a flight track alongside the render (<span className="inline-code">.gpx</span>, <span className="inline-code">.geojson</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.json</span>)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <details className="table-disclosure">
+            <summary>Common CLI render options</summary>
+            <div className="table-scroll" role="region" aria-label="Common CLI render options" tabIndex={0}>
+              <table className="spec-table">
+                <caption>Selected CLI flags and defaults (run npx drone-path --help for all options)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">CLI flag</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>--out-dir</code>, <code>--out-suffix</code></th>
+                    <td><code>out</code>, <code>_map</code></td>
+                    <td>Output directory and filename suffix (<span className="inline-code">&lt;basename&gt;_map.mp4</span>)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--width</code>, <code>--height</code></th>
+                    <td><code>768</code> × <code>768</code></td>
+                    <td>Output canvas dimensions in pixels (rounded down to even)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--style</code>, <code>--trail-color</code></th>
+                    <td><code>satellite</code></td>
+                    <td>Map tiles (<span className="inline-code">satellite</span> or <span className="inline-code">topo</span>) and RGB/RGBA hex trail color</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--view</code>, <code>--zoom</code>, <code>--zoom-out</code></th>
+                    <td><code>follow</code>, <code>0</code>, <code>1</code></td>
+                    <td>Camera mode (<span className="inline-code">follow</span> or <span className="inline-code">overview</span>), fixed zoom (<span className="inline-code">0</span> = auto-fit), and pull-back</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--hud</code></th>
+                    <td><code>heading</code></td>
+                    <td>Comma-separated HUD chips (<span className="inline-code">heading,alt,speed</span>) or <span className="inline-code">none</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--codec</code>, <code>--quality</code>, <code>--preset</code></th>
+                    <td><code>h264</code>, <code>high</code>, <code>medium</code></td>
+                    <td>Encoder (<span className="inline-code">h264</span>/<span className="inline-code">h265</span>), quality (<span className="inline-code">near-lossless</span> to <span className="inline-code">low</span>), and speed</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>--track-out &lt;file&gt;</code></th>
+                    <td>—</td>
+                    <td>Write a flight track alongside the render (<span className="inline-code">.gpx</span>, <span className="inline-code">.geojson</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.json</span>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </section>
 

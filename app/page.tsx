@@ -106,7 +106,7 @@ export default function HomePage() {
               Free, open-source flight-path map overlays for DJI drone videos.
             </h1>
             <p className="hero-lead">
-              Drone Path extracts the GPS telemetry embedded in your DJI videos (or their .SRT files), tested with DJI Neo 2 footage, and renders a 2D flight-path map overlay at the exact frame rate and frame count of the source recording. Browse watched folders in the Desktop Archive, export GPX, KML, or GeoJSON tracks, score shot sharpness, or connect AI assistants over MCP. MIT-licensed and runs entirely on your computer.
+              Turn GPS data from your DJI videos or .SRT files into map overlays that stay in sync with your footage. Find past flights in the Desktop Archive and export their tracks. All processing happens on your computer.
             </p>
             <div className="cta-row">
               <a
@@ -163,16 +163,16 @@ export default function HomePage() {
       <section className="section section-alt" aria-labelledby="desktop-archive-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Desktop Archive</p>
+            <p className="section-kicker">Desktop Archive App (Windows, Linux)</p>
             <h2 id="desktop-archive-heading">Browse every flight on one map and jump straight to the shot</h2>
             <p>
-              Turn local folders or external drives into a visual, searchable flight library—sharing the same local SQLite index as the CLI and MCP server.
+              Turn local folders or external drives into a visual, searchable flight library.
             </p>
           </div>
 
           <div className="split-block">
             <div className="split-copy">
-              <h3>Multi-flight map &amp; &ldquo;What filmed here?&rdquo; search</h3>
+              <h3>Multi-flight map</h3>
               <p>
                 Add watched folders and explore grouped flights on a fast Canvas map with automatic zoom clustering, lazy poster thumbnails, and offline drive tracking.
               </p>
@@ -210,7 +210,7 @@ export default function HomePage() {
             <p className="section-kicker">Telemetry extraction</p>
             <h2 id="telemetry-heading">Extract GPS telemetry straight from DJI videos</h2>
             <p>
-              Drone Path decodes GPS position, altitude, drone and gimbal orientation, and camera settings straight from your recordings without inventing timestamps or interpolating over telemetry dropouts.
+              Drone Path decodes GPS position, altitude, drone and gimbal orientation, and camera settings straight from your recordings without inventing timestamps or interpolating over telemetry dropouts. Tested with DJI Neo 2 footage.
             </p>
           </div>
 
@@ -236,9 +236,9 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Map rendering</p>
-            <h2 id="outputs-heading">Frame-accurate map overlays ready for your timeline</h2>
+            <h2 id="outputs-heading">Seen from above</h2>
             <p>
-              Every exported map video matches the source recording&apos;s exact frame count and frame rate so overlays drop straight onto a second video track without drift.
+              Render your flight path from telemetry over Esri satellite imagery or OpenTopoMap terrain. Export the result as a map video for your edit.
             </p>
           </div>
 
@@ -253,7 +253,7 @@ export default function HomePage() {
                 />
               </div>
               <figcaption className="media-caption">
-                Default satellite output: Esri World Imagery map, growing flight trail, and heading arrow.
+                Esri satellite map
               </figcaption>
             </figure>
 
@@ -267,7 +267,7 @@ export default function HomePage() {
                 />
               </div>
               <figcaption className="media-caption">
-                Topographic style: OpenTopoMap contours with live telemetry chips.
+                OpenTopoMap map
               </figcaption>
             </figure>
           </div>

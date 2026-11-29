@@ -46,10 +46,10 @@ export function FaqSection({
           <h2 id={id}>{heading}</h2>
         </div>
 
-        <div className="card-grid-2">
+        <div className="faq-grid">
           {items.map(({ question, answer }) => (
-            <article className="card" key={question}>
-              <h3>{question}</h3>
+            <article className="faq-item" key={question}>
+              <h3><span className="faq-prefix" aria-hidden="true">Q:</span> {question}</h3>
               <p>{answer}</p>
             </article>
           ))}

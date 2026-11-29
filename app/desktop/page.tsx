@@ -106,7 +106,7 @@ export default function DesktopPage() {
             <p className="section-kicker">Archive workspace · New in v1.2.0</p>
             <h2 id="archive-heading">Search every flight on one map and jump straight to the shot</h2>
             <p>
-              Choose <strong>File → Open folder…</strong> to index recordings into the shared SQLite archive. Once watched folders are configured, Drone Path opens straight into Archive mode with an <strong>Archive | Review</strong> tab strip in the header.
+              Bring footage from local folders and external drives into one searchable library. Browse flights by location and go straight from a spot on the map to the moment you filmed it.
             </p>
           </div>
 
@@ -131,7 +131,7 @@ export default function DesktopPage() {
                 Explore grouped flights on a Satellite or Topographic Canvas map that clusters clips at wide zoom and reveals higher-detail tracks as you zoom in, then click any spot or track to jump into Review.
               </p>
               <ul className="feature-list">
-                <li><strong>Point-in-view search:</strong> Matches embedded DVTM camera footprints (<strong>Camera view</strong>, <span className="inline-code">0 m</span>) and nearby tracks; click any online result to open <strong>Review</strong> at that exact second.</li>
+                <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available.</li>
                 <li><strong>Rich filtering:</strong> Filter by date range, watched folder, flight, minimum distance, map viewport (<strong>Only in map view</strong>), kinematic shot type, or smoothness score.</li>
                 <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction.</li>
               </ul>
@@ -181,11 +181,11 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Full-frame footage with corner map overlay</h3>
               <p>
-                Press <kbd className="kbd">P</kbd> or choose <strong>View → Picture in picture</strong> to collapse the map into a compact corner card over your drone footage. Play, pause, and scrubbing drive both panes from the same timeline so the footage and map never drift apart.
+                Keep your footage front and center with a live flight map tucked into the corner. The map stays in sync as you play or scrub through the clip.
               </p>
               <ul className="feature-list">
-                <li><strong>Compact readout strip:</strong> Displays live Speed, Altitude, and the Zoom stepper (<span className="inline-code">auto-fit</span> or pinned levels <span className="inline-code">2</span>–<span className="inline-code">19</span>).</li>
-                <li><strong>Compact window support:</strong> Every workspace and dialog fits cleanly down to <span className="inline-code">1024×600</span>.</li>
+                <li><strong>Compact readout strip:</strong> See live speed and altitude alongside the map zoom control.</li>
+                <li><strong>Compact window support:</strong> Workspaces and dialogs fit comfortably in smaller windows.</li>
                 <li><strong>Bundled FFmpeg:</strong> Ships with FFmpeg and FFprobe; video export uses system Google Chrome or Microsoft Edge.</li>
               </ul>
             </div>
@@ -200,7 +200,7 @@ export default function DesktopPage() {
                 />
               </div>
               <figcaption className="media-caption">
-                Picture-in-Picture layout (<kbd className="kbd">P</kbd>): full-frame recording with live corner map card.
+                Picture-in-Picture keeps the live map in the corner of the footage.
               </figcaption>
             </figure>
           </div>
@@ -223,7 +223,7 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Mark In–Out passages for looping and export</h3>
               <p>
-                Press <kbd className="kbd">I</kbd> to set an in point and <kbd className="kbd">O</kbd> to set an out point—or drag the handles directly on the filmstrip. A single point marks a passage to the end or from the start of the clip.
+                Use the filmstrip to mark the exact passage you want. You can select a range within the clip or mark just the start or end of a passage.
               </p>
               <p>
                 Marked passages repeat automatically during review and carry straight into both <strong>Export video…</strong> and <strong>Export telemetry…</strong>, so you only render or save the exact segment you need.
@@ -285,71 +285,73 @@ export default function DesktopPage() {
             </p>
           </div>
 
-          <div className="table-scroll" role="region" aria-label="Desktop app keyboard shortcuts" tabIndex={0}>
-            <table className="spec-table">
-              <caption>Archive, Review player, and menu bar keyboard shortcuts</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Keys</th>
-                  <th scope="col">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Space</kbd> / <kbd className="kbd">K</kbd></th>
-                  <td>Play or pause playback</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">1</kbd> <kbd className="kbd">2</kbd> <kbd className="kbd">3</kbd> <kbd className="kbd">4</kbd></th>
-                  <td>Set playback speed to 1x, 2x, 3x, or 4x</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd></th>
-                  <td>Step backward or forward one frame</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Shift+Left</kbd> / <kbd className="kbd">Shift+Right</kbd></th>
-                  <td>Jump backward or forward one second</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
-                  <td>Jump to the start or end of the recording</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">I</kbd> / <kbd className="kbd">O</kbd></th>
-                  <td>Set the in point or out point</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Esc</kbd></th>
-                  <td>Close an open menu or dialog, or clear in and out points</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">P</kbd></th>
-                  <td>Toggle Picture-in-Picture corner map overlay</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">+</kbd> / <kbd className="kbd">-</kbd></th>
-                  <td>Step map zoom in or out one level (levels 2 to 19)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Ctrl+O</kbd></th>
-                  <td>Open a drone recording (works even in empty workspace or while typing)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Alt</kbd>, <kbd className="kbd">Alt+F</kbd>, <kbd className="kbd">Alt+V</kbd>, <kbd className="kbd">Alt+H</kbd></th>
-                  <td>Open the menu bar or jump directly to File, View, or Help</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Up</kbd> / <kbd className="kbd">Down</kbd>, <kbd className="kbd">Enter</kbd></th>
-                  <td>Move through recordings in the Archive clip list and open the selected online clip in Review</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd>, <kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
-                  <td>Switch between the Archive and Review workspace tabs when the header tab strip is focused</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <details className="table-disclosure">
+            <summary id="desktop-shortcuts-summary">Keyboard shortcuts</summary>
+            <div className="table-scroll" role="region" aria-label="Desktop app keyboard shortcuts" tabIndex={0}>
+              <table className="spec-table" aria-labelledby="desktop-shortcuts-summary">
+                <thead>
+                  <tr>
+                    <th scope="col">Keys</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Space</kbd> / <kbd className="kbd">K</kbd></th>
+                    <td>Play or pause playback</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">1</kbd> <kbd className="kbd">2</kbd> <kbd className="kbd">3</kbd> <kbd className="kbd">4</kbd></th>
+                    <td>Set playback speed to 1x, 2x, 3x, or 4x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd></th>
+                    <td>Step backward or forward one frame</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Shift+Left</kbd> / <kbd className="kbd">Shift+Right</kbd></th>
+                    <td>Jump backward or forward one second</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
+                    <td>Jump to the start or end of the recording</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">I</kbd> / <kbd className="kbd">O</kbd></th>
+                    <td>Set the in point or out point</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Esc</kbd></th>
+                    <td>Close an open menu or dialog, or clear in and out points</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">P</kbd></th>
+                    <td>Toggle Picture-in-Picture corner map overlay</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">+</kbd> / <kbd className="kbd">-</kbd></th>
+                    <td>Step map zoom in or out one level (levels 2 to 19)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Ctrl+O</kbd></th>
+                    <td>Open a drone recording (works even in empty workspace or while typing)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Alt</kbd>, <kbd className="kbd">Alt+F</kbd>, <kbd className="kbd">Alt+V</kbd>, <kbd className="kbd">Alt+H</kbd></th>
+                    <td>Open the menu bar or jump directly to File, View, or Help</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Up</kbd> / <kbd className="kbd">Down</kbd>, <kbd className="kbd">Enter</kbd></th>
+                    <td>Move through recordings in the Archive clip list and open the selected online clip in Review</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd>, <kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
+                    <td>Switch between the Archive and Review workspace tabs when the header tab strip is focused</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </section>
 
