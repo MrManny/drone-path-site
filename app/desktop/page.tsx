@@ -63,7 +63,7 @@ export default function DesktopPage() {
               Free DJI flight archive &amp; synchronized telemetry overlay app.
             </h1>
             <p className="hero-lead">
-              The free, open-source Drone Path desktop app for Windows and Linux pairs the new <strong>Archive</strong> workspace with a frame-accurate <strong>Review</strong> player. Watch footage folders on a multi-flight map, find clips with &ldquo;What filmed here?&rdquo;, then jump straight into Review to scrub beside a live map, mark In–Out passages, and export overlay videos or GPX, KML, and GeoJSON tracks.
+              The free, open-source Drone Path desktop app for Windows and Linux pairs the new <strong>Archive</strong> workspace with a frame-accurate <strong>Review</strong> player. Watch footage folders on a multi-flight map, find clips with &ldquo;What filmed here?&rdquo;, then jump straight into Review to scrub beside a live map and export overlay videos or GPX, KML, and GeoJSON tracks.
             </p>
             <div className="cta-row">
               <a
@@ -177,7 +177,7 @@ export default function DesktopPage() {
             </div>
           </div>
 
-          <div className="split-block" style={{ marginBottom: '40px' }}>
+          <div className="split-block">
             <div className="split-copy">
               <h3>Full-frame footage with corner map overlay</h3>
               <p>
@@ -204,32 +204,6 @@ export default function DesktopPage() {
               </figcaption>
             </figure>
           </div>
-
-          <div className="split-block split-block-reverse">
-            <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/app-loop-points.jpg"
-                  alt="Filmstrip timeline showing marked In and Out loop handles in warm cream highlighting a passage of the flight"
-                  width={1440}
-                  height={900}
-                />
-              </div>
-              <figcaption className="media-caption">
-                In and Out points marked on the filmstrip timeline; the selected passage plays on repeat and pre-selects the export range.
-              </figcaption>
-            </figure>
-
-            <div className="split-copy">
-              <h3>Mark In–Out passages for looping and export</h3>
-              <p>
-                Use the filmstrip to mark the exact passage you want. You can select a range within the clip or mark just the start or end of a passage.
-              </p>
-              <p>
-                Marked passages repeat automatically during review and carry straight into both <strong>Export video…</strong> and <strong>Export telemetry…</strong>, so you only render or save the exact segment you need.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -239,7 +213,7 @@ export default function DesktopPage() {
             <p className="section-kicker">Customization</p>
             <h2 id="appearance-heading">Live map appearance and deterministic export</h2>
             <p>
-              Tune map styles, camera behavior, HUD readouts, and easing beside a live 16:9 export preview before encoding.
+              Tune map styles, camera behavior, and HUD readouts beside a live 16:9 export preview before encoding.
             </p>
           </div>
 
@@ -248,13 +222,13 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-review-map-appearance.jpg"
-                  alt="Map appearance dialog showing a live 16:9 preview beside grouped controls for Satellite or Topographic style, trail color swatches, camera mode, HUD chips, and intro/outro duration"
+                  alt="Map appearance dialog showing a live 16:9 preview beside grouped controls for Satellite or Topographic style, trail color swatches, camera mode, and HUD chips"
                   width={1584}
                   height={911}
                 />
               </div>
               <figcaption className="media-caption">
-                <strong>View → Map appearance…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips, and set intro/outro camera easing.
+                <strong>View → Map appearance…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, and select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips.
               </figcaption>
             </figure>
 
@@ -262,13 +236,13 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-export-form.jpg"
-                  alt="Export video dialog showing an output preview on the left and range, resolution, codec, quality, and preset options on the right"
+                  alt="Export video dialog showing an output preview on the left and resolution, codec, quality, and preset options on the right"
                   width={1440}
                   height={900}
                 />
               </div>
               <figcaption className="media-caption">
-                <strong>File → Export video… &amp; Export telemetry…:</strong> Encode H.264 or H.265 map videos at your chosen resolution and quality, or export <span className="inline-code">.gpx</span>, <span className="inline-code">.geojson</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.telemetry.json</span> files byte-identical to the CLI.
+                <strong>File → Export video… &amp; Export telemetry…:</strong> Encode full-recording H.264 or H.265 map videos at your chosen resolution and quality, or export <span className="inline-code">.gpx</span>, <span className="inline-code">.geojson</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.telemetry.json</span> files byte-identical to the CLI.
               </figcaption>
             </figure>
           </div>
@@ -281,7 +255,7 @@ export default function DesktopPage() {
             <p className="section-kicker">Keyboard &amp; accessibility</p>
             <h2 id="shortcuts-heading">Full keyboard control across Archive, Review, and menu bar</h2>
             <p>
-              Every transport command, timeline marker, zoom step, Archive list row, and menu item is reachable from the keyboard, paired with an offline user manual under <strong>Help → User manual</strong> and automatic updates for packaged releases.
+              Every transport command, zoom step, Archive list row, and menu item is reachable from the keyboard, paired with an offline user manual under <strong>Help → User manual</strong> and automatic updates for packaged releases.
             </p>
           </div>
 
@@ -301,10 +275,6 @@ export default function DesktopPage() {
                     <td>Play or pause playback</td>
                   </tr>
                   <tr>
-                    <th scope="row"><kbd className="kbd">1</kbd> <kbd className="kbd">2</kbd> <kbd className="kbd">3</kbd> <kbd className="kbd">4</kbd></th>
-                    <td>Set playback speed to 1x, 2x, 3x, or 4x</td>
-                  </tr>
-                  <tr>
                     <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd></th>
                     <td>Step backward or forward one frame</td>
                   </tr>
@@ -317,12 +287,8 @@ export default function DesktopPage() {
                     <td>Jump to the start or end of the recording</td>
                   </tr>
                   <tr>
-                    <th scope="row"><kbd className="kbd">I</kbd> / <kbd className="kbd">O</kbd></th>
-                    <td>Set the in point or out point</td>
-                  </tr>
-                  <tr>
                     <th scope="row"><kbd className="kbd">Esc</kbd></th>
-                    <td>Close an open menu or dialog, or clear in and out points</td>
+                    <td>Close an open menu or dialog</td>
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">P</kbd></th>

@@ -96,7 +96,7 @@ export default function McpPage() {
             <article className="card">
               <h3>Targeted map rendering</h3>
               <p>
-                &ldquo;Render a topographic map overlay with speed and altitude HUD for the selected clip&apos;s best segment and save a GPX track beside it.&rdquo;
+                &ldquo;Render a topographic map overlay with speed and altitude HUD for the selected clip and save a GPX track beside it.&rdquo;
               </p>
             </article>
           </div>
@@ -177,7 +177,7 @@ export default function McpPage() {
                 <tr>
                   <th scope="row"><code>render_map_video</code></th>
                   <td>Render flight-path map overlay videos and optional tracks (max 10 inputs per call)</td>
-                  <td><code>inputs</code>, <code>style?</code>, <code>view?</code>, <code>zoom?</code>, <code>trailColor?</code>, <code>hud?</code>, <code>codec?</code>, <code>quality?</code>, <code>trackOut?</code>, <code>frameStart?</code>, <code>frameEnd?</code></td>
+                  <td><code>inputs</code>, <code>style?</code>, <code>view?</code>, <code>zoom?</code>, <code>trailColor?</code>, <code>hud?</code>, <code>codec?</code>, <code>quality?</code>, <code>trackOut?</code></td>
                 </tr>
               </tbody>
             </table>

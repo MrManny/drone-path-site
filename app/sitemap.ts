@@ -33,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/images/app-archive-point-search.jpg`,
         `${baseUrl}/images/app-review-split.jpg`,
         `${baseUrl}/images/app-review-overlay.jpg`,
-        `${baseUrl}/images/app-loop-points.jpg`,
         `${baseUrl}/images/app-review-map-appearance.jpg`,
         `${baseUrl}/images/app-export-form.jpg`,
       ],

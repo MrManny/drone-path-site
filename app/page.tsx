@@ -291,7 +291,7 @@ export default function HomePage() {
               </div>
               <h3>Desktop app</h3>
               <p>
-                An Electron workspace for Windows and Linux combining the new Archive browser (watched folders, multi-flight map, &ldquo;What filmed here?&rdquo;, and shot filters) with synchronized split or Picture-in-Picture review, In–Out loops, and one-click export.
+                An Electron workspace for Windows and Linux combining the new Archive browser (watched folders, multi-flight map, &ldquo;What filmed here?&rdquo;, and shot filters) with synchronized split or Picture-in-Picture review and one-click export.
               </p>
               <Link href="/desktop/" className="card-link">
                 <span>Explore desktop app</span>

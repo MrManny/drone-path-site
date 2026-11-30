@@ -45,9 +45,8 @@ Archive and synchronized flight-map review player for Windows and Linux:
 - **Archive workspace (New in v1.2.0):** Add watched folders (\`File → Open folder…\`) to browse grouped flights on a Canvas-rendered Satellite or Topographic multi-flight map with zoom clustering, lazy poster thumbnails, date/folder/flight/distance/viewport/shot-type/smoothness filters, offline drive badges, **What filmed here?** point-in-view search that jumps straight into Review at the matching second, and combined GPX, GeoJSON, KML, KMZ, or offline HTML map exports with optional launch-area redaction.
 - **Split view & Picture-in-Picture (\`P\`):** Play, pause, and frame-by-frame scrubbing drive both footage and map from one timeline without waiting for tile warm-up.
 - **Compact readout strip:** Live Speed, Altitude, and Zoom stepper (\`auto-fit\` or pinned levels \`2\`–\`19\`). Fits windows down to \`1024×600\`.
-- **In–Out loop marking (\`I\` / \`O\`):** Mark passages on the filmstrip timeline for repeat playback and pre-selected video or telemetry export ranges.
-- **Live map appearance preview:** Switch between Satellite (Esri World Imagery) and Topographic (OpenTopoMap) tiles, trail color presets or custom RGBA hex, Overview vs. Follow camera, \`HDG\`/\`ALT\`/\`SPD\` HUD chips, and intro/outro camera easing.
-- **Keyboard shortcuts:** \`Space\`/\`K\` (play/pause), \`1\`–\`4\` (1x–4x speed), \`Left\`/\`Right\` (1 frame), \`Shift+Left\`/\`Shift+Right\` (1 second), \`Home\`/\`End\`, \`I\`/\`O\` (in/out), \`Esc\` (close/clear), \`P\` (PiP), \`+\`/\`-\` (zoom 2–19), \`Ctrl+O\` (open), \`Alt\`/\`Alt+F\`/\`Alt+V\`/\`Alt+H\` (menu bar), plus \`Up\`/\`Down\`/\`Enter\` in the Archive list and \`Left\`/\`Right\`/\`Home\`/\`End\` on the **Archive | Review** header tabs.
+- **Live map appearance preview:** Switch between Satellite (Esri World Imagery) and Topographic (OpenTopoMap) tiles, trail color presets or custom RGBA hex, Overview vs. Follow camera, and \`HDG\`/\`ALT\`/\`SPD\` HUD chips.
+- **Keyboard shortcuts:** \`Space\`/\`K\` (play/pause), \`Left\`/\`Right\` (1 frame), \`Shift+Left\`/\`Shift+Right\` (1 second), \`Home\`/\`End\`, \`Esc\` (close menus or dialogs), \`P\` (PiP), \`+\`/\`-\` (zoom 2–19), \`Ctrl+O\` (open), \`Alt\`/\`Alt+F\`/\`Alt+V\`/\`Alt+H\` (menu bar), plus \`Up\`/\`Down\`/\`Enter\` in the Archive list and \`Left\`/\`Right\`/\`Home\`/\`End\` on the **Archive | Review** header tabs.
 
 ---
 
@@ -169,7 +168,7 @@ Local stdio JSON-RPC 2.0 Model Context Protocol server so raw 4K footage stays o
 8. \`clip_get_telemetry\`: Probe a clip and return telemetry summary, shot segments, and sampled track records (\`videoPath\`, \`includeSamples?\`, \`maxSamples?\` 1–2000)
 9. \`clip_extract_keyframes\`: Extract JPEG keyframes, telemetry snapshots, and optional sharpness scores (\`videoPath\`, \`at\`, \`maxWidth?\`, \`outDir?\`, \`sharpness?\`)
 10. \`export_markers\`: Write DaVinci Resolve CSV or FCPXML markers from explicit ranges or archive filters (\`outputPath\`, \`ranges?\` or \`filters?\`)
-11. \`render_map_video\`: Render flight-path map overlay videos and optional tracks, max 10 inputs per call (\`inputs\`, \`style?\`, \`view?\`, \`zoom?\`, \`trailColor?\`, \`hud?\`, \`codec?\`, \`quality?\`, \`trackOut?\`, \`frameStart?\`, \`frameEnd?\`)
+11. \`render_map_video\`: Render flight-path map overlay videos and optional tracks, max 10 inputs per call (\`inputs\`, \`style?\`, \`view?\`, \`zoom?\`, \`trailColor?\`, \`hud?\`, \`codec?\`, \`quality?\`, \`trackOut?\`)
 `;
 
 export function GET() {
