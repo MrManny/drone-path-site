@@ -100,6 +100,21 @@ export default function McpPage() {
               </p>
             </article>
           </div>
+
+          <figure className="media-figure section-media">
+            <div className="media-frame">
+              <img
+                src="/images/app-archive-workspace.jpg"
+                alt="Drone Path Desktop Archive workspace showing watched folders, flight-grouped clips, and a multi-flight satellite map"
+                width={1600}
+                height={950}
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="media-caption">
+              Agents query the same local spatial archive that the Desktop app shows on its multi-flight map.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
