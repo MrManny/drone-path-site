@@ -884,9 +884,11 @@ a:hover {
 
   .nav-toggle {
     display: inline-flex;
+    order: 2;
   }
 
   .header-actions {
+    order: 1;
     margin-left: auto;
   }
 
