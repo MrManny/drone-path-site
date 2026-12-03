@@ -250,6 +250,7 @@ export default function HomePage() {
                 width={1112}
                 height={400}
                 autoPlay
+                controls
                 muted
                 loop
                 playsInline
