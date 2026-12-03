@@ -175,6 +175,35 @@ export default function CliPage() {
             <TerminalDemo label="CLI render examples" examples={renderExamples} />
           </div>
 
+          <div className={`card-grid-2 ${styles.demoSpacing}`}>
+            <figure className="media-figure">
+              <div className="media-frame">
+                <img
+                  src="/images/example-source-frame.jpg"
+                  alt="Source DJI video frame looking over autumn forest toward mountain peaks"
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="media-caption">Source footage</figcaption>
+            </figure>
+            <figure className="media-figure">
+              <div className="media-frame">
+                <img
+                  src="/images/example-map-topo-hud.jpg"
+                  alt="Rendered topographic map video frame with heading, altitude, and speed HUD readout chips along the bottom"
+                  width={768}
+                  height={768}
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="media-caption">
+                Rendered overlay: <span className="inline-code">--style topo --hud heading,alt,speed</span>
+              </figcaption>
+            </figure>
+          </div>
+
           <details className="table-disclosure">
             <summary>Common CLI render options</summary>
             <div className="table-scroll" role="region" aria-label="Common CLI render options" tabIndex={0}>

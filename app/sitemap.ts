@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [
+        `${baseUrl}/images/example-source-frame.jpg`,
         `${baseUrl}/images/example-map-topo-hud.jpg`,
         `${baseUrl}/images/example-map-satellite.jpg`,
       ],
