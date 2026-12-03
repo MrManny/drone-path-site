@@ -242,7 +242,27 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="card-grid-2">
+          <figure className="media-figure">
+            <div className="media-frame">
+              <video
+                src="/videos/footage-map-demo.mp4"
+                poster="/images/footage-map-demo-poster.jpg"
+                width={1112}
+                height={400}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="DJI footage of an autumn forest flight playing next to its rendered satellite map, where the flight trail grows in sync with the video"
+              />
+            </div>
+            <figcaption className="media-caption">
+              DJI footage (left) next to its rendered satellite map overlay (right), 2× speed
+            </figcaption>
+          </figure>
+
+          <div className="card-grid-2 section-media">
             <figure className="media-figure">
               <div className="media-frame">
                 <img

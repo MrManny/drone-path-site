@@ -425,7 +425,8 @@ a:hover {
   border-bottom: 1px solid var(--hairline);
 }
 
-.media-frame img {
+.media-frame img,
+.media-frame video {
   display: block;
   width: 100%;
   height: auto;
