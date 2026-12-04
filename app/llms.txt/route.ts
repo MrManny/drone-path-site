@@ -6,7 +6,7 @@ const LLMS_TXT = `# Drone Path
 
 Drone Path decodes embedded DJI CAM meta (DVTM protobuf) and \`.SRT\` sidecar telemetry directly from MP4 recordings without inventing timestamps or interpolating over signal dropouts. Every exported map video matches the source recording's exact frame count and frame rate.
 
-- **Latest highlighted release:** v2.0.0 (3D flight replay over satellite imagery and terrain with optional OpenStreetMap buildings, a Desktop flight explorer with duration/GPS/date/location filters, and full-recording exports)
+- **Latest highlighted release:** [v2.1.0](https://github.com/MrManny/drone-path/releases/tag/v2.1.0) (Desktop Review timeline with altitude, speed, labeled shots, and sharpness when analyzed; click-to-seek on the 2D flight path; Windows installer launch fix)
 - **Quick start (CLI):** \`npx drone-path "my-flight.mp4"\`
 - **Quick start (MCP):** \`npx drone-path mcp --allow-root /path/to/footage\`
 
