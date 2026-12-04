@@ -7,15 +7,15 @@ import { createPageMetadata } from '../../lib/metadata';
 export const metadata: Metadata = createPageMetadata({
   title: 'DJI Telemetry Overlay & Flight Archive App for Windows & Linux (Free)',
   description:
-    'Free, open-source desktop app with a multi-flight Archive workspace and synchronized Review player for DJI footage. Browse flights on one map, search what filmed a spot, and export overlays or GPX/KML tracks.',
+    'Free, open-source desktop app with an archive-first flight explorer, synchronized Review player, and 3D flight replay for DJI footage. Browse flights on one map, search what filmed a spot, and export overlays or GPX/KML tracks.',
   path: '/desktop/',
   ogDescription:
-    'Browse DJI flights in the Desktop Archive, search with "What filmed here?", review footage beside a synchronized flight map, and export H.264/H.265 overlays or GPX/KML tracks. Free for Windows and Linux.',
+    'Browse DJI flights in the Desktop Archive, search with "What filmed here?", review footage beside a synchronized 2D or 3D flight map, and export H.264/H.265 overlays or GPX/KML tracks. Free for Windows and Linux.',
   image: {
     url: '/images/app-archive-workspace.jpg',
     width: 1600,
     height: 950,
-    alt: 'Drone Path Desktop Archive workspace showing watched folders, flight-grouped recordings with poster thumbnails, and colored flight tracks on a multi-flight satellite map',
+    alt: 'Drone Path Desktop archive explorer showing date-grouped flight cards with thumbnails beside flight tracks on a multi-flight satellite map',
   },
 });
 
@@ -63,7 +63,7 @@ export default function DesktopPage() {
               Free DJI flight archive &amp; synchronized telemetry overlay app.
             </h1>
             <p className="hero-lead">
-              The free, open-source Drone Path desktop app for Windows and Linux pairs the new <strong>Archive</strong> workspace with a frame-accurate <strong>Review</strong> player. Watch footage folders on a multi-flight map, find clips with &ldquo;What filmed here?&rdquo;, then jump straight into Review to scrub beside a live map and export overlay videos or GPX, KML, and GeoJSON tracks.
+              The free, open-source Drone Path desktop app for Windows and Linux opens straight into an archive-first explorer and plays recordings in place with a frame-accurate <strong>Review</strong> player. Watch footage folders on a multi-flight map, find clips with &ldquo;What filmed here?&rdquo;, then scrub beside a live 2D or 3D map and export overlay videos or GPX, KML, and GeoJSON tracks.
             </p>
             <div className="cta-row">
               <a
@@ -88,13 +88,13 @@ export default function DesktopPage() {
             <div className="media-frame">
               <img
                 src="/images/app-archive-workspace.jpg"
-                alt="Drone Path Desktop Archive workspace showing watched folders, flight-grouped recordings with poster thumbnails, and colored flight tracks on a multi-flight satellite map"
+                alt="Drone Path Desktop archive explorer showing date-grouped flight cards with thumbnails beside flight tracks on a multi-flight satellite map"
                 width={1600}
                 height={950}
               />
             </div>
             <figcaption className="media-caption">
-              Archive workspace: watched folders, flight-grouped clip list with poster thumbnails, and multi-flight satellite map.
+              Archive explorer: date-grouped flight cards with thumbnails, duration, distance, and GPS status beside the multi-flight satellite map.
             </figcaption>
           </figure>
         </div>
@@ -103,10 +103,10 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="archive-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Archive workspace · New in v1.2.0</p>
+            <p className="section-kicker">Archive explorer · Updated in v2.0.0</p>
             <h2 id="archive-heading">Search every flight on one map and jump straight to the shot</h2>
             <p>
-              Bring footage from local folders and external drives into one searchable library. Browse flights by location and go straight from a spot on the map to the moment you filmed it.
+              Bring footage from local folders and external drives into one searchable library. The app always opens on the map: browse flights by location, play a recording in place, and go straight from a spot on the map to the moment you filmed it.
             </p>
           </div>
 
@@ -115,13 +115,13 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-archive-point-search.jpg"
-                  alt="What filmed here point-in-view search active over the satellite map with the Clips at this spot popover ranking matching clips"
+                  alt="What filmed here point-in-view search active over the satellite map with the Recordings at this spot popover ranking matching recordings"
                   width={1600}
                   height={950}
                 />
               </div>
               <figcaption className="media-caption">
-                <strong>What filmed here?:</strong> Click any spot on the map to rank clips by camera footprint or track proximity in the <strong>Clips at this spot</strong> popover.
+                <strong>What filmed here?:</strong> Click any spot on the map to rank recordings by camera footprint or track proximity in the <strong>Recordings at this spot</strong> popover.
               </figcaption>
             </figure>
 
@@ -132,8 +132,8 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available.</li>
-                <li><strong>Rich filtering:</strong> Filter by date range, watched folder, flight, minimum distance, map viewport (<strong>Only in map view</strong>), kinematic shot type, or smoothness score.</li>
-                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction.</li>
+                <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search. <strong>Clear all</strong> resets search and filters together.</li>
+                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or export a single flight&apos;s track or overlay video right from the map.</li>
               </ul>
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function DesktopPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Review workspace</p>
-            <h2 id="review-views-heading">Instant open, split view, and Picture-in-Picture</h2>
+            <h2 id="review-views-heading">Instant open, split view, Picture-in-Picture, and 3D</h2>
             <p>
               As soon as a recording&apos;s telemetry is decoded, the flight trail draws immediately while map tiles stream on demand—playback never stalls waiting for tiles.
             </p>
@@ -155,24 +155,25 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-review-split.jpg"
-                  alt="Drone Path desktop review workspace showing drone footage on the left and a synchronized 2D flight map with speed, altitude, and zoom strip on the right"
+                  alt="Drone Path desktop review workspace showing drone footage on the left and a synchronized 2D flight map with altitude readout and zoom stepper on the right"
                   width={1440}
                   height={900}
                 />
               </div>
               <figcaption className="media-caption">
-                Split review workspace: video preview, synchronized flight map, transport controls, and filmstrip timeline.
+                Split review workspace: video preview, resizable synchronized flight map, transport controls, and filmstrip timeline.
               </figcaption>
             </figure>
 
             <div className="split-copy">
               <h3>Side-by-side footage and live flight map</h3>
               <p>
-                Open any clip directly or click <strong>Open in Review</strong> from the Archive to inspect your recording beside a synchronized 2D flight map with a compact Speed, Altitude, and Zoom readout strip.
+                Open any clip directly or click <strong>Open in Review</strong> from the Archive to inspect your recording beside a synchronized flight map with a compact telemetry and zoom strip. Drag the divider to resize the map pane.
               </p>
               <ul className="feature-list">
                 <li><strong>Instant trail rendering:</strong> The full flight path draws immediately on open while map tiles load smoothly in the background.</li>
-                <li><strong>Tab switching:</strong> Move back and forth between <strong>Archive</strong> and <strong>Review</strong> without losing your filters, map viewport, or playback position.</li>
+                <li><strong>Back to map:</strong> Return to the archive map with your filters, selection, map viewport, and point-search results preserved.</li>
+                <li><strong>Full-recording playback:</strong> Playback runs at 1× and every export covers the whole recording, so overlays always line up with the source clip.</li>
               </ul>
             </div>
           </div>
@@ -204,6 +205,34 @@ export default function DesktopPage() {
               </figcaption>
             </figure>
           </div>
+
+          <div className="split-block split-block-reverse" style={{ marginTop: '40px' }}>
+            <figure className="media-figure">
+              <div className="media-frame">
+                <img
+                  src="/images/app-review-3d.jpg"
+                  alt="Drone Path 3D flight replay showing drone footage beside the flight trail and OpenStreetMap buildings over satellite imagery and terrain"
+                  width={1440}
+                  height={900}
+                />
+              </div>
+              <figcaption className="media-caption">
+                <strong>3D Review:</strong> the flight trail and drone position over satellite imagery and real elevation, in sync with the footage.
+              </figcaption>
+            </figure>
+
+            <div className="split-copy">
+              <h3>3D flight replay</h3>
+              <p>
+                New in v2.0.0: choose <strong>3D</strong> on the Review map to see the flight from an aerial angle over satellite imagery and terrain. Switching between 2D and 3D keeps playback going.
+              </p>
+              <ul className="feature-list">
+                <li><strong>Overview &amp; Follow cameras:</strong> Keep the camera on the drone as you play or scrub, then right-drag to orbit or tilt and scroll to zoom.</li>
+                <li><strong>Ground-relative altitude:</strong> Altitude is estimated from the recording&apos;s telemetry so the track sits plausibly over the terrain.</li>
+                <li><strong>Optional buildings:</strong> Turn on <strong>Buildings</strong> to add OpenStreetMap footprints with heights and supported roof shapes. It is off by default and needs an internet connection, like the rest of 3D.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -223,8 +252,8 @@ export default function DesktopPage() {
                 <img
                   src="/images/app-review-map-appearance.jpg"
                   alt="Map appearance dialog showing a live 16:9 preview beside grouped controls for Satellite or Topographic style, trail color swatches, camera mode, and HUD chips"
-                  width={1584}
-                  height={911}
+                  width={1180}
+                  height={824}
                 />
               </div>
               <figcaption className="media-caption">
@@ -236,7 +265,7 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-export-form.jpg"
-                  alt="Export video dialog showing an output preview on the left and resolution, codec, quality, and preset options on the right"
+                  alt="Export video dialog showing an output preview beside width, height, codec, quality, and encoding preset options"
                   width={1440}
                   height={900}
                 />
@@ -255,7 +284,7 @@ export default function DesktopPage() {
             <p className="section-kicker">Keyboard &amp; accessibility</p>
             <h2 id="shortcuts-heading">Full keyboard control across Archive, Review, and menu bar</h2>
             <p>
-              Every transport command, zoom step, Archive list row, and menu item is reachable from the keyboard, paired with an offline user manual under <strong>Help → User manual</strong> and automatic updates for packaged releases.
+              Every transport command, zoom step, Archive list row, split-view divider, and menu item is reachable from the keyboard, paired with an offline user manual under <strong>Help → User manual</strong> and automatic updates for packaged releases.
             </p>
           </div>
 
@@ -296,7 +325,7 @@ export default function DesktopPage() {
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">+</kbd> / <kbd className="kbd">-</kbd></th>
-                    <td>Step map zoom in or out one level (levels 2 to 19)</td>
+                    <td>Step the 2D map zoom one level (levels 2 to 19), or zoom the 3D replay camera</td>
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">Ctrl+O</kbd></th>
@@ -312,7 +341,7 @@ export default function DesktopPage() {
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd>, <kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
-                    <td>Switch between the Archive and Review workspace tabs when the header tab strip is focused</td>
+                    <td>Resize the Review map pane when the split-view divider is focused</td>
                   </tr>
                 </tbody>
               </table>
