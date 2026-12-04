@@ -49,7 +49,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.0.0',
+  softwareVersion: '2.1.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -81,6 +81,7 @@ const softwareJsonLd = {
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
     'Desktop flight explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
+    'Desktop Review timeline with altitude, speed, and labeled shots, plus click-to-seek on the 2D flight path',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings',
     'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
     'DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
@@ -148,14 +149,14 @@ export default function HomePage() {
             <h2 id="whats-new-heading">What&apos;s new?</h2>
             <div className={styles.highlights}>
               <div className={styles.featured}>
-                <h3>3D flight replay <span className={styles.version}>v2.0.0</span></h3>
+                <h3>Review timeline <span className={styles.version}>v2.1.0</span></h3>
                 <p>
-                  Switch Review to 3D to fly along your track over satellite imagery and real terrain with Overview or Follow cameras, ground-relative altitude, and optional OpenStreetMap buildings.
+                  Follow altitude, speed, and labeled shots alongside your footage. Select a shot to jump to its start, and see sharpness for recordings with a saved archive analysis.
                 </p>
               </div>
               <ul className={styles.secondary}>
-                <li><strong>Flight explorer</strong> <span className={styles.version}>v2.0.0</span> – Browse, filter by duration, GPS, date, or location, play, and export flights from one map-centered workspace.</li>
-                <li><strong>Sharpness scoring</strong> <span className={styles.version}>v1.2.0</span> – Score keyframes or cache clip-wide luminance sharpness timelines over CLI and MCP to surface your sharpest shots.</li>
+                <li><strong>Click-to-seek flight map</strong> <span className={styles.version}>v2.1.0</span> – Hover the 2D flight path to see the playback time at the nearest point, then click to jump there.</li>
+                <li><strong>3D flight replay</strong> <span className={styles.version}>v2.0.0</span> – Follow your track over satellite imagery and terrain, with optional OpenStreetMap buildings.</li>
               </ul>
             </div>
           </section>

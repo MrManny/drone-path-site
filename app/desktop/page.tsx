@@ -155,13 +155,13 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-review-split.jpg"
-                  alt="Drone Path desktop review workspace showing drone footage on the left and a synchronized 2D flight map with altitude readout and zoom stepper on the right"
+                  alt="Drone Path Review showing footage next to a synchronized 2D flight map, with labeled shots and telemetry lanes below"
                   width={1440}
                   height={900}
                 />
               </div>
               <figcaption className="media-caption">
-                Split review workspace: video preview, resizable synchronized flight map, transport controls, and filmstrip timeline.
+                Split Review: video preview and resizable flight map above the timeline with altitude, speed, and labeled shots.
               </figcaption>
             </figure>
 
@@ -171,8 +171,9 @@ export default function DesktopPage() {
                 Open any clip directly or click <strong>Open in Review</strong> from the Archive to inspect your recording beside a synchronized flight map with a compact telemetry and zoom strip. Drag the divider to resize the map pane.
               </p>
               <ul className="feature-list">
-                <li><strong>Instant trail rendering:</strong> The full flight path draws immediately on open while map tiles load smoothly in the background.</li>
-                <li><strong>Back to map:</strong> Return to the archive map with your filters, selection, map viewport, and point-search results preserved.</li>
+                <li><strong>Review timeline (v2.1.0):</strong> Inspect altitude and speed as you scrub, or select a labeled shot to jump to its start. A sharpness lane appears when the recording has a saved archive analysis.</li>
+                <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there.</li>
+                <li><strong>Back to map:</strong> Opening a recording collapses the Archive sidebar. Back to map restores it and preserves your filters, selection, map viewport, and point-search results.</li>
                 <li><strong>Full-recording playback:</strong> Playback runs at 1× and every export covers the whole recording, so overlays always line up with the source clip.</li>
               </ul>
             </div>
@@ -182,10 +183,10 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Full-frame footage with corner map overlay</h3>
               <p>
-                Keep your footage front and center with a live flight map tucked into the corner. The map stays in sync as you play or scrub through the clip.
+                Use the Review map toolbar or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
               </p>
               <ul className="feature-list">
-                <li><strong>Compact readout strip:</strong> See live speed and altitude alongside the map zoom control.</li>
+                <li><strong>Live telemetry:</strong> Speed and altitude appear by default when available, independently of export settings. Hide them under <strong>View → Live telemetry</strong>.</li>
                 <li><strong>Compact window support:</strong> Workspaces and dialogs fit comfortably in smaller windows.</li>
                 <li><strong>Bundled FFmpeg:</strong> Ships with FFmpeg and FFprobe; video export uses system Google Chrome or Microsoft Edge.</li>
               </ul>
