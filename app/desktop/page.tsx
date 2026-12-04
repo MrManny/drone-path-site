@@ -7,7 +7,7 @@ import { createPageMetadata } from '../../lib/metadata';
 export const metadata: Metadata = createPageMetadata({
   title: 'DJI Telemetry Overlay & Flight Archive App for Windows & Linux (Free)',
   description:
-    'Free, open-source desktop app with an archive-first flight explorer, synchronized Review player, and 3D flight replay for DJI footage. Browse flights on one map, search what filmed a spot, and export overlays or GPX/KML tracks.',
+    'Free, open-source desktop app with a flight explorer, synchronized Review player, and 3D flight replay for DJI footage. Browse flights on one map, search what filmed a spot, and export overlays or GPX/KML tracks.',
   path: '/desktop/',
   ogDescription:
     'Browse DJI flights in the Desktop Archive, search with "What filmed here?", review footage beside a synchronized 2D or 3D flight map, and export H.264/H.265 overlays or GPX/KML tracks. Free for Windows and Linux.',
@@ -63,7 +63,7 @@ export default function DesktopPage() {
               Free DJI flight archive &amp; synchronized telemetry overlay app.
             </h1>
             <p className="hero-lead">
-              The free, open-source Drone Path desktop app for Windows and Linux opens straight into an archive-first explorer and plays recordings in place with a frame-accurate <strong>Review</strong> player. Watch footage folders on a multi-flight map, find clips with &ldquo;What filmed here?&rdquo;, then scrub beside a live 2D or 3D map and export overlay videos or GPX, KML, and GeoJSON tracks.
+              The free, open-source Drone Path desktop app for Windows and Linux opens straight into a flight explorer and plays recordings in place with a frame-accurate <strong>Review</strong> player. Watch footage folders on a multi-flight map, find clips with &ldquo;What filmed here?&rdquo;, then scrub beside a live 2D or 3D map and export overlay videos or GPX, KML, and GeoJSON tracks.
             </p>
             <div className="cta-row">
               <a

@@ -80,7 +80,7 @@ const softwareJsonLd = {
     'Extract GPS telemetry from DJI videos: embedded CAM meta (DVTM) and .SRT subtitle files',
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
-    'Desktop archive-first explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
+    'Desktop flight explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings',
     'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
     'DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
@@ -154,7 +154,7 @@ export default function HomePage() {
                 </p>
               </div>
               <ul className={styles.secondary}>
-                <li><strong>Archive-first explorer</strong> <span className={styles.version}>v2.0.0</span> – Browse, filter by duration, GPS, date, or location, play, and export flights from one map-centered workspace.</li>
+                <li><strong>Flight explorer</strong> <span className={styles.version}>v2.0.0</span> – Browse, filter by duration, GPS, date, or location, play, and export flights from one map-centered workspace.</li>
                 <li><strong>Sharpness scoring</strong> <span className={styles.version}>v1.2.0</span> – Score keyframes or cache clip-wide luminance sharpness timelines over CLI and MCP to surface your sharpest shots.</li>
               </ul>
             </div>
@@ -314,7 +314,7 @@ export default function HomePage() {
               </div>
               <h3>Desktop app</h3>
               <p>
-                An archive-first Electron workspace for Windows and Linux: watched folders on a multi-flight map, &ldquo;What filmed here?&rdquo; search, synchronized split, Picture-in-Picture, or 3D review, and full-recording export.
+                An Electron workspace for Windows and Linux: watched folders on a multi-flight map, &ldquo;What filmed here?&rdquo; search, synchronized split, Picture-in-Picture, or 3D review, and full-recording export.
               </p>
               <Link href="/desktop/" className="card-link">
                 <span>Explore desktop app</span>
