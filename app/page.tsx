@@ -49,7 +49,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '1.2.0',
+  softwareVersion: '2.0.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -71,7 +71,8 @@ const softwareJsonLd = {
   screenshot: [
     'https://dronepath.dev/images/app-archive-workspace.jpg',
     'https://dronepath.dev/images/app-archive-point-search.jpg',
-    'https://dronepath.dev/images/app-main-window.jpg',
+    'https://dronepath.dev/images/app-review-3d.jpg',
+    'https://dronepath.dev/images/app-review-split.jpg',
     'https://dronepath.dev/images/example-map-satellite.jpg',
     'https://dronepath.dev/images/example-map-topo-hud.jpg',
   ],
@@ -79,13 +80,14 @@ const softwareJsonLd = {
     'Extract GPS telemetry from DJI videos: embedded CAM meta (DVTM) and .SRT subtitle files',
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
-    'Desktop Archive workspace with multi-flight map, point-in-view search, shot filters, and offline drive support',
+    'Desktop flight explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
+    '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings',
     'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
     'DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
     'Local Model Context Protocol (MCP) server with 11 tools so AI assistants like Claude and Cursor can search and cull your drone footage',
   ],
   description:
-    'Free, open-source tool that extracts GPS telemetry from DJI drone videos, renders synchronized flight-path map overlay videos, exports GPX/KML/GeoJSON tracks, organizes footage in a visual Desktop Archive, scores shot sharpness, and connects AI agents over Model Context Protocol.',
+    'Free, open-source tool that extracts GPS telemetry from DJI drone videos, renders synchronized flight-path map overlay videos, exports GPX/KML/GeoJSON tracks, organizes footage in a visual Desktop Archive, replays flights in 3D, scores shot sharpness, and connects AI agents over Model Context Protocol.',
 };
 
 export default function HomePage() {
@@ -136,7 +138,7 @@ export default function HomePage() {
           <div className={`media-figure ${styles.heroScreenshot}`}>
             <img
               src="/images/app-archive-workspace.jpg"
-              alt="Drone Path Desktop Archive workspace displaying watched folders, flight-grouped recordings with poster thumbnails, and colored flight tracks on a multi-flight satellite map"
+              alt="Drone Path Desktop Archive explorer with date-grouped flight cards, search, filters, and clustered flights on a satellite map"
               width={1600}
               height={950}
             />
@@ -146,14 +148,14 @@ export default function HomePage() {
             <h2 id="whats-new-heading">What&apos;s new?</h2>
             <div className={styles.highlights}>
               <div className={styles.featured}>
-                <h3>Desktop Archive workspace <span className={styles.version}>v1.2.0</span></h3>
+                <h3>3D flight replay <span className={styles.version}>v2.0.0</span></h3>
                 <p>
-                  Add watched folders to browse flights on a multi-flight map, filter by date, shot type, or smoothness, jump to any moment with &ldquo;What filmed here?&rdquo;, and export combined tracks or HTML maps.
+                  Switch Review to 3D to fly along your track over satellite imagery and real terrain with Overview or Follow cameras, ground-relative altitude, and optional OpenStreetMap buildings.
                 </p>
               </div>
               <ul className={styles.secondary}>
+                <li><strong>Flight explorer</strong> <span className={styles.version}>v2.0.0</span> – Browse, filter by duration, GPS, date, or location, play, and export flights from one map-centered workspace.</li>
                 <li><strong>Sharpness scoring</strong> <span className={styles.version}>v1.2.0</span> – Score keyframes or cache clip-wide luminance sharpness timelines over CLI and MCP to surface your sharpest shots.</li>
-                <li><strong>MCP server</strong> <span className={styles.version}>v1.1.0</span> – Let AI assistants search footage, inspect keyframes, check sharpness, and export markers or map overlays.</li>
               </ul>
             </div>
           </section>
@@ -174,11 +176,11 @@ export default function HomePage() {
             <div className="split-copy">
               <h3>Multi-flight map</h3>
               <p>
-                Add watched folders and explore grouped flights on a fast Canvas map with automatic zoom clustering, lazy poster thumbnails, and offline drive tracking.
+                Add watched folders and explore date-grouped flight cards beside a fast Canvas map with automatic zoom clustering, hover highlighting, and offline drive tracking.
               </p>
               <ul className="feature-list">
                 <li><strong>Point-in-view search:</strong> Click any spot on the map with <em>What filmed here?</em> to rank clips by camera footprint or track proximity and open Review at that exact second.</li>
-                <li><strong>Shot &amp; telemetry filters:</strong> Narrow flights by date, folder, distance, map viewport, or kinematic shot type and smoothness score.</li>
+                <li><strong>Flight filters:</strong> Narrow flights by total duration, GPS availability, date range, location or folder, and the current map view.</li>
                 <li><strong>Combined exports:</strong> Save filtered flights as GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction.</li>
               </ul>
               <Link href="/desktop/#archive-heading" className={`card-link ${styles.archiveCta}`}>
@@ -191,7 +193,7 @@ export default function HomePage() {
               <div className="media-frame">
                 <img
                   src="/images/app-archive-point-search.jpg"
-                  alt="Drone Path Desktop Archive with What filmed here point-in-view search active, showing ranked clip matches in the Clips at this spot popover over the satellite map"
+                  alt="Drone Path Desktop Archive with What filmed here point-in-view search active, showing ranked recording matches in the Recordings at this spot popover over the satellite map"
                   width={1600}
                   height={950}
                 />
@@ -312,7 +314,7 @@ export default function HomePage() {
               </div>
               <h3>Desktop app</h3>
               <p>
-                An Electron workspace for Windows and Linux combining the new Archive browser (watched folders, multi-flight map, &ldquo;What filmed here?&rdquo;, and shot filters) with synchronized split or Picture-in-Picture review and one-click export.
+                An Electron workspace for Windows and Linux: watched folders on a multi-flight map, &ldquo;What filmed here?&rdquo; search, synchronized split, Picture-in-Picture, or 3D review, and full-recording export.
               </p>
               <Link href="/desktop/" className="card-link">
                 <span>Explore desktop app</span>

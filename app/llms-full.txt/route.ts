@@ -14,7 +14,7 @@ Full CLI Manual: https://github.com/MrManny/drone-path/blob/main/docs/user/cli.m
 
 ## Overview & Telemetry Extraction
 
-Drone Path turns embedded DJI telemetry into synchronized 2D flight-path map overlays at the exact frame rate and frame count of the source recording, without inventing timestamps or interpolating over telemetry dropouts.
+Drone Path turns embedded DJI telemetry into synchronized flight-path map overlays at the exact frame rate and frame count of the source recording, without inventing timestamps or interpolating over telemetry dropouts.
 
 - **Embedded CAM meta (DVTM):** Reads DJI's protobuf telemetry stream directly from the MP4 container when present—extracting GPS coordinates, absolute altitude, 3-axis body and gimbal attitude, drone yaw heading, and camera exposure settings per frame.
 - **.SRT sidecar telemetry:** Automatically parses an adjacent \`.SRT\` subtitle telemetry file when no embedded CAM meta stream exists, computing heading from the GPS track and breaking lines cleanly across signal gaps.
@@ -42,11 +42,12 @@ Drone Path turns embedded DJI telemetry into synchronized 2D flight-path map ove
 
 Archive and synchronized flight-map review player for Windows and Linux:
 
-- **Archive workspace (New in v1.2.0):** Add watched folders (\`File → Open folder…\`) to browse grouped flights on a Canvas-rendered Satellite or Topographic multi-flight map with zoom clustering, lazy poster thumbnails, date/folder/flight/distance/viewport/shot-type/smoothness filters, offline drive badges, **What filmed here?** point-in-view search that jumps straight into Review at the matching second, and combined GPX, GeoJSON, KML, KMZ, or offline HTML map exports with optional launch-area redaction.
-- **Split view & Picture-in-Picture (\`P\`):** Play, pause, and frame-by-frame scrubbing drive both footage and map from one timeline without waiting for tile warm-up.
-- **Compact readout strip:** Live Speed, Altitude, and Zoom stepper (\`auto-fit\` or pinned levels \`2\`–\`19\`). Fits windows down to \`1024×600\`.
+- **Flight explorer (Updated in v2.0.0):** The app always opens on the archive map. Add watched folders (\`Add folder…\` or \`File → Open folder…\`) to browse date-grouped flight cards (filename, date, whole-flight duration and distance, GPS status, thumbnail) beside a Canvas-rendered Satellite or Topographic multi-flight map with zoom clustering and hover highlighting. Filter by flight duration, GPS availability, date range, location or folder, and current map view alongside filename search; **Clear all** resets search and filters together. Offline drives stay searchable as dashed tracks, **What filmed here?** point-in-view search jumps straight into Review at the matching second, and **Back to map** returns with filters, selection, and viewport preserved. Export combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or a single flight's track or overlay video straight from the map.
+- **3D flight replay (New in v2.0.0):** Switch the Review map to **3D** to follow the flight over EOxCloudless satellite imagery and Mapterhorn terrain with Overview and Follow cameras, ground-relative altitude, orbit/tilt/zoom controls, and an opt-in OpenStreetMap **Buildings** overlay with supported roof shapes. Needs an internet connection and WebGL; the 2D map stays available.
+- **Split view & Picture-in-Picture (\`P\`):** Play, pause, and frame-by-frame scrubbing drive both footage and map from one timeline without waiting for tile warm-up. Drag the split-view divider to resize the map pane. Playback is always 1× and exports always cover the full recording (in/out points, loop playback, and the speed selector were removed in v2.0.0).
+- **Compact readout strip:** Inline Speed and Altitude readouts with a 2D zoom stepper (\`auto-fit\` or pinned levels \`2\`–\`19\`). Fits windows down to \`1024×600\`.
 - **Live map appearance preview:** Switch between Satellite (Esri World Imagery) and Topographic (OpenTopoMap) tiles, trail color presets or custom RGBA hex, Overview vs. Follow camera, and \`HDG\`/\`ALT\`/\`SPD\` HUD chips.
-- **Keyboard shortcuts:** \`Space\`/\`K\` (play/pause), \`Left\`/\`Right\` (1 frame), \`Shift+Left\`/\`Shift+Right\` (1 second), \`Home\`/\`End\`, \`Esc\` (close menus or dialogs), \`P\` (PiP), \`+\`/\`-\` (zoom 2–19), \`Ctrl+O\` (open), \`Alt\`/\`Alt+F\`/\`Alt+V\`/\`Alt+H\` (menu bar), plus \`Up\`/\`Down\`/\`Enter\` in the Archive list and \`Left\`/\`Right\`/\`Home\`/\`End\` on the **Archive | Review** header tabs.
+- **Keyboard shortcuts:** \`Space\`/\`K\` (play/pause), \`Left\`/\`Right\` (1 frame), \`Shift+Left\`/\`Shift+Right\` (1 second), \`Home\`/\`End\`, \`Esc\` (close menus or dialogs), \`P\` (PiP), \`+\`/\`-\` (2D zoom 2–19 or 3D camera zoom), \`Ctrl+O\` (open), \`Alt\`/\`Alt+F\`/\`Alt+V\`/\`Alt+H\` (menu bar), plus \`Up\`/\`Down\`/\`Enter\` in the Archive list and \`Left\`/\`Right\`/\`Home\`/\`End\` on the focused split-view divider to resize the map pane.
 
 ---
 
