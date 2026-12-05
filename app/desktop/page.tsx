@@ -48,7 +48,7 @@ const desktopFaq: FaqItem[] = [
   {
     question: 'How do I add the flight map to my edit?',
     answer:
-      'Choose File → Export video to render an H.264 or H.265 map video with the same frame rate and frame count as your clip, then place it on a track above your footage in DaVinci Resolve, Final Cut Pro, or Premiere Pro. It stays in sync without manual alignment.',
+      'Choose File → Export map video to render an H.264 or H.265 map video with the same frame rate and frame count as your clip, then place it on a track above your footage in DaVinci Resolve, Final Cut Pro, or Premiere Pro. It stays in sync without manual alignment.',
   },
 ];
 
@@ -134,7 +134,7 @@ export default function DesktopPage() {
                 <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position; recordings without GPS have none. Hover or Tab to highlight a start, then click or press Enter or Space to select it. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
                 <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available.</li>
                 <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search. <strong>Clear all</strong> resets search and filters together.</li>
-                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or export a single flight&apos;s track or overlay video right from the map.</li>
+                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or open the selected flight&apos;s <strong>Export</strong> menu on the map for its track or a map video.</li>
               </ul>
             </div>
           </div>
@@ -267,13 +267,13 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-export-form.jpg"
-                  alt="Export video dialog showing an output preview beside width, height, codec, quality, and encoding preset options"
+                  alt="Export map video dialog showing an output preview beside width, height, codec, quality, and encoding preset options"
                   width={1440}
                   height={900}
                 />
               </div>
               <figcaption className="media-caption">
-                <strong>File → Export video… &amp; Export telemetry…:</strong> Encode full-recording H.264 or H.265 map videos at your chosen resolution and quality, or export <span className="inline-code">.gpx</span>, <span className="inline-code">.geojson</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.telemetry.json</span> files byte-identical to the CLI.
+                <strong>File → Export map video… &amp; Export telemetry…:</strong> Encode full-recording H.264 or H.265 map videos at your chosen resolution and quality, or export <span className="inline-code">.gpx</span>, <span className="inline-code">.geojson</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.telemetry.json</span> files byte-identical to the CLI.
               </figcaption>
             </figure>
           </div>
