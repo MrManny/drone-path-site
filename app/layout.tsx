@@ -44,7 +44,7 @@ export const metadata: Metadata = {
         url: '/images/app-archive-workspace.jpg',
         width: 1600,
         height: 950,
-        alt: 'Drone Path Desktop Archive explorer with date-grouped flight cards, search, filters, and clustered flights on a satellite map',
+        alt: 'Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map',
       },
     ],
   },

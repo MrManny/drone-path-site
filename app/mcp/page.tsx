@@ -105,7 +105,7 @@ export default function McpPage() {
             <div className="media-frame">
               <img
                 src="/images/app-archive-workspace.jpg"
-                alt="Drone Path Desktop Archive explorer with date-grouped flight cards, search, filters, and clustered flights on a satellite map"
+                alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
                 width={1600}
                 height={950}
                 loading="lazy"

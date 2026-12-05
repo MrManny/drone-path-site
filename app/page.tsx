@@ -139,7 +139,7 @@ export default function HomePage() {
           <div className={`media-figure ${styles.heroScreenshot}`}>
             <img
               src="/images/app-archive-workspace.jpg"
-              alt="Drone Path Desktop Archive explorer with date-grouped flight cards, search, filters, and clustered flights on a satellite map"
+              alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
               width={1600}
               height={950}
             />
@@ -177,7 +177,7 @@ export default function HomePage() {
             <div className="split-copy">
               <h3>Multi-flight map</h3>
               <p>
-                Add watched folders and explore date-grouped flight cards beside a fast Canvas map with automatic zoom clustering, hover highlighting, and offline drive tracking.
+                Add watched folders and explore date-grouped flight cards beside a fast Canvas map with automatic zoom clustering, hover highlighting, and offline drive tracking. Small start bubbles stay visible as you zoom in, marking each recording&apos;s first GPS position.
               </p>
               <ul className="feature-list">
                 <li><strong>Point-in-view search:</strong> Click any spot on the map with <em>What filmed here?</em> to rank clips by camera footprint or track proximity and open Review at that exact second.</li>
@@ -194,7 +194,7 @@ export default function HomePage() {
               <div className="media-frame">
                 <img
                   src="/images/app-archive-point-search.jpg"
-                  alt="Drone Path Desktop Archive with What filmed here point-in-view search active, showing ranked recording matches in the Recordings at this spot popover over the satellite map"
+                  alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
                   width={1600}
                   height={950}
                 />
