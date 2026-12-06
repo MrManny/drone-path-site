@@ -103,7 +103,7 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="archive-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Archive explorer · Updated in v2.0.0</p>
+            <p className="section-kicker">Archive explorer · Updated in v2.2.0</p>
             <h2 id="archive-heading">Search every flight on one map and jump straight to the shot</h2>
             <p>
               Bring footage from local folders and external drives into one searchable library. The app always opens on the map: browse flights by location, play a recording in place, and go straight from a spot on the map to the moment you filmed it.
@@ -132,7 +132,9 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position; recordings without GPS have none. Hover or Tab to highlight a start, then click or press Enter or Space to select it. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
-                <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available.</li>
+                <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available. Works from the keyboard too: move the map under a center crosshair with the arrow keys and press Enter.</li>
+                <li><strong>Recording tags (v2.2.0):</strong> Tag recordings from the sidebar with suggestions as you type, then find them by typing a tag or clicking a tag chip. Pick several tags to show only recordings that have them all.</li>
+                <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight card or recording row to preview eight stills from the clip. Switch the list between <strong>By date</strong> and <strong>No grouping</strong>.</li>
                 <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search. <strong>Clear all</strong> resets search and filters together.</li>
                 <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or open the selected flight&apos;s <strong>Export</strong> menu on the map for its track or a map video.</li>
               </ul>

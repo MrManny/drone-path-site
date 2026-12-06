@@ -17,7 +17,7 @@ const mcpFaq: FaqItem[] = [
   {
     question: 'What is the Drone Path MCP server?',
     answer:
-      'A free, open-source Model Context Protocol server started with npx drone-path mcp. It gives AI assistants such as Claude Desktop and Cursor 11 tools to index, search, score sharpness, and inspect your DJI drone footage and to render flight-path map overlays.',
+      'A free, open-source Model Context Protocol server started with npx drone-path mcp. It gives AI assistants such as Claude Desktop and Cursor 13 tools to index, search, score sharpness, and inspect your DJI drone footage and to render flight-path map overlays.',
   },
   {
     question: 'Does my drone footage get uploaded to the AI provider?',
@@ -122,7 +122,7 @@ export default function McpPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Tool catalog</p>
-            <h2 id="tools-heading">Eleven tools exposed over MCP</h2>
+            <h2 id="tools-heading">Thirteen tools exposed over MCP</h2>
             <p>
               Agents can index clips, search by geography or shot kinematics, analyze and query sharpness timelines, inspect telemetry and frames, and produce NLE markers or map renders.
             </p>
@@ -142,12 +142,12 @@ export default function McpPage() {
                 <tr>
                   <th scope="row"><code>archive_scan</code></th>
                   <td>Index MP4 folders into the SQLite archive</td>
-                  <td><code>dirs</code>, <code>recurse?</code>, <code>prune?</code></td>
+                  <td><code>dirs</code>, <code>recurse?</code>, <code>prune?</code>, <code>limit?</code>, <code>offset?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_clips</code></th>
-                  <td>List matching indexed clips</td>
-                  <td><code>bbox?</code>, <code>after?</code>/<code>afterMs?</code>, <code>before?</code>/<code>beforeMs?</code>, <code>minDistanceM?</code>, <code>availability?</code>, <code>segmentType?</code>, <code>minSmoothness?</code></td>
+                  <td>List matching indexed clips without tracks, 100 per page by default</td>
+                  <td><code>bbox?</code>, <code>after?</code>/<code>afterMs?</code>, <code>before?</code>/<code>beforeMs?</code>, <code>minDistanceM?</code>, <code>availability?</code>, <code>segmentType?</code>, <code>minSmoothness?</code>, <code>tags?</code>, <code>limit?</code>, <code>offset?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_flights</code></th>
@@ -163,6 +163,16 @@ export default function McpPage() {
                   <th scope="row"><code>archive_list_segments</code></th>
                   <td>List kinematic shot segments ordered by smoothness</td>
                   <td>Same filter fields as <code>archive_list_clips</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>archive_tag_clip</code></th>
+                  <td>Add tags to an indexed recording and return its current tags</td>
+                  <td><code>clipPath</code>, <code>tags</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>archive_untag_clip</code></th>
+                  <td>Remove tags from an indexed recording and return its current tags</td>
+                  <td><code>clipPath</code>, <code>tags</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_analyze_sharpness</code></th>

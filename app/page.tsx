@@ -49,7 +49,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.1.0',
+  softwareVersion: '2.2.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -81,11 +81,12 @@ const softwareJsonLd = {
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
     'Desktop flight explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
+    'Recording tags with autocomplete in the Desktop Archive, CLI, and MCP server, plus hover previews of archived clips',
     'Desktop Review timeline with altitude, speed, and labeled shots, plus click-to-seek on the 2D flight path',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings',
     'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
     'DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
-    'Local Model Context Protocol (MCP) server with 11 tools so AI assistants like Claude and Cursor can search and cull your drone footage',
+    'Local Model Context Protocol (MCP) server with 13 tools so AI assistants like Claude and Cursor can search and cull your drone footage',
   ],
   description:
     'Free, open-source tool that extracts GPS telemetry from DJI drone videos, renders synchronized flight-path map overlay videos, exports GPX/KML/GeoJSON tracks, organizes footage in a visual Desktop Archive, replays flights in 3D, scores shot sharpness, and connects AI agents over Model Context Protocol.',
@@ -149,14 +150,14 @@ export default function HomePage() {
             <h2 id="whats-new-heading">What&apos;s new?</h2>
             <div className={styles.highlights}>
               <div className={styles.featured}>
-                <h3>Review timeline <span className={styles.version}>v2.1.0</span></h3>
+                <h3>Recording tags <span className={styles.version}>v2.2.0</span></h3>
                 <p>
-                  Follow altitude, speed, and labeled shots alongside your footage. Select a shot to jump to its start, and see sharpness for recordings with a saved archive analysis.
+                  Label recordings from the Archive sidebar, the CLI, or MCP, with suggestions from your archive as you type. Find them by typing a tag or clicking a tag chip, and pick several tags to show only recordings that have them all.
                 </p>
               </div>
               <ul className={styles.secondary}>
-                <li><strong>Click-to-seek flight map</strong> <span className={styles.version}>v2.1.0</span> – Hover the 2D flight path to see the playback time at the nearest point, then click to jump there.</li>
-                <li><strong>3D flight replay</strong> <span className={styles.version}>v2.0.0</span> – Follow your track over satellite imagery and terrain, with optional OpenStreetMap buildings.</li>
+                <li><strong>Hover previews</strong> <span className={styles.version}>v2.2.0</span> – Rest on a flight card or recording row to preview eight stills from the clip, even for cached offline recordings.</li>
+                <li><strong>Review timeline</strong> <span className={styles.version}>v2.1.0</span> – Follow altitude, speed, and labeled shots alongside your footage, then select a shot to jump to its start.</li>
               </ul>
             </div>
           </section>
@@ -343,7 +344,7 @@ export default function HomePage() {
               </div>
               <h3>MCP server</h3>
               <p>
-                A local Model Context Protocol (MCP) server for Windows, Linux, and macOS that gives Claude Desktop, Cursor, and other AI assistants 11 tools to search your drone footage, score sharpness, inspect frames, export timeline markers, and render overlays—without uploading video.
+                A local Model Context Protocol (MCP) server for Windows, Linux, and macOS that gives Claude Desktop, Cursor, and other AI assistants 13 tools to search your drone footage, score sharpness, inspect frames, export timeline markers, and render overlays—without uploading video.
               </p>
               <Link href="/mcp/" className="card-link">
                 <span>Explore MCP server</span>
