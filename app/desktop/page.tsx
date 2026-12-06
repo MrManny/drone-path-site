@@ -344,6 +344,10 @@ export default function DesktopPage() {
                     <td>Move through recordings in the Archive clip list and open the selected online clip in Review</td>
                   </tr>
                   <tr>
+                    <th scope="row">Arrow keys, <kbd className="kbd">Enter</kbd>, <kbd className="kbd">Esc</kbd></th>
+                    <td>During <strong>What filmed here?</strong>, move the map under the center crosshair, search that spot, or leave search mode</td>
+                  </tr>
+                  <tr>
                     <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd>, <kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
                     <td>Resize the Review map pane when the split-view divider is focused</td>
                   </tr>

@@ -6,7 +6,7 @@ const LLMS_TXT = `# Drone Path
 
 Drone Path decodes embedded DJI CAM meta (DVTM protobuf) and \`.SRT\` sidecar telemetry directly from MP4 recordings without inventing timestamps or interpolating over signal dropouts. Every exported map video matches the source recording's exact frame count and frame rate.
 
-- **Latest highlighted release:** [v2.2.0](https://github.com/MrManny/drone-path/releases/tag/v2.2.0) (recording tags with autocomplete in the Desktop Archive, CLI, and MCP; Archive hover previews and grouping; one Export menu per flight; keyboard point-in-view search; language-aware numbers)
+- **Latest highlighted release:** [v2.2.0](https://github.com/MrManny/drone-path/releases/tag/v2.2.0) (recording tags with autocomplete in the Desktop Archive, CLI, and MCP; Archive hover previews and grouping; one Export menu per flight; keyboard point-in-view search)
 - **Quick start (CLI):** \`npx drone-path "my-flight.mp4"\`
 - **Quick start (MCP):** \`npx drone-path mcp --allow-root /path/to/footage\`
 
@@ -15,7 +15,7 @@ Drone Path decodes embedded DJI CAM meta (DVTM protobuf) and \`.SRT\` sidecar te
 - [Overview](https://dronepath.dev/): Project overview, Desktop Archive spotlight, DJI telemetry extraction (DVTM and \`.SRT\`), map rendering styles, supported export formats, and release highlights.
 - [Desktop app](https://dronepath.dev/desktop/): Electron app for Windows (NSIS / portable) and Linux (AppImage) featuring the flight explorer (watched folders, multi-flight map, "What filmed here?", duration/GPS/date/location filters, combined exports) and synchronized Review workspace (split/PiP/3D playback, live map appearance preview, full-recording video/track export).
 - [CLI & spatial archive](https://dronepath.dev/cli/): Command-line reference for Windows, Linux, and macOS (Node.js 24 or 26) covering batch map rendering, track exports, keyframe extraction with \`--sharpness\`, clip-wide sharpness timelines, and the \`node:sqlite\` spatial archive.
-- [MCP server](https://dronepath.dev/mcp/): Root-confined stdio JSON-RPC 2.0 Model Context Protocol server exposing 11 structured tools for AI agents (Claude Desktop, Cursor, and other MCP hosts).
+- [MCP server](https://dronepath.dev/mcp/): Root-confined stdio JSON-RPC 2.0 Model Context Protocol server exposing 13 structured tools for AI agents (Claude Desktop, Cursor, and other MCP hosts).
 - [News](https://dronepath.dev/news/): Drone Path release highlights and development notes.
 
 ## Machine-Readable & Source Links

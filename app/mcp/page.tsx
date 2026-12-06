@@ -10,7 +10,7 @@ export const metadata: Metadata = createPageMetadata({
     'Free, local Model Context Protocol (MCP) server that lets Claude Desktop, Cursor, and other AI assistants search your DJI drone footage, score shot sharpness, inspect telemetry and frames, and render map overlays.',
   path: '/mcp/',
   ogDescription:
-    'Connect Claude Desktop, Cursor, and other MCP clients to local DJI drone recordings with 11 structured tools and strict --allow-root filesystem confinement. No video uploads.',
+    'Connect Claude Desktop, Cursor, and other MCP clients to local DJI drone recordings with 13 structured tools and strict --allow-root filesystem confinement. No video uploads.',
 });
 
 const mcpFaq: FaqItem[] = [
