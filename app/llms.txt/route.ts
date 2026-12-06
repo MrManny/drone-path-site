@@ -6,7 +6,7 @@ const LLMS_TXT = `# Drone Path
 
 Drone Path decodes embedded DJI CAM meta (DVTM protobuf) and \`.SRT\` sidecar telemetry directly from MP4 recordings without inventing timestamps or interpolating over signal dropouts. Every exported map video matches the source recording's exact frame count and frame rate.
 
-- **Latest highlighted release:** [v2.2.0](https://github.com/MrManny/drone-path/releases/tag/v2.2.0) (recording tags with autocomplete in the Desktop Archive, CLI, and MCP; Archive hover previews and grouping; one Export menu per flight; keyboard point-in-view search; language-aware numbers)
+- **Latest highlighted release:** [v2.2.0](https://github.com/MrManny/drone-path/releases/tag/v2.2.0) (recording tags with autocomplete in the Desktop Archive, CLI, and MCP; Archive hover previews and grouping; one Export menu per flight; keyboard point-in-view search)
 - **Quick start (CLI):** \`npx drone-path "my-flight.mp4"\`
 - **Quick start (MCP):** \`npx drone-path mcp --allow-root /path/to/footage\`
 
