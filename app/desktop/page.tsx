@@ -190,7 +190,6 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Live telemetry:</strong> Speed and altitude appear by default when available, independently of export settings. Hide them under <strong>View → Live telemetry</strong>.</li>
-                <li><strong>Language-aware numbers (v2.2.0):</strong> Readouts, HUD chip values, timeline values, and coordinates follow the selected app language, for example &ldquo;2,5 km&rdquo; in German.</li>
                 <li><strong>Compact window support:</strong> Workspaces and dialogs fit comfortably in smaller windows.</li>
                 <li><strong>Bundled FFmpeg:</strong> Ships with FFmpeg and FFprobe; video export uses system Google Chrome or Microsoft Edge.</li>
               </ul>
