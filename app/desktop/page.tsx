@@ -103,7 +103,7 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="archive-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Archive explorer · Updated in v2.0.0</p>
+            <p className="section-kicker">Archive explorer · Updated in v2.2.0</p>
             <h2 id="archive-heading">Search every flight on one map and jump straight to the shot</h2>
             <p>
               Bring footage from local folders and external drives into one searchable library. The app always opens on the map: browse flights by location, play a recording in place, and go straight from a spot on the map to the moment you filmed it.
@@ -132,9 +132,11 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position; recordings without GPS have none. Hover or Tab to highlight a start, then click or press Enter or Space to select it. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
-                <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available.</li>
-                <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search. <strong>Clear all</strong> resets search and filters together.</li>
-                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or open the selected flight&apos;s <strong>Export</strong> menu on the map for its track or a map video.</li>
+                <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available. From the keyboard, the arrow keys move the map under a center crosshair, Enter searches that spot, and Escape leaves.</li>
+                <li><strong>Recording tags (v2.2.0):</strong> Tag recordings from the sidebar with suggestions from your archive as you type. Type a tag or click a tag chip to find recordings, and pick several tags to show only recordings that have them all.</li>
+                <li><strong>Hover previews (v2.2.0):</strong> Hover or focus a flight card or recording row to preview eight stills from the clip, including cached previews of offline recordings.</li>
+                <li><strong>Flight filters &amp; grouping:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename and tag search. <strong>Clear all</strong> resets search and filters together. Choose <strong>By date</strong> or <strong>No grouping</strong> for the sidebar.</li>
+                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export the current search and filters as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or use the <strong>Export</strong> menu next to <strong>Open in Review</strong> for the selected flight&apos;s <strong>Flight track…</strong> or <strong>Map video…</strong>.</li>
               </ul>
             </div>
           </div>
@@ -173,7 +175,7 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Review timeline (v2.1.0):</strong> Inspect altitude and speed as you scrub, or select a labeled shot to jump to its start. A sharpness lane appears when the recording has a saved archive analysis.</li>
-                <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there.</li>
+                <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there. Zoom the 2D map with the mouse wheel.</li>
                 <li><strong>Back to map:</strong> Opening a recording collapses the Archive sidebar. Back to map restores it and preserves your filters, selection, map viewport, and point-search results.</li>
                 <li><strong>Full-recording playback:</strong> Playback runs at 1× and every export covers the whole recording, so overlays always line up with the source clip.</li>
               </ul>
@@ -188,6 +190,7 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Live telemetry:</strong> Speed and altitude appear by default when available, independently of export settings. Hide them under <strong>View → Live telemetry</strong>.</li>
+                <li><strong>Language-aware numbers (v2.2.0):</strong> Readouts, HUD chip values, timeline values, and coordinates follow the selected app language, for example &ldquo;2,5 km&rdquo; in German.</li>
                 <li><strong>Compact window support:</strong> Workspaces and dialogs fit comfortably in smaller windows.</li>
                 <li><strong>Bundled FFmpeg:</strong> Ships with FFmpeg and FFprobe; video export uses system Google Chrome or Microsoft Edge.</li>
               </ul>
@@ -340,6 +343,10 @@ export default function DesktopPage() {
                   <tr>
                     <th scope="row"><kbd className="kbd">Up</kbd> / <kbd className="kbd">Down</kbd>, <kbd className="kbd">Enter</kbd></th>
                     <td>Move through recordings in the Archive clip list and open the selected online clip in Review</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Arrow keys, <kbd className="kbd">Enter</kbd>, <kbd className="kbd">Esc</kbd></th>
+                    <td>During <strong>What filmed here?</strong>, move the map under the center crosshair, search that spot, or leave search mode</td>
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd>, <kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>

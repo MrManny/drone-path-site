@@ -44,13 +44,14 @@ Archive and synchronized flight-map review player for Windows and Linux:
 
 - **Recording-start bubbles:** Small halos remain visible as map clusters expand into tracks. Each bubble marks the recording's first GPS position; recordings without GPS have none. Hover or Tab to highlight a start, then click or press Enter or Space to select it. Numbered bubbles zoom into nearby starts or open a recording chooser for coincident starts.
 
-- **Flight explorer (Updated in v2.0.0):** The app always opens on the archive map. Add watched folders (\`Add folder…\` or \`File → Open folder…\`) to browse date-grouped flight cards (filename, date, whole-flight duration and distance, GPS status, thumbnail) beside a Canvas-rendered Satellite or Topographic multi-flight map with zoom clustering and hover highlighting. Filter by flight duration, GPS availability, date range, location or folder, and current map view alongside filename search; **Clear all** resets search and filters together. Offline drives stay searchable as dashed tracks, **What filmed here?** point-in-view search jumps straight into Review at the matching second, and **Back to map** returns with filters, selection, and viewport preserved. Export combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or a single flight's track or map video from the selected flight's **Export** menu on the map.
+- **Flight explorer (Updated in v2.0.0):** The app always opens on the archive map. Add watched folders (\`Add folder…\` or \`File → Open folder…\`) to browse date-grouped flight cards (filename, date, whole-flight duration and distance, GPS status, thumbnail) beside a Canvas-rendered Satellite or Topographic multi-flight map with zoom clustering and hover highlighting. Filter by flight duration, GPS availability, date range, location or folder, and current map view alongside filename and tag search; **Clear all** resets search and filters together. Choose **By date** or **No grouping** for the sidebar. Offline drives stay searchable as dashed tracks, **What filmed here?** point-in-view search jumps straight into Review at the matching second (from the keyboard, the arrow keys move the map under a center crosshair, Enter searches, and Escape leaves), and **Back to map** returns with filters, selection, and viewport preserved. Export combined GPX, GeoJSON, KML, KMZ, or offline HTML maps that follow the current search and filters, with optional launch-area redaction, or the selected flight's **Flight track…** or **Map video…** from the **Export** menu next to **Open in Review**.
+- **Recording tags & hover previews (New in v2.2.0):** Tag recordings from the Archive sidebar with suggestions from your archive as you type. Find recordings by typing a tag or clicking a tag chip, and pick several tags to show only recordings that have them all. Tags survive folder moves and rescans while the filename and size stay the same. Hover or focus a flight card or row to preview eight stills, including cached previews of offline recordings.
 - **3D flight replay (New in v2.0.0):** Switch the Review map to **3D** to follow the flight over EOxCloudless satellite imagery and Mapterhorn terrain with Overview and Follow cameras, ground-relative altitude, orbit/tilt/zoom controls, and an opt-in OpenStreetMap **Buildings** overlay with supported roof shapes. Needs an internet connection and WebGL; the 2D map stays available.
-- **Review timeline & map seeking (New in v2.1.0):** Inspect altitude, speed, and labeled shot segments on the timeline, plus sharpness when the recording has a saved archive analysis. Select a shot to jump to its start, or hover the 2D flight path to preview the nearest point's playback time and click to seek there. Rendered videos are unchanged.
+- **Review timeline & map seeking (New in v2.1.0):** Inspect altitude, speed, and labeled shot segments on the timeline, plus sharpness when the recording has a saved archive analysis. Select a shot to jump to its start, or hover the 2D flight path to preview the nearest point's playback time and click to seek there. Zoom the 2D map with the mouse wheel (v2.2.0). Rendered videos are unchanged.
 - **Split view & Picture-in-Picture (\`P\`):** Switch layouts from the Review map toolbar or with \`P\`. Play, pause, and frame-by-frame scrubbing drive both footage and map from one timeline without waiting for tile warm-up. Drag the split-view divider to resize the map pane. Playback is always 1× and exports always cover the full recording (in/out points, loop playback, and the speed selector were removed in v2.0.0).
-- **Compact readout strip:** Inline Speed and Altitude readouts appear by default when available, independently of export settings; toggle them with **View → Live telemetry**. The 2D zoom stepper supports \`auto-fit\` or pinned levels \`2\`–\`19\`. Fits windows down to \`1024×600\`.
+- **Compact readout strip:** Inline Speed and Altitude readouts appear by default when available, independently of export settings; toggle them with **View → Live telemetry**. Numbers, HUD chip values, timeline readouts, and coordinates follow the selected app language, for example "2,5 km" in German (v2.2.0). The 2D zoom stepper supports \`auto-fit\` or pinned levels \`2\`–\`19\`. Fits windows down to \`1024×600\`.
 - **Live map appearance preview:** Switch between Satellite (Esri World Imagery) and Topographic (OpenTopoMap) tiles, trail color presets or custom RGBA hex, Overview vs. Follow camera, and \`HDG\`/\`ALT\`/\`SPD\` HUD chips.
-- **Keyboard shortcuts:** \`Space\`/\`K\` (play/pause), \`Left\`/\`Right\` (1 frame), \`Shift+Left\`/\`Shift+Right\` (1 second), \`Home\`/\`End\`, \`Esc\` (close menus or dialogs), \`P\` (PiP), \`+\`/\`-\` (2D zoom 2–19 or 3D camera zoom), \`Ctrl+O\` (open), \`Alt\`/\`Alt+F\`/\`Alt+V\`/\`Alt+H\` (menu bar), plus \`Up\`/\`Down\`/\`Enter\` in the Archive list and \`Left\`/\`Right\`/\`Home\`/\`End\` on the focused split-view divider to resize the map pane.
+- **Keyboard shortcuts:** \`Space\`/\`K\` (play/pause), \`Left\`/\`Right\` (1 frame), \`Shift+Left\`/\`Shift+Right\` (1 second), \`Home\`/\`End\`, \`Esc\` (close menus or dialogs), \`P\` (PiP), \`+\`/\`-\` (2D zoom 2–19 or 3D camera zoom), \`Ctrl+O\` (open), \`Alt\`/\`Alt+F\`/\`Alt+V\`/\`Alt+H\` (menu bar), plus \`Up\`/\`Down\`/\`Enter\` in the Archive list, arrow keys/\`Enter\`/\`Esc\` during **What filmed here?**, and \`Left\`/\`Right\`/\`Home\`/\`End\` on the focused split-view divider to resize the map pane.
 
 ---
 
@@ -104,6 +105,11 @@ drone-path archive scan /path/to/footage --recurse --json
 drone-path archive list --group-by flight
 drone-path archive list --segment-type smooth-glide --min-smoothness 0.8 --json
 
+# Tag recordings and filter by tags (repeat --tag to require every tag)
+drone-path archive tag add "/footage/DJI_0001.MP4" Castle "Golden hour"
+drone-path archive list --tag castle --tag "golden hour" --json
+drone-path archive tag remove "/footage/DJI_0001.MP4" castle
+
 # 3. Opt in to clip-wide sharpness timeline analysis and query offline
 drone-path archive analyze-sharpness "flight.mp4" --json
 drone-path archive sharpness "flight.mp4" --start-sec 5 --end-sec 20 --json
@@ -120,6 +126,7 @@ drone-path archive export-tracks flights.gpx --redact-launch 150
 - **Kinematic shot segmentation:** Classifies segments into \`takeoff\`, \`landing\`, \`hover\`, \`smooth-glide\`, \`orbit\`, \`gimbal-reveal\`, and \`reposition\` with smoothness scores from 0 to 1.
 - **Sharpness timelines:** \`archive analyze-sharpness\` caches FFmpeg \`blurdetect\` scores (\`sampled\` 1/sec or \`every-frame\`) in SQLite; \`archive sharpness\` queries ranges offline or exports full NDJSON timelines.
 - **3D camera gaze search:** Projects an approximate 75°×50° ground footprint from DVTM gimbal yaw and attitude.
+- **Recording tags (New in v2.2.0):** \`archive tag add\` / \`archive tag remove\` label indexed clips (even on disconnected drives); \`archive list\` and \`archive near\` accept \`--tag\` and include a \`tags\` array in JSON results.
 - **Offline drive tracking:** Remembers indexed clips even when external drives are disconnected (\`offline\` vs. \`online\`).
 
 ---
@@ -160,19 +167,23 @@ Local stdio JSON-RPC 2.0 Model Context Protocol server so raw 4K footage stays o
 - \`render_map_video\` caps calls at 10 recordings.
 - Diagnostics go to \`stderr\` with absolute filesystem paths redacted.
 
-### Eleven Exposed MCP Tools
+### Thirteen Exposed MCP Tools
 
-1. \`archive_scan\`: Index MP4 folders into the SQLite archive (\`dirs\`, \`recurse?\`, \`prune?\`)
-2. \`archive_list_clips\`: List matching indexed clips (\`bbox?\`, \`after?\`/\`afterMs?\`, \`before?\`/\`beforeMs?\`, \`minDistanceM?\`, \`availability?\`, \`segmentType?\`, \`minSmoothness?\`)
-3. \`archive_list_flights\`: List matching clips grouped into inferred flights (same filter fields as \`archive_list_clips\`)
+\`archive_scan\`, \`archive_list_clips\`, and \`archive_list_flights\` return compact, paginated results: \`limit\` (default 100, up to 1000) and \`offset\`, with \`total\` alongside the page \`count\`, and no clip tracks (use \`clip_get_telemetry\`). Tool text is a short summary; read \`structuredContent\` for the full result.
+
+1. \`archive_scan\`: Index MP4 folders into the SQLite archive (\`dirs\`, \`recurse?\`, \`prune?\`, \`limit?\`, \`offset?\`)
+2. \`archive_list_clips\`: List matching indexed clips (\`bbox?\`, \`after?\`/\`afterMs?\`, \`before?\`/\`beforeMs?\`, \`minDistanceM?\`, \`availability?\`, \`segmentType?\`, \`minSmoothness?\`, \`tags?\`, \`limit?\`, \`offset?\`)
+3. \`archive_list_flights\`: List matching clips grouped into inferred flights (same filter and paging fields as \`archive_list_clips\`; pages count flights)
 4. \`archive_find_at_point\`: Find clips passing near or viewing a coordinate (\`lat\`, \`lon\`, \`radiusM?\`, \`includeGaze?\`)
-5. \`archive_list_segments\`: List kinematic shot segments ordered by smoothness (same filter fields as \`archive_list_clips\`)
-6. \`archive_analyze_sharpness\`: Opt in to clip-wide sharpness analysis and cache the timeline in SQLite (\`videoPath\`, \`mode?\`, \`analysisWidth?\`, \`minEdgeCoverage?\`, \`force?\`)
-7. \`archive_get_sharpness\`: Query stored sharpness timelines offline (bounded) or export full NDJSON (\`videoPath\`, \`mode?\`, \`startSec?\`, \`endSec?\`, \`limit?\`, \`offset?\`, \`outPath?\`)
-8. \`clip_get_telemetry\`: Probe a clip and return telemetry summary, shot segments, and sampled track records (\`videoPath\`, \`includeSamples?\`, \`maxSamples?\` 1–2000)
-9. \`clip_extract_keyframes\`: Extract JPEG keyframes, telemetry snapshots, and optional sharpness scores (\`videoPath\`, \`at\`, \`maxWidth?\`, \`outDir?\`, \`sharpness?\`)
-10. \`export_markers\`: Write DaVinci Resolve CSV or FCPXML markers from explicit ranges or archive filters (\`outputPath\`, \`ranges?\` or \`filters?\`)
-11. \`render_map_video\`: Render flight-path map overlay videos and optional tracks, max 10 inputs per call (\`inputs\`, \`style?\`, \`view?\`, \`zoom?\`, \`trailColor?\`, \`hud?\`, \`codec?\`, \`quality?\`, \`trackOut?\`)
+5. \`archive_list_segments\`: List kinematic shot segments ordered by smoothness (same filter fields as \`archive_list_clips\`, without paging)
+6. \`archive_tag_clip\`: Add tags to an indexed recording and return its current tags (\`clipPath\`, \`tags\`)
+7. \`archive_untag_clip\`: Remove tags from an indexed recording and return its current tags (\`clipPath\`, \`tags\`)
+8. \`archive_analyze_sharpness\`: Opt in to clip-wide sharpness analysis and cache the timeline in SQLite (\`videoPath\`, \`mode?\`, \`analysisWidth?\`, \`minEdgeCoverage?\`, \`force?\`)
+9. \`archive_get_sharpness\`: Query stored sharpness timelines offline (bounded) or export full NDJSON (\`videoPath\`, \`mode?\`, \`startSec?\`, \`endSec?\`, \`limit?\`, \`offset?\`, \`outPath?\`)
+10. \`clip_get_telemetry\`: Probe a clip and return telemetry summary, shot segments, and sampled track records (\`videoPath\`, \`includeSamples?\`, \`maxSamples?\` 1–2000)
+11. \`clip_extract_keyframes\`: Extract JPEG keyframes, telemetry snapshots, and optional sharpness scores (\`videoPath\`, \`at\`, \`maxWidth?\`, \`outDir?\`, \`sharpness?\`)
+12. \`export_markers\`: Write DaVinci Resolve CSV or FCPXML markers from explicit ranges or archive filters (\`outputPath\`, \`ranges?\` or \`filters?\`)
+13. \`render_map_video\`: Render flight-path map overlay videos and optional tracks, max 10 inputs per call (\`inputs\`, \`style?\`, \`view?\`, \`zoom?\`, \`trailColor?\`, \`hud?\`, \`codec?\`, \`quality?\`, \`trackOut?\`)
 `;
 
 export function GET() {

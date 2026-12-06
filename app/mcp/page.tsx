@@ -10,14 +10,14 @@ export const metadata: Metadata = createPageMetadata({
     'Free, local Model Context Protocol (MCP) server that lets Claude Desktop, Cursor, and other AI assistants search your DJI drone footage, score shot sharpness, inspect telemetry and frames, and render map overlays.',
   path: '/mcp/',
   ogDescription:
-    'Connect Claude Desktop, Cursor, and other MCP clients to local DJI drone recordings with 11 structured tools and strict --allow-root filesystem confinement. No video uploads.',
+    'Connect Claude Desktop, Cursor, and other MCP clients to local DJI drone recordings with 13 structured tools and strict --allow-root filesystem confinement. No video uploads.',
 });
 
 const mcpFaq: FaqItem[] = [
   {
     question: 'What is the Drone Path MCP server?',
     answer:
-      'A free, open-source Model Context Protocol server started with npx drone-path mcp. It gives AI assistants such as Claude Desktop and Cursor 11 tools to index, search, score sharpness, and inspect your DJI drone footage and to render flight-path map overlays.',
+      'A free, open-source Model Context Protocol server started with npx drone-path mcp. It gives AI assistants such as Claude Desktop and Cursor 13 tools to index, search, tag, score sharpness, and inspect your DJI drone footage and to render flight-path map overlays.',
   },
   {
     question: 'Does my drone footage get uploaded to the AI provider?',
@@ -122,9 +122,9 @@ export default function McpPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Tool catalog</p>
-            <h2 id="tools-heading">Eleven tools exposed over MCP</h2>
+            <h2 id="tools-heading">Thirteen tools exposed over MCP</h2>
             <p>
-              Agents can index clips, search by geography or shot kinematics, analyze and query sharpness timelines, inspect telemetry and frames, and produce NLE markers or map renders.
+              Agents can index and tag clips, search by geography, shot kinematics, or tags, analyze and query sharpness timelines, inspect telemetry and frames, and produce NLE markers or map renders. Clip and flight listings return compact pages (100 results by default, up to 1,000) with a <span className="inline-code">total</span> count and without clip tracks; read <span className="inline-code">structuredContent</span> for the full result.
             </p>
           </div>
 
@@ -142,17 +142,17 @@ export default function McpPage() {
                 <tr>
                   <th scope="row"><code>archive_scan</code></th>
                   <td>Index MP4 folders into the SQLite archive</td>
-                  <td><code>dirs</code>, <code>recurse?</code>, <code>prune?</code></td>
+                  <td><code>dirs</code>, <code>recurse?</code>, <code>prune?</code>, <code>limit?</code>, <code>offset?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_clips</code></th>
                   <td>List matching indexed clips</td>
-                  <td><code>bbox?</code>, <code>after?</code>/<code>afterMs?</code>, <code>before?</code>/<code>beforeMs?</code>, <code>minDistanceM?</code>, <code>availability?</code>, <code>segmentType?</code>, <code>minSmoothness?</code></td>
+                  <td><code>bbox?</code>, <code>after?</code>/<code>afterMs?</code>, <code>before?</code>/<code>beforeMs?</code>, <code>minDistanceM?</code>, <code>availability?</code>, <code>segmentType?</code>, <code>minSmoothness?</code>, <code>tags?</code>, <code>limit?</code> (1–1000), <code>offset?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_flights</code></th>
                   <td>List matching clips grouped into inferred flights</td>
-                  <td>Same filter fields as <code>archive_list_clips</code></td>
+                  <td>Same filter and paging fields as <code>archive_list_clips</code> (pages count flights)</td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_find_at_point</code></th>
@@ -162,7 +162,17 @@ export default function McpPage() {
                 <tr>
                   <th scope="row"><code>archive_list_segments</code></th>
                   <td>List kinematic shot segments ordered by smoothness</td>
-                  <td>Same filter fields as <code>archive_list_clips</code></td>
+                  <td>Same filter fields as <code>archive_list_clips</code>, without paging</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>archive_tag_clip</code></th>
+                  <td>Add tags to an indexed recording and return its current tags</td>
+                  <td><code>clipPath</code>, <code>tags</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>archive_untag_clip</code></th>
+                  <td>Remove tags from an indexed recording and return its current tags</td>
+                  <td><code>clipPath</code>, <code>tags</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_analyze_sharpness</code></th>

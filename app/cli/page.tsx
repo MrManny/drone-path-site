@@ -72,6 +72,12 @@ const archiveExamples: TerminalExample[] = [
     result: 'Found 3 flights',
   },
   {
+    note: 'Tag a recording, then list clips that have every given tag',
+    command: 'drone-path archive tag add "/footage/DJI_0001.MP4" Castle "Golden hour" && drone-path archive list --tag castle --tag "golden hour" --json',
+    processing: 'Updating tags and filtering clips…',
+    result: 'Found 1 matching clip',
+  },
+  {
     note: 'Find smooth-glide shots',
     command: 'drone-path archive list --segment-type smooth-glide --min-smoothness 0.8 --json',
     processing: 'Filtering shots by type and smoothness…',
@@ -322,7 +328,7 @@ export default function CliPage() {
             <p className="section-kicker">Footage library</p>
             <h2 id="archive-heading">Organize and search your drone footage by location</h2>
             <p>
-              <span className="inline-code">drone-path archive</span> indexes clips incrementally into a local spatial archive (Node 24&apos;s built-in <span className="inline-code">node:sqlite</span>, zero native addons) and remembers footage even when external drives are disconnected (<span className="inline-code">offline</span> vs. <span className="inline-code">online</span>).
+              <span className="inline-code">drone-path archive</span> indexes clips incrementally into a local spatial archive (Node 24&apos;s built-in <span className="inline-code">node:sqlite</span>, zero native addons) and remembers footage even when external drives are disconnected (<span className="inline-code">offline</span> vs. <span className="inline-code">online</span>). Tag recordings with <span className="inline-code">archive tag add</span> and <span className="inline-code">archive tag remove</span>, then filter <span className="inline-code">archive list</span> or <span className="inline-code">archive near</span> with <span className="inline-code">--tag</span>.
             </p>
           </div>
 
