@@ -152,7 +152,7 @@ export default function McpPage() {
                 <tr>
                   <th scope="row"><code>archive_list_flights</code></th>
                   <td>List matching clips grouped into inferred flights</td>
-                  <td>Same filter and paging fields as <code>archive_list_clips</code> (pages count flights)</td>
+                  <td>Same filter fields as <code>archive_list_clips</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_find_at_point</code></th>

@@ -136,7 +136,7 @@ export default function DesktopPage() {
                 <li><strong>Recording tags (v2.2.0):</strong> Tag recordings from the sidebar with suggestions as you type, then find them by typing a tag or clicking a tag chip. Pick several tags to show only recordings that have them all.</li>
                 <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight card or recording row to preview eight stills from the clip. Switch the list between <strong>By date</strong> and <strong>No grouping</strong>.</li>
                 <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search. <strong>Clear all</strong> resets search and filters together.</li>
-                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export the current search and filters as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or use the <strong>Export</strong> menu next to <strong>Open in Review</strong> for the selected flight&apos;s <strong>Flight track…</strong> or <strong>Map video…</strong>.</li>
+                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or open the selected flight&apos;s <strong>Export</strong> menu on the map for its track or a map video.</li>
               </ul>
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Review timeline (v2.1.0):</strong> Inspect altitude and speed as you scrub, or select a labeled shot to jump to its start. A sharpness lane appears when the recording has a saved archive analysis.</li>
-                <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there. Zoom the 2D map with the mouse wheel.</li>
+                <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there.</li>
                 <li><strong>Back to map:</strong> Opening a recording collapses the Archive sidebar. Back to map restores it and preserves your filters, selection, map viewport, and point-search results.</li>
                 <li><strong>Full-recording playback:</strong> Playback runs at 1× and every export covers the whole recording, so overlays always line up with the source clip.</li>
               </ul>
