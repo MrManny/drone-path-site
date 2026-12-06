@@ -131,11 +131,11 @@ export default function DesktopPage() {
                 Explore grouped flights on a Satellite or Topographic Canvas map that clusters clips at wide zoom and keeps small start bubbles visible as detailed tracks appear. Click any spot or track to jump into Review.
               </p>
               <ul className="feature-list">
-                <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position; recordings without GPS have none. Hover or Tab to highlight a start, then click or press Enter or Space to select it. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
+                <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
                 <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available. Works from the keyboard too: move the map under a center crosshair with the arrow keys and press Enter.</li>
                 <li><strong>Recording tags (v2.2.0):</strong> Tag recordings from the sidebar with suggestions as you type, then find them by typing a tag or clicking a tag chip. Pick several tags to show only recordings that have them all.</li>
-                <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight card or recording row to preview eight stills from the clip. Switch the list between <strong>By date</strong> and <strong>No grouping</strong>.</li>
-                <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search. <strong>Clear all</strong> resets search and filters together.</li>
+                <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight card or recording row to preview eight stills from the clip.</li>
+                <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search.</li>
                 <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or open the selected flight&apos;s <strong>Export</strong> menu on the map for its track or a map video.</li>
               </ul>
             </div>
@@ -171,13 +171,11 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Side-by-side footage and live flight map</h3>
               <p>
-                Open any clip directly or click <strong>Open in Review</strong> from the Archive to inspect your recording beside a synchronized flight map with a compact telemetry and zoom strip. Drag the divider to resize the map pane.
+                Open any clip directly or click <strong>Open in Review</strong> from the Archive to inspect your recording beside a synchronized flight map with a compact telemetry and zoom strip.
               </p>
               <ul className="feature-list">
                 <li><strong>Review timeline (v2.1.0):</strong> Inspect altitude and speed as you scrub, or select a labeled shot to jump to its start. A sharpness lane appears when the recording has a saved archive analysis.</li>
                 <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there.</li>
-                <li><strong>Back to map:</strong> Opening a recording collapses the Archive sidebar. Back to map restores it and preserves your filters, selection, map viewport, and point-search results.</li>
-                <li><strong>Full-recording playback:</strong> Playback runs at 1× and every export covers the whole recording, so overlays always line up with the source clip.</li>
               </ul>
             </div>
           </div>
@@ -188,11 +186,6 @@ export default function DesktopPage() {
               <p>
                 Use the Review map toolbar or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
               </p>
-              <ul className="feature-list">
-                <li><strong>Live telemetry:</strong> Speed and altitude appear by default when available, independently of export settings. Hide them under <strong>View → Live telemetry</strong>.</li>
-                <li><strong>Compact window support:</strong> Workspaces and dialogs fit comfortably in smaller windows.</li>
-                <li><strong>Bundled FFmpeg:</strong> Ships with FFmpeg and FFprobe; video export uses system Google Chrome or Microsoft Edge.</li>
-              </ul>
             </div>
 
             <figure className="media-figure">
@@ -228,7 +221,7 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>3D flight replay</h3>
               <p>
-                New in v2.0.0: choose <strong>3D</strong> on the Review map to see the flight from an aerial angle over satellite imagery and terrain. Switching between 2D and 3D keeps playback going.
+                New in v2.0.0: choose <strong>3D</strong> on the Review map to see the flight from an aerial angle over satellite imagery and terrain.
               </p>
               <ul className="feature-list">
                 <li><strong>Overview &amp; Follow cameras:</strong> Keep the camera on the drone as you play or scrub, then right-drag to orbit or tilt and scroll to zoom.</li>
@@ -288,7 +281,7 @@ export default function DesktopPage() {
             <p className="section-kicker">Keyboard &amp; accessibility</p>
             <h2 id="shortcuts-heading">Full keyboard control across Archive, Review, and menu bar</h2>
             <p>
-              Every transport command, zoom step, Archive list row, split-view divider, and menu item is reachable from the keyboard, paired with an offline user manual under <strong>Help → User manual</strong> and automatic updates for packaged releases.
+              Every transport command, zoom step, Archive list row, split-view divider, and menu item is reachable from the keyboard.
             </p>
           </div>
 
