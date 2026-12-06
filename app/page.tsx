@@ -251,19 +251,19 @@ export default function HomePage() {
               <video
                 src="/videos/footage-map-demo.mp4"
                 poster="/images/footage-map-demo-poster.jpg"
-                width={1112}
-                height={400}
+                width={1200}
+                height={432}
                 autoPlay
                 controls
                 muted
                 loop
                 playsInline
                 preload="metadata"
-                aria-label="DJI footage of an autumn forest flight playing next to its rendered satellite map, where the flight trail grows in sync with the video"
+                aria-label="DJI footage near Hochosterwitz Castle alongside a satellite map with a growing flight trail, heading, altitude, and speed"
               />
             </div>
             <figcaption className="media-caption">
-              DJI footage (left) next to its rendered satellite map overlay (right), 2× speed
+              DJI footage near Hochosterwitz Castle, Austria (left), next to the synchronized satellite map video rendered by Drone Path (right).
             </figcaption>
           </figure>
 
