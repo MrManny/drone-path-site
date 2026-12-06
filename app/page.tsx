@@ -81,7 +81,7 @@ const softwareJsonLd = {
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
     'Desktop flight explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
-    'Freeform recording tags in the Desktop Archive, the CLI, and the MCP server',
+    'Recording tags with autocomplete in the Desktop Archive, CLI, and MCP server, plus hover previews of archived clips',
     'Desktop Review timeline with altitude, speed, and labeled shots, plus click-to-seek on the 2D flight path',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings',
     'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
@@ -152,12 +152,12 @@ export default function HomePage() {
               <div className={styles.featured}>
                 <h3>Recording tags <span className={styles.version}>v2.2.0</span></h3>
                 <p>
-                  Label recordings with your own tags in the Archive sidebar, with suggestions as you type. Click a tag chip or combine several tags to show only matching recordings, or tag and filter from the CLI and MCP server.
+                  Label recordings from the Archive sidebar, the CLI, or MCP, with suggestions from your archive as you type. Find them by typing a tag or clicking a tag chip, and pick several tags to show only recordings that have them all.
                 </p>
               </div>
               <ul className={styles.secondary}>
-                <li><strong>Hover previews</strong> <span className={styles.version}>v2.2.0</span> – Hover or focus a flight card to flip through eight stills from the recording, even for cached offline clips.</li>
-                <li><strong>Review timeline</strong> <span className={styles.version}>v2.1.0</span> – Follow altitude, speed, and labeled shots alongside your footage, and click the 2D flight path to jump there.</li>
+                <li><strong>Hover previews</strong> <span className={styles.version}>v2.2.0</span> – Rest on a flight card or recording row to preview eight stills from the clip, even for cached offline recordings.</li>
+                <li><strong>Review timeline</strong> <span className={styles.version}>v2.1.0</span> – Follow altitude, speed, and labeled shots alongside your footage, then select a shot to jump to its start.</li>
               </ul>
             </div>
           </section>
@@ -183,7 +183,6 @@ export default function HomePage() {
               <ul className="feature-list">
                 <li><strong>Point-in-view search:</strong> Click any spot on the map with <em>What filmed here?</em> to rank clips by camera footprint or track proximity and open Review at that exact second.</li>
                 <li><strong>Flight filters:</strong> Narrow flights by total duration, GPS availability, date range, location or folder, and the current map view.</li>
-                <li><strong>Recording tags:</strong> Label recordings with your own tags, then click a tag chip or combine tags to show only matching recordings.</li>
                 <li><strong>Combined exports:</strong> Save filtered flights as GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction.</li>
               </ul>
               <Link href="/desktop/#archive-heading" className={`card-link ${styles.archiveCta}`}>

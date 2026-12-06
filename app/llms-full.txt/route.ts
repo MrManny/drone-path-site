@@ -44,8 +44,7 @@ Archive and synchronized flight-map review player for Windows and Linux:
 
 - **Recording-start bubbles:** Small halos remain visible as map clusters expand into tracks. Each bubble marks the recording's first GPS position; recordings without GPS have none. Hover or Tab to highlight a start, then click or press Enter or Space to select it. Numbered bubbles zoom into nearby starts or open a recording chooser for coincident starts.
 
-- **Flight explorer (Updated in v2.0.0):** The app always opens on the archive map. Add watched folders (\`Add folder…\` or \`File → Open folder…\`) to browse date-grouped flight cards (filename, date, whole-flight duration and distance, GPS status, thumbnail) beside a Canvas-rendered Satellite or Topographic multi-flight map with zoom clustering and hover highlighting. Filter by flight duration, GPS availability, date range, location or folder, and current map view alongside filename and tag search; **Clear all** resets search and filters together. Choose **By date** or **No grouping** for the sidebar. Offline drives stay searchable as dashed tracks, **What filmed here?** point-in-view search jumps straight into Review at the matching second (from the keyboard, the arrow keys move the map under a center crosshair, Enter searches, and Escape leaves), and **Back to map** returns with filters, selection, and viewport preserved. Export combined GPX, GeoJSON, KML, KMZ, or offline HTML maps that follow the current search and filters, with optional launch-area redaction, or the selected flight's **Flight track…** or **Map video…** from the **Export** menu next to **Open in Review**.
-- **Recording tags & hover previews (New in v2.2.0):** Tag recordings from the Archive sidebar with suggestions from your archive as you type. Find recordings by typing a tag or clicking a tag chip, and pick several tags to show only recordings that have them all. Tags survive folder moves and rescans while the filename and size stay the same. Hover or focus a flight card or row to preview eight stills, including cached previews of offline recordings.
+- **Flight explorer (Updated in v2.2.0):** The app always opens on the archive map. Add watched folders (\`Add folder…\` or \`File → Open folder…\`) to browse date-grouped flight cards (filename, date, whole-flight duration and distance, GPS status, thumbnail) beside a Canvas-rendered Satellite or Topographic multi-flight map with zoom clustering and hover highlighting. Filter by flight duration, GPS availability, date range, location or folder, and current map view alongside filename or tag search; **Clear all** resets search and filters together. Tag recordings from the sidebar with autocomplete, click a tag chip to filter, and pick several tags to require them all (New in v2.2.0). Hover or focus a flight card or recording row to preview eight stills, and switch the list between **By date** and **No grouping** (New in v2.2.0). Offline drives stay searchable as dashed tracks, **What filmed here?** point-in-view search jumps straight into Review at the matching second, and **Back to map** returns with filters, selection, and viewport preserved. Export combined GPX, GeoJSON, KML, KMZ, or offline HTML maps that follow the current search and filters, with optional launch-area redaction, or the selected flight's **Flight track…** or **Map video…** from the **Export** menu next to **Open in Review**.
 - **3D flight replay (New in v2.0.0):** Switch the Review map to **3D** to follow the flight over EOxCloudless satellite imagery and Mapterhorn terrain with Overview and Follow cameras, ground-relative altitude, orbit/tilt/zoom controls, and an opt-in OpenStreetMap **Buildings** overlay with supported roof shapes. Needs an internet connection and WebGL; the 2D map stays available.
 - **Review timeline & map seeking (New in v2.1.0):** Inspect altitude, speed, and labeled shot segments on the timeline, plus sharpness when the recording has a saved archive analysis. Select a shot to jump to its start, or hover the 2D flight path to preview the nearest point's playback time and click to seek there. Zoom the 2D map with the mouse wheel (v2.2.0). Rendered videos are unchanged.
 - **Split view & Picture-in-Picture (\`P\`):** Switch layouts from the Review map toolbar or with \`P\`. Play, pause, and frame-by-frame scrubbing drive both footage and map from one timeline without waiting for tile warm-up. Drag the split-view divider to resize the map pane. Playback is always 1× and exports always cover the full recording (in/out points, loop playback, and the speed selector were removed in v2.0.0).
@@ -105,19 +104,18 @@ drone-path archive scan /path/to/footage --recurse --json
 drone-path archive list --group-by flight
 drone-path archive list --segment-type smooth-glide --min-smoothness 0.8 --json
 
-# Tag recordings and filter by tags (repeat --tag to require every tag)
-drone-path archive tag add "/footage/DJI_0001.MP4" Castle "Golden hour"
-drone-path archive list --tag castle --tag "golden hour" --json
-drone-path archive tag remove "/footage/DJI_0001.MP4" castle
-
 # 3. Opt in to clip-wide sharpness timeline analysis and query offline
 drone-path archive analyze-sharpness "flight.mp4" --json
 drone-path archive sharpness "flight.mp4" --start-sec 5 --end-sec 20 --json
 
-# 4. Find clips passing within 250 m of a coordinate or viewing it in camera gaze
+# 4. Tag a recording and find clips by tag
+drone-path archive tag add "flight.mp4" "Golden hour"
+drone-path archive list --tag "golden hour" --json
+
+# 5. Find clips passing within 250 m of a coordinate or viewing it in camera gaze
 drone-path archive near 46.62,14.31 --radius 250 --include-gaze --json
 
-# 5. Export NLE markers, standalone HTML maps, or launch-redacted combined tracks
+# 6. Export NLE markers, standalone HTML maps, or launch-redacted combined tracks
 drone-path archive export-markers shots.csv --segment-type smooth-glide
 drone-path archive export-map flights.html --include-gaze --redact-launch 150
 drone-path archive export-tracks flights.gpx --redact-launch 150
@@ -126,7 +124,6 @@ drone-path archive export-tracks flights.gpx --redact-launch 150
 - **Kinematic shot segmentation:** Classifies segments into \`takeoff\`, \`landing\`, \`hover\`, \`smooth-glide\`, \`orbit\`, \`gimbal-reveal\`, and \`reposition\` with smoothness scores from 0 to 1.
 - **Sharpness timelines:** \`archive analyze-sharpness\` caches FFmpeg \`blurdetect\` scores (\`sampled\` 1/sec or \`every-frame\`) in SQLite; \`archive sharpness\` queries ranges offline or exports full NDJSON timelines.
 - **3D camera gaze search:** Projects an approximate 75°×50° ground footprint from DVTM gimbal yaw and attitude.
-- **Recording tags (New in v2.2.0):** \`archive tag add\` / \`archive tag remove\` label indexed clips (even on disconnected drives); \`archive list\` and \`archive near\` accept \`--tag\` and include a \`tags\` array in JSON results.
 - **Offline drive tracking:** Remembers indexed clips even when external drives are disconnected (\`offline\` vs. \`online\`).
 
 ---
@@ -169,13 +166,11 @@ Local stdio JSON-RPC 2.0 Model Context Protocol server so raw 4K footage stays o
 
 ### Thirteen Exposed MCP Tools
 
-\`archive_scan\`, \`archive_list_clips\`, and \`archive_list_flights\` return compact, paginated results: \`limit\` (default 100, up to 1000) and \`offset\`, with \`total\` alongside the page \`count\`, and no clip tracks (use \`clip_get_telemetry\`). Tool text is a short summary; read \`structuredContent\` for the full result.
-
 1. \`archive_scan\`: Index MP4 folders into the SQLite archive (\`dirs\`, \`recurse?\`, \`prune?\`, \`limit?\`, \`offset?\`)
-2. \`archive_list_clips\`: List matching indexed clips (\`bbox?\`, \`after?\`/\`afterMs?\`, \`before?\`/\`beforeMs?\`, \`minDistanceM?\`, \`availability?\`, \`segmentType?\`, \`minSmoothness?\`, \`tags?\`, \`limit?\`, \`offset?\`)
+2. \`archive_list_clips\`: List matching indexed clips (\`bbox?\`, \`after?\`/\`afterMs?\`, \`before?\`/\`beforeMs?\`, \`minDistanceM?\`, \`availability?\`, \`segmentType?\`, \`minSmoothness?\`, \`tags?\`, \`limit?\` (default 100, up to 1000), \`offset?\`; results omit tracks)
 3. \`archive_list_flights\`: List matching clips grouped into inferred flights (same filter and paging fields as \`archive_list_clips\`; pages count flights)
 4. \`archive_find_at_point\`: Find clips passing near or viewing a coordinate (\`lat\`, \`lon\`, \`radiusM?\`, \`includeGaze?\`)
-5. \`archive_list_segments\`: List kinematic shot segments ordered by smoothness (same filter fields as \`archive_list_clips\`, without paging)
+5. \`archive_list_segments\`: List kinematic shot segments ordered by smoothness (same filter fields as \`archive_list_clips\`)
 6. \`archive_tag_clip\`: Add tags to an indexed recording and return its current tags (\`clipPath\`, \`tags\`)
 7. \`archive_untag_clip\`: Remove tags from an indexed recording and return its current tags (\`clipPath\`, \`tags\`)
 8. \`archive_analyze_sharpness\`: Opt in to clip-wide sharpness analysis and cache the timeline in SQLite (\`videoPath\`, \`mode?\`, \`analysisWidth?\`, \`minEdgeCoverage?\`, \`force?\`)
