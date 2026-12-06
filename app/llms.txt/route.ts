@@ -6,7 +6,7 @@ const LLMS_TXT = `# Drone Path
 
 Drone Path decodes embedded DJI CAM meta (DVTM protobuf) and \`.SRT\` sidecar telemetry directly from MP4 recordings without inventing timestamps or interpolating over signal dropouts. Every exported map video matches the source recording's exact frame count and frame rate.
 
-- **Latest highlighted release:** [v2.1.0](https://github.com/MrManny/drone-path/releases/tag/v2.1.0) (Desktop Review timeline with altitude, speed, labeled shots, and sharpness when analyzed; click-to-seek on the 2D flight path; Windows installer launch fix)
+- **Latest highlighted release:** [v2.2.0](https://github.com/MrManny/drone-path/releases/tag/v2.2.0) (recording tags with autocomplete in the Desktop Archive, CLI, and MCP; Archive hover previews and grouping; one Export menu per flight; keyboard point-in-view search; language-aware numbers)
 - **Quick start (CLI):** \`npx drone-path "my-flight.mp4"\`
 - **Quick start (MCP):** \`npx drone-path mcp --allow-root /path/to/footage\`
 
@@ -20,7 +20,7 @@ Drone Path decodes embedded DJI CAM meta (DVTM protobuf) and \`.SRT\` sidecar te
 
 ## Machine-Readable & Source Links
 
-- [Full plain-text documentation](https://dronepath.dev/llms-full.txt): Consolidated Markdown reference of Desktop Archive features, CLI flags, archive commands, MCP configuration, and all 11 MCP tools.
+- [Full plain-text documentation](https://dronepath.dev/llms-full.txt): Consolidated Markdown reference of Desktop Archive features, CLI flags, archive commands, MCP configuration, and all 13 MCP tools.
 - [Sitemap](https://dronepath.dev/sitemap.xml): XML sitemap of all pages and screenshots.
 - [GitHub repository](https://github.com/MrManny/drone-path): Source code, issue tracker, and full CLI manual (\`docs/user/cli.md\`).
 - [Releases](https://github.com/MrManny/drone-path/releases): Packaged desktop downloads and release notes.

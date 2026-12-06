@@ -84,6 +84,12 @@ const archiveExamples: TerminalExample[] = [
     result: 'Returned 16 sharpness samples',
   },
   {
+    note: 'Tag a recording and find clips by tag',
+    command: 'drone-path archive tag add "flight.mp4" "Golden hour" && drone-path archive list --tag "golden hour" --json',
+    processing: 'Updating tags and filtering clips…',
+    result: 'Found 1 matching clip',
+  },
+  {
     note: 'Find clips that passed near or looked toward a coordinate',
     command: 'drone-path archive near 46.62,14.31 --radius 250 --include-gaze --json',
     processing: 'Checking flight tracks and camera footprints…',
