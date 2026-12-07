@@ -4,7 +4,7 @@ import { SITE_URL } from '../lib/metadata';
 
 export const dynamic = 'force-static';
 
-const LAST_MODIFIED = '2026-12-04';
+const LAST_MODIFIED = '2026-12-07';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         `${baseUrl}/images/app-archive-workspace.jpg`,
         `${baseUrl}/images/app-archive-point-search.jpg`,
-        `${baseUrl}/images/app-review-3d.jpg`,
+        `${baseUrl}/images/app-review-3d-trees.jpg`,
         `${baseUrl}/images/example-map-satellite.jpg`,
         `${baseUrl}/images/example-map-topo-hud.jpg`,
       ],
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         `${baseUrl}/images/app-archive-workspace.jpg`,
         `${baseUrl}/images/app-archive-point-search.jpg`,
-        `${baseUrl}/images/app-review-3d.jpg`,
+        `${baseUrl}/images/app-review-3d-trees.jpg`,
         `${baseUrl}/images/app-review-split.jpg`,
         `${baseUrl}/images/app-review-overlay.jpg`,
         `${baseUrl}/images/app-review-map-appearance.jpg`,

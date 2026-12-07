@@ -23,6 +23,10 @@
   color: var(--text-2);
 }
 
+.featured {
+  display: grid;
+  gap: 20px;
+}
 .featured h3 {
   margin: 0 0 6px;
   font-size: clamp(1.25rem, 2vw, 1.5rem);
@@ -35,6 +39,7 @@
 
 .version {
   margin-inline-start: 0.25em;
+  white-space: nowrap;
   color: var(--text-3);
   font: 0.8125rem var(--font-mono);
 }

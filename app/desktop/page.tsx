@@ -186,6 +186,9 @@ export default function DesktopPage() {
               <p>
                 Use the Review map toolbar or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
               </p>
+              <p>
+                New in v2.3.0: drag the overlay to move it, resize it from any edge or corner, and choose <strong>Reset PiP layout</strong> to restore it.
+              </p>
             </div>
 
             <figure className="media-figure">
@@ -207,14 +210,14 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <div className="media-frame">
                 <img
-                  src="/images/app-review-3d.jpg"
-                  alt="Drone Path 3D flight replay showing drone footage beside the flight trail and OpenStreetMap buildings over satellite imagery and terrain"
+                  src="/images/app-review-3d-trees.jpg"
+                  alt="Drone Path Review player: autumn forest footage beside a tilted, close 3D replay map of individual OpenStreetMap trees around a clearing, with buildings beyond and the flight timeline below"
                   width={1440}
                   height={900}
                 />
               </div>
               <figcaption className="media-caption">
-                <strong>3D Review:</strong> the flight trail and drone position over satellite imagery and real elevation, in sync with the footage.
+                <strong>3D Review:</strong> footage beside a tilted 3D map of OpenStreetMap trees and buildings on real terrain, in sync with the timeline.
               </figcaption>
             </figure>
 
@@ -226,7 +229,7 @@ export default function DesktopPage() {
               <ul className="feature-list">
                 <li><strong>Overview &amp; Follow cameras:</strong> Keep the camera on the drone as you play or scrub, then right-drag to orbit or tilt and scroll to zoom.</li>
                 <li><strong>Ground-relative altitude:</strong> Altitude is estimated from the recording&apos;s telemetry so the track sits plausibly over the terrain.</li>
-                <li><strong>Optional buildings:</strong> Turn on <strong>Buildings</strong> to add OpenStreetMap footprints with heights and supported roof shapes. It is off by default and needs an internet connection, like the rest of 3D.</li>
+                <li><strong>Buildings &amp; trees:</strong> Turn on <strong>Buildings &amp; trees</strong> to add OpenStreetMap buildings with heights and supported roof shapes, plus single trees, tree rows, and forests (new in v2.3.0). It is off by default and needs an internet connection, like the rest of 3D.</li>
               </ul>
             </div>
           </div>
