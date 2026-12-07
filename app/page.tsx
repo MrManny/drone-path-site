@@ -71,7 +71,7 @@ const softwareJsonLd = {
   screenshot: [
     'https://dronepath.dev/images/app-archive-workspace.jpg',
     'https://dronepath.dev/images/app-archive-point-search.jpg',
-    'https://dronepath.dev/images/app-review-3d.jpg',
+    'https://dronepath.dev/images/app-review-3d-trees.jpg',
     'https://dronepath.dev/images/app-review-split.jpg',
     'https://dronepath.dev/images/example-map-satellite.jpg',
     'https://dronepath.dev/images/example-map-topo-hud.jpg',
@@ -149,17 +149,27 @@ export default function HomePage() {
           <section className={styles.whatsNew} aria-labelledby="whats-new-heading">
             <h2 id="whats-new-heading">What&apos;s new?</h2>
             <div className={styles.highlights}>
-              <div className={styles.featured}>
-                <h3>Trees and forests in 3D replay <span className={styles.version}>v2.3.0</span></h3>
-                <p>
-                  Turn on <strong>Buildings &amp; trees</strong> in 3D flight replay to see OpenStreetMap trees, tree rows, and forests as 3D trees on the terrain alongside buildings.
-                </p>
-              </div>
-              <ul className={styles.secondary}>
-                <li><strong>Movable PiP minimap</strong> <span className={styles.version}>v2.3.0</span> – Drag the Picture-in-Picture map by its top handle, resize it from any edge or corner, and restore it with Reset PiP layout.</li>
-                <li><strong>Recording tags</strong> <span className={styles.version}>v2.2.0</span> – Label recordings from the Archive sidebar, the CLI, or MCP, then filter by one or several tags.</li>
-              </ul>
+          <div className={styles.featured}>
+            <div>
+              <h3>3D buildings and forests <span className={styles.version}>v2.0.0 · v2.3.0</span></h3>
+              <p>
+                Replay flights in 3D on the Desktop Review map over satellite imagery and terrain. Turn on Buildings &amp; trees to add OpenStreetMap buildings and, new in v2.3.0, single trees, tree rows, and forests.
+              </p>
             </div>
+            <div>
+              <h3>Movable Picture-in-Picture map <span className={styles.version}>v2.3.0</span></h3>
+              <p>
+                Drag the Desktop corner map anywhere over the footage, resize it from any edge or corner, and restore it with Reset PiP layout.
+              </p>
+            </div>
+          </div>
+          <ul className={styles.secondary}>
+            <li><strong>Recording tags</strong> <span className={styles.version}>v2.2.0</span> – Label recordings in Desktop, the CLI, or MCP, then filter by one or several tags.</li>
+            <li><strong>Review timeline</strong> <span className={styles.version}>v2.1.0</span> – Follow altitude, speed, and labeled shots alongside your footage, then select a shot to jump to its start.</li>
+            <li><strong>What filmed here?</strong> <span className={styles.version}>v1.2.1</span> – Select a point on the map to find the recordings that filmed it.</li>
+            <li><strong>Sharpness scoring</strong> <span className={styles.version}>v1.2.0</span> – Score frame sharpness and export clip-wide sharpness timelines from the CLI or MCP.</li>
+          </ul>
+        </div>
           </section>
         </div>
       </section>
