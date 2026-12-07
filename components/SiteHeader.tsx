@@ -27,7 +27,7 @@ export function SiteHeader() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <header className="site-header">
+      <header className="site-header" data-home={pathname === '/' || undefined}>
         <div className="container site-header-inner">
           <Link href="/" className="brand-link" aria-label="Drone Path home">
             <DronePathLogo size={30} />
