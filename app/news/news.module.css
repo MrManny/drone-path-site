@@ -81,8 +81,46 @@
 
 .featuredSummary {
   max-width: 62ch;
-  margin: 0 0 1.1rem;
+  margin: 0;
   color: var(--text-2);
+}
+
+.featuredBody {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.entryTitle a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.entryTitle a:hover {
+  color: var(--accent-hover);
+}
+
+.entry {
+  padding: clamp(1.125rem, 2.75vw, 2rem);
+  scroll-margin-block-start: 5.5rem;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.entryHeader {
+  margin-block-end: 1.25rem;
+}
+
+.entryHeader h2 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.featuredBody,
+.entry .body {
+  max-inline-size: 70ch;
 }
 
 .date {
@@ -132,6 +170,22 @@
 @media (min-width: 900px) {
   .feed:has(.recent) {
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-areas:
+      "featured recent"
+      "entries recent";
+  }
+
+  .feed:has(.recent) .featured {
+    grid-area: featured;
+  }
+
+  .recent {
+    grid-area: recent;
+    align-self: start;
+  }
+
+  .entries {
+    grid-area: entries;
   }
 
   .featureImage img {

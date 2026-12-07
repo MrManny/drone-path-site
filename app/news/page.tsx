@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { formatNewsDate, getNewsPosts, newsArchivePath, NEWS_FRONT_PAGE_SIZE } from '../../content/news';
 import { createPageMetadata } from '../../lib/metadata';
+import { NewsMarkdown } from './NewsMarkdown';
 import { NewsPostList } from './NewsPostList';
 import styles from './news.module.css';
 
@@ -30,24 +31,45 @@ export default function NewsPage() {
                 <p className="section-kicker">Latest update</p>
                 <time className={styles.date} dateTime={latest.date}>{formatNewsDate(latest.date)}</time>
               </div>
-              <h2 id="featured-news">{latest.title}</h2>
+              <h2 id="featured-news" className={styles.entryTitle}>
+                <Link href={`/news/${latest.slug}/`}>{latest.title}</Link>
+              </h2>
               <p className={styles.featuredSummary}>{latest.summary}</p>
-              <Link className="card-link" href={`/news/${latest.slug}/`} aria-label={`Read the update: ${latest.title}`}>
-                Read the update <span aria-hidden="true">→</span>
-              </Link>
+              <div className={`${styles.body} ${styles.featuredBody}`}><NewsMarkdown>{latest.body}</NewsMarkdown></div>
             </div>
           </article>
         )}
         {recent.length > 0 && (
-          <section className={styles.recent} aria-labelledby="recent-posts">
+          <nav className={styles.recent} aria-labelledby="recent-posts">
             <h2 id="recent-posts">Recent posts</h2>
-            <NewsPostList posts={recent} showSummaries />
+            <NewsPostList posts={recent} jumpToEntries />
+          </nav>
+        )}
+        {recent.length > 0 && (
+          <div className={styles.entries}>
+            {recent.map((post) => (
+              <article
+                className={styles.entry}
+                id={`post-${post.slug}`}
+                key={post.slug}
+                aria-labelledby={`news-title-${post.slug}`}
+                tabIndex={-1}
+              >
+                <header className={styles.entryHeader}>
+                  <time className={styles.date} dateTime={post.date}>{formatNewsDate(post.date)}</time>
+                  <h2 id={`news-title-${post.slug}`} className={styles.entryTitle}>
+                    <Link href={`/news/${post.slug}/`}>{post.title}</Link>
+                  </h2>
+                </header>
+                <div className={styles.body}><NewsMarkdown>{post.body}</NewsMarkdown></div>
+              </article>
+            ))}
             {posts.length > NEWS_FRONT_PAGE_SIZE && (
               <nav aria-label="News archive" className={styles.pagination}>
                 <Link href={newsArchivePath(1)}>Older posts →</Link>
               </nav>
             )}
-          </section>
+          </div>
         )}
       </div>
     </div>
