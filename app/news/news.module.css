@@ -79,15 +79,9 @@
   line-height: 1.08;
 }
 
-.featuredSummary {
-  max-width: 62ch;
-  margin: 0;
-  color: var(--text-2);
-}
-
 .featuredBody {
-  margin-block-start: 1.5rem;
-  padding-block-start: 1.5rem;
+  margin-block-start: 1.125rem;
+  padding-block-start: 1.125rem;
   border-block-start: 1px solid var(--hairline);
 }
 

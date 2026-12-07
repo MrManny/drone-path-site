@@ -34,7 +34,6 @@ export default function NewsPage() {
               <h2 id="featured-news" className={styles.entryTitle}>
                 <Link href={`/news/${latest.slug}/`}>{latest.title}</Link>
               </h2>
-              <p className={styles.featuredSummary}>{latest.summary}</p>
               <div className={`${styles.body} ${styles.featuredBody}`}><NewsMarkdown>{latest.body}</NewsMarkdown></div>
             </div>
           </article>
