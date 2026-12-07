@@ -66,6 +66,14 @@
   line-height: 1.8;
 }
 
+.table {
+  margin-block: 1.5rem;
+}
+
+.table th {
+  overflow-wrap: normal;
+}
+
 .body > :first-child {
   margin-top: 0;
 }

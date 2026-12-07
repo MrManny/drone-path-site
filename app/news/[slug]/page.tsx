@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Markdown from 'react-markdown';
 import { formatNewsDate, getNewsPosts } from '../../../content/news';
 import { createPageMetadata } from '../../../lib/metadata';
+import { NewsMarkdown } from '../NewsMarkdown';
 import styles from '../news.module.css';
 
 type NewsPostPageProps = { params: Promise<{ slug: string }> };
@@ -45,7 +45,7 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
         <time className={styles.date} dateTime={post.date}>{formatNewsDate(post.date)}</time>
         <h1 className={styles.articleTitle}>{post.title}</h1>
       </header>
-      <div className={styles.body}><Markdown skipHtml>{post.body}</Markdown></div>
+      <div className={styles.body}><NewsMarkdown>{post.body}</NewsMarkdown></div>
     </article>
   );
 }
