@@ -189,6 +189,9 @@ export default function DesktopPage() {
               <p>
                 New in v2.3.0: drag the overlay to move it, resize it from any edge or corner, and choose <strong>Reset PiP layout</strong> to restore it.
               </p>
+              <p>
+                Also new in v2.3.0: map credits sit in the playback bar below the video instead of covering the map, and the keyboard-accessible <strong>Map credits</strong> popover lists full credits for the active layers.
+              </p>
             </div>
 
             <figure className="media-figure">

@@ -83,7 +83,7 @@ const softwareJsonLd = {
     'Desktop flight explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
     'Recording tags with autocomplete in the Desktop Archive, CLI, and MCP server, plus hover previews of archived clips',
     'Desktop Review timeline with altitude, speed, and labeled shots, plus click-to-seek on the 2D flight path',
-    '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings',
+    '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings and trees',
     'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
     'DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
     'Local Model Context Protocol (MCP) server with 13 tools so AI assistants like Claude and Cursor can search and cull your drone footage',
