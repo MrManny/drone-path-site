@@ -9,8 +9,6 @@
 }
 
 .newsIndex {
-  width: min(calc(100% - 48px), 50rem);
-  margin-inline: auto;
   padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem);
 }
 
@@ -113,51 +111,12 @@
 
 .featuredBody,
 .entry .body {
-  max-inline-size: 70ch;
+  font-size: 1.0625rem;
 }
 
 .date {
   color: var(--text-3);
   font-size: 0.875rem;
-}
-
-.recent h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.375rem;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-}
-
-.recentPost {
-  display: grid;
-  gap: 0.3rem;
-  padding-block: 0.85rem;
-  border-block-start: 1px solid var(--hairline);
-}
-
-.recentPost time {
-  grid-row: 1;
-}
-
-.recentPost a {
-  color: var(--text);
-  font-size: 1.125rem;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  text-decoration: none;
-}
-
-.recentPost a:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-}
-
-.recentPost p {
-  margin: 0;
-  color: var(--text-2);
-  font-size: 0.9375rem;
-  line-height: 1.5;
 }
 
 @media (min-width: 900px) {

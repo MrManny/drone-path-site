@@ -3,7 +3,6 @@ import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { formatNewsDate, getNewsPosts, newsArchivePath, NEWS_FRONT_PAGE_SIZE } from '../../content/news';
 import { createPageMetadata } from '../../lib/metadata';
 import { NewsMarkdown } from './NewsMarkdown';
-import { NewsPostList } from './NewsPostList';
 import styles from './news.module.css';
 
 export const metadata = createPageMetadata({
@@ -17,7 +16,7 @@ export default function NewsPage() {
   const [latest, ...recent] = posts.slice(0, NEWS_FRONT_PAGE_SIZE);
 
   return (
-    <div className={styles.newsIndex}>
+    <div className={`container ${styles.newsIndex}`}>
       <header className={styles.indexHeader}>
         <h1>News</h1>
         <p>Release highlights and development notes from Drone Path.</p>
@@ -37,12 +36,6 @@ export default function NewsPage() {
               <div className={`${styles.body} ${styles.featuredBody}`}><NewsMarkdown>{latest.body}</NewsMarkdown></div>
             </div>
           </article>
-        )}
-        {recent.length > 0 && (
-          <nav className={styles.recent} aria-labelledby="recent-posts">
-            <h2 id="recent-posts">Recent posts</h2>
-            <NewsPostList posts={recent} jumpToEntries />
-          </nav>
         )}
         {recent.length > 0 && (
           <div>
