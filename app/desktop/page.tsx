@@ -186,6 +186,10 @@ export default function DesktopPage() {
               <p>
                 Use the Review map toolbar or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
               </p>
+              <ul className="feature-list">
+                <li><strong>Movable minimap (v2.3.0):</strong> Drag the Picture-in-Picture map by its top handle, resize it from any edge or corner, and restore it with <strong>Reset PiP layout</strong>.</li>
+                <li><strong>Map credits (v2.3.0):</strong> Map credits sit in the playback bar below the video instead of covering the map. The keyboard-accessible <strong>Map credits</strong> popover lists full credits for the active layers.</li>
+              </ul>
             </div>
 
             <figure className="media-figure">
@@ -208,9 +212,9 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-review-3d.jpg"
-                  alt="Drone Path 3D flight replay showing drone footage beside the flight trail and OpenStreetMap buildings over satellite imagery and terrain"
-                  width={1440}
-                  height={900}
+                  alt="Drone Path 3D flight replay showing drone footage beside the flight trail, OpenStreetMap buildings, and trees over satellite imagery and terrain"
+                  width={1600}
+                  height={950}
                 />
               </div>
               <figcaption className="media-caption">
@@ -226,7 +230,7 @@ export default function DesktopPage() {
               <ul className="feature-list">
                 <li><strong>Overview &amp; Follow cameras:</strong> Keep the camera on the drone as you play or scrub, then right-drag to orbit or tilt and scroll to zoom.</li>
                 <li><strong>Ground-relative altitude:</strong> Altitude is estimated from the recording&apos;s telemetry so the track sits plausibly over the terrain.</li>
-                <li><strong>Optional buildings:</strong> Turn on <strong>Buildings</strong> to add OpenStreetMap footprints with heights and supported roof shapes. It is off by default and needs an internet connection, like the rest of 3D.</li>
+                <li><strong>Optional buildings and trees:</strong> Turn on <strong>Buildings &amp; trees</strong> to add OpenStreetMap building footprints with heights and supported roof shapes, plus trees, tree rows, and forests as 3D trees on the terrain (trees new in v2.3.0). It is off by default and needs an internet connection, like the rest of 3D.</li>
               </ul>
             </div>
           </div>
