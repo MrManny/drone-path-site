@@ -10,10 +10,10 @@ To celebrate this occasion, trees are now also fetched alongside buildings.
 Pretty cool, huh? It may not show for you immediately when it's fetching data for
 tiles it downloaded recently due to caching. If you need it _now_, empty these folders:
 
-| Operating System | Cache folder                                               |
-| ---------------- | ---------------------------------------------------------- |
-| Windows          | `%APPDATA%\drone-path\Cache\Cache_Data`                    |
-| Linux            | `/Library/Application Support/drone-path/Cache/Cache_Data` |
+| Operating System | Cache folder                            |
+| ---------------- | --------------------------------------- |
+| Windows          | `%APPDATA%\drone-path\Cache\Cache_Data` |
+| Linux            | `~/.config/drone-path/Cache/Cache_Data` |
 
 You can grab [Drone Path 2.3.0 here](https://github.com/MrManny/drone-path/releases/tag/v2.3.0).
 There are also some minor quality of life improvements shipping along with it. For instance,
