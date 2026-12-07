@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import Markdown from 'react-markdown';
 import { HeroContourBackdrop } from '../../components/Icons';
 import { formatNewsDate, getNewsPosts, newsArchivePath, NEWS_FRONT_PAGE_SIZE } from '../../content/news';
 import { createPageMetadata } from '../../lib/metadata';
+import { NewsMarkdown } from './NewsMarkdown';
 import { NewsPostList } from './NewsPostList';
 import styles from './news.module.css';
 
@@ -33,7 +33,7 @@ export default function NewsPage() {
               <time className={styles.date} dateTime={latest.date}>{formatNewsDate(latest.date)}</time>
               <h2><Link href={`/news/${latest.slug}/`}>{latest.title}</Link></h2>
             </header>
-            <div className={styles.body}><Markdown skipHtml>{latest.body}</Markdown></div>
+            <div className={styles.body}><NewsMarkdown>{latest.body}</NewsMarkdown></div>
           </article>
         )}
         {expandable.length > 0 && (
@@ -49,7 +49,7 @@ export default function NewsPage() {
                   <span className={styles.disclosureIcon} aria-hidden="true" />
                 </summary>
                 <div className={styles.expandedPost}>
-                  <div className={styles.body}><Markdown skipHtml>{post.body}</Markdown></div>
+                  <div className={styles.body}><NewsMarkdown>{post.body}</NewsMarkdown></div>
                   <Link href={`/news/${post.slug}/`} aria-label={`Open post: ${post.title}`}>Open post →</Link>
                 </div>
               </details>
