@@ -1,7 +1,12 @@
 ---
 title: "3D: now with more trees"
 date: 2026-12-07
-summary: "Drone Path 2.0.0 adds trees to the 3D flight replay to bring you that holiday cheer"
+summary: "Drone Path 2.3.0 adds OpenStreetMap trees and forests to 3D flight replay and makes the Picture-in-Picture map movable and resizable."
+image:
+  src: /images/app-review-3d-trees.jpg
+  alt: Drone Path Review showing autumn footage beside a 3D replay map with individual trees around a clearing
+  width: 1440
+  height: 900
 ---
 
 Good news, everyone! The holidays are upon us.

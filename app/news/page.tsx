@@ -1,8 +1,7 @@
 import Link from 'next/link';
-import { HeroContourBackdrop } from '../../components/Icons';
+import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { formatNewsDate, getNewsPosts, newsArchivePath, NEWS_FRONT_PAGE_SIZE } from '../../content/news';
 import { createPageMetadata } from '../../lib/metadata';
-import { NewsMarkdown } from './NewsMarkdown';
 import { NewsPostList } from './NewsPostList';
 import styles from './news.module.css';
 
@@ -14,55 +13,43 @@ export const metadata = createPageMetadata({
 
 export default function NewsPage() {
   const posts = getNewsPosts();
-  const [latest, ...expandable] = posts.slice(0, 3);
-  const compact = posts.slice(3, NEWS_FRONT_PAGE_SIZE);
+  const [latest, ...recent] = posts.slice(0, NEWS_FRONT_PAGE_SIZE);
 
   return (
-    <>
-      <section className="hero" aria-labelledby="news-heading">
-        <HeroContourBackdrop />
-        <div className="container hero-grid-single">
-          <h1 id="news-heading">News</h1>
-          <p className="hero-lead">Release highlights and development notes from Drone Path.</p>
-        </div>
-      </section>
-      <div className={`container ${styles.column} ${styles.feed}`}>
+    <div className={styles.newsIndex}>
+      <header className={styles.indexHeader}>
+        <h1>News</h1>
+        <p>Release highlights and development notes from Drone Path.</p>
+      </header>
+      <div className={styles.feed}>
         {latest && (
-          <article className={styles.featured}>
-            <header className={styles.featuredHeader}>
-              <time className={styles.date} dateTime={latest.date}>{formatNewsDate(latest.date)}</time>
-              <h2><Link href={`/news/${latest.slug}/`}>{latest.title}</Link></h2>
-            </header>
-            <div className={styles.body}><NewsMarkdown>{latest.body}</NewsMarkdown></div>
+          <article className={styles.featured} aria-labelledby="featured-news">
+            {latest.image && <ExpandableScreenshot {...latest.image} frameClassName={styles.featureImage} />}
+            <div className={styles.featuredCopy}>
+              <div className={styles.featuredMeta}>
+                <p className="section-kicker">Latest update</p>
+                <time className={styles.date} dateTime={latest.date}>{formatNewsDate(latest.date)}</time>
+              </div>
+              <h2 id="featured-news">{latest.title}</h2>
+              <p className={styles.featuredSummary}>{latest.summary}</p>
+              <Link className="card-link" href={`/news/${latest.slug}/`} aria-label={`Read the update: ${latest.title}`}>
+                Read the update <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </article>
         )}
-        {expandable.length > 0 && (
-          <section className={styles.earlier} aria-labelledby="earlier-posts">
-            <h2 id="earlier-posts">Earlier posts</h2>
-            {expandable.map((post) => (
-              <details key={post.slug} className={styles.preview}>
-                <summary className={styles.disclosure}>
-                  <span>
-                    <time className={styles.date} dateTime={post.date}>{formatNewsDate(post.date)}</time>
-                    <span className={styles.disclosureTitle}>{post.title}</span>
-                  </span>
-                  <span className={styles.disclosureIcon} aria-hidden="true" />
-                </summary>
-                <div className={styles.expandedPost}>
-                  <div className={styles.body}><NewsMarkdown>{post.body}</NewsMarkdown></div>
-                  <Link href={`/news/${post.slug}/`} aria-label={`Open post: ${post.title}`}>Open post →</Link>
-                </div>
-              </details>
-            ))}
-            {compact.length > 0 && <NewsPostList posts={compact} />}
+        {recent.length > 0 && (
+          <section className={styles.recent} aria-labelledby="recent-posts">
+            <h2 id="recent-posts">Recent posts</h2>
+            <NewsPostList posts={recent} showSummaries />
+            {posts.length > NEWS_FRONT_PAGE_SIZE && (
+              <nav aria-label="News archive" className={styles.pagination}>
+                <Link href={newsArchivePath(1)}>Older posts →</Link>
+              </nav>
+            )}
           </section>
         )}
-        {posts.length > NEWS_FRONT_PAGE_SIZE && (
-          <nav aria-label="News archive" className={styles.pagination}>
-            <Link href={newsArchivePath(1)}>Older posts →</Link>
-          </nav>
-        )}
       </div>
-    </>
+    </div>
   );
 }

@@ -2,15 +2,23 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
+interface NewsImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface NewsPost {
   slug: string;
   title: string;
   date: string;
   summary: string;
   body: string;
+  image?: NewsImage;
 }
 
-export const NEWS_FRONT_PAGE_SIZE = 5;
+export const NEWS_FRONT_PAGE_SIZE = 6;
 export const NEWS_ARCHIVE_PAGE_SIZE = 10;
 
 export function getNewsArchivePageCount(postCount: number) {
@@ -22,6 +30,23 @@ export function newsArchivePath(page: number): `/news/archive/${number}/` {
 }
 
 const postsDirectory = join(process.cwd(), 'content', 'news');
+
+function readNewsImage(value: unknown): NewsImage | undefined {
+  if (value === undefined) return undefined;
+  if (!value || typeof value !== 'object') {
+    throw new Error('Provide image source, alt text, width, and height.');
+  }
+  const { src, alt, width, height } = value as Record<string, unknown>;
+  if (
+    typeof src !== 'string' || !src.startsWith('/images/') ||
+    typeof alt !== 'string' || !alt.trim() ||
+    typeof width !== 'number' || !Number.isInteger(width) || width <= 0 ||
+    typeof height !== 'number' || !Number.isInteger(height) || height <= 0
+  ) {
+    throw new Error('Use a local /images/ path, alt text, and positive image dimensions.');
+  }
+  return { src, alt: alt.trim(), width, height };
+}
 
 function readNewsPost(filename: string): NewsPost {
   const slug = filename.slice(0, -3);
@@ -37,7 +62,7 @@ function readNewsPost(filename: string): NewsPost {
     }
 
     const metadata = parse(frontMatter[1]) as Record<string, unknown> | null;
-    const { title, date, summary } = metadata ?? {};
+    const { title, date, summary, image } = metadata ?? {};
     if (typeof title !== 'string' || !title.trim() || typeof summary !== 'string' || !summary.trim()) {
       throw new Error('Provide a title and summary.');
     }
@@ -53,7 +78,7 @@ function readNewsPost(filename: string): NewsPost {
     const body = source.slice(frontMatter[0].length).replace(/^\n/, '');
     if (!body.trim()) throw new Error('Add the Markdown body after the front matter.');
 
-    return { slug, title: title.trim(), date, summary: summary.trim(), body };
+    return { slug, title: title.trim(), date, summary: summary.trim(), body, image: readNewsImage(image) };
   } catch (cause) {
     throw new Error(`Could not load content/news/${filename}: ${(cause as Error).message}`, { cause });
   }
