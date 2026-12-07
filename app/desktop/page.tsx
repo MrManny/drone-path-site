@@ -211,13 +211,13 @@ export default function DesktopPage() {
               <div className="media-frame">
                 <img
                   src="/images/app-review-3d-trees.jpg"
-                  alt="Close, angled Drone Path 3D replay map with the drone position over a dense OpenStreetMap forest, a clearing, and a few buildings on terrain"
-                  width={1000}
-                  height={875}
+                  alt="Drone Path Review player: autumn forest footage beside a tilted, close 3D replay map of individual OpenStreetMap trees around a clearing, with buildings beyond and the flight timeline below"
+                  width={1440}
+                  height={900}
                 />
               </div>
               <figcaption className="media-caption">
-                <strong>3D Review:</strong> the drone over OpenStreetMap forests and buildings on real terrain, in sync with the footage.
+                <strong>3D Review:</strong> footage beside a tilted 3D map of OpenStreetMap trees and buildings on real terrain, in sync with the timeline.
               </figcaption>
             </figure>
 
