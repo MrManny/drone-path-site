@@ -9,7 +9,7 @@
 }
 
 .newsIndex {
-  width: min(calc(100% - 2 * clamp(24px, 5vw, 72px)), 1296px);
+  width: min(calc(100% - 48px), 50rem);
   margin-inline: auto;
   padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 6vw, 6rem);
 }
@@ -38,7 +38,6 @@
 }
 
 .featured {
-  align-self: start;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -162,26 +161,6 @@
 }
 
 @media (min-width: 900px) {
-  .feed:has(.recent) {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    grid-template-areas:
-      "featured recent"
-      "entries recent";
-  }
-
-  .feed:has(.recent) .featured {
-    grid-area: featured;
-  }
-
-  .recent {
-    grid-area: recent;
-    align-self: start;
-  }
-
-  .entries {
-    grid-area: entries;
-  }
-
   .featureImage img {
     aspect-ratio: 2.2;
     object-fit: cover;

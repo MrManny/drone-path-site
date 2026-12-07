@@ -45,7 +45,7 @@ export default function NewsPage() {
           </nav>
         )}
         {recent.length > 0 && (
-          <div className={styles.entries}>
+          <div>
             {recent.map((post) => (
               <article
                 className={styles.entry}
