@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
+import { ExpandableScreenshot } from '../components/ExpandableScreenshot';
 import {
   ArrowRightIcon,
   GitHubIcon,
@@ -186,15 +187,14 @@ export default function HomePage() {
           </div>
 
           <figure className={styles.archiveFigure}>
-            <div className={styles.featureMedia}>
-              <img
-                src="/images/app-archive-point-search.jpg"
-                alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
-                width={1600}
-                height={950}
-                loading="lazy"
-              />
-            </div>
+            <ExpandableScreenshot
+              frameClassName={styles.featureMedia}
+              src="/images/app-archive-point-search.jpg"
+              alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
+              width={1600}
+              height={950}
+              loading="lazy"
+            />
             <figcaption className={styles.featureCaption}>
               Point-in-view search: click any landmark with <strong>What filmed here?</strong> to see every clip that captured or flew past it and jump straight to that second in Review.
             </figcaption>
@@ -279,30 +279,26 @@ export default function HomePage() {
           </div>
           <div className="card-grid-2">
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/example-map-satellite.jpg"
-                  alt="Rendered 768 by 768 satellite map video frame showing the growing coral flight trail and drone heading arrow"
-                  width={768}
-                  height={768}
-                  loading="lazy"
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/example-map-satellite.jpg"
+                alt="Rendered 768 by 768 satellite map video frame showing the growing coral flight trail and drone heading arrow"
+                width={768}
+                height={768}
+                loading="lazy"
+              />
               <figcaption className="media-caption">
                 Esri satellite map
               </figcaption>
             </figure>
 
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/example-map-topo-hud.jpg"
-                  alt="Rendered topographic map video frame with heading, altitude, and speed HUD readout chips along the bottom"
-                  width={768}
-                  height={768}
-                  loading="lazy"
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/example-map-topo-hud.jpg"
+                alt="Rendered topographic map video frame with heading, altitude, and speed HUD readout chips along the bottom"
+                width={768}
+                height={768}
+                loading="lazy"
+              />
               <figcaption className="media-caption">
                 OpenTopoMap map
               </figcaption>

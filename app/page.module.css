@@ -156,7 +156,7 @@
   grid-area: figure;
 }
 
-.archiveFigure img {
+.archiveFigure .featureMedia img {
   aspect-ratio: 2.25;
   object-fit: cover;
   object-position: top;
@@ -316,7 +316,7 @@
     grid-template-areas: "copy" "figure";
   }
 
-  .archiveFigure img {
+  .archiveFigure .featureMedia img {
     aspect-ratio: auto;
   }
 

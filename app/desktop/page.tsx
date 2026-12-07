@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HeroContourBackdrop } from '../../components/Icons';
+import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { FaqSection, type FaqItem } from '../../components/Faq';
 import { createPageMetadata } from '../../lib/metadata';
 
@@ -78,21 +79,15 @@ export default function DesktopPage() {
                 Compare with CLI
               </Link>
             </div>
-            <div className="hero-command" role="region" aria-label="Run desktop app from source">
-              <span className="hero-command-prompt" aria-hidden="true">$</span>
-              <code>npm run build &amp;&amp; npm run app</code>
-            </div>
           </div>
 
           <figure className="media-figure">
-            <div className="media-frame">
-              <img
-                src="/images/app-archive-workspace.jpg"
-                alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
-                width={1600}
-                height={950}
-              />
-            </div>
+            <ExpandableScreenshot
+              src="/images/app-archive-workspace.jpg"
+              alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
+              width={1600}
+              height={950}
+            />
             <figcaption className="media-caption">
               Archive explorer: date-grouped flight cards beside a satellite map with persistent bubbles at each recording&apos;s first GPS position.
             </figcaption>
@@ -112,14 +107,12 @@ export default function DesktopPage() {
 
           <div className="split-block split-block-reverse">
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/app-archive-point-search.jpg"
-                  alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
-                  width={1600}
-                  height={950}
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/app-archive-point-search.jpg"
+                alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
+                width={1600}
+                height={950}
+              />
               <figcaption className="media-caption">
                 <strong>What filmed here?:</strong> Click any spot on the map to rank recordings by camera footprint or track proximity in the <strong>Recordings at this spot</strong> popover.
               </figcaption>
@@ -155,14 +148,12 @@ export default function DesktopPage() {
 
           <div className="split-block split-block-reverse" style={{ marginBottom: '40px' }}>
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/app-review-split.jpg"
-                  alt="Drone Path Review showing footage next to a synchronized 2D flight map, with labeled shots and telemetry lanes below"
-                  width={1440}
-                  height={900}
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/app-review-split.jpg"
+                alt="Drone Path Review showing footage next to a synchronized 2D flight map, with labeled shots and telemetry lanes below"
+                width={1440}
+                height={900}
+              />
               <figcaption className="media-caption">
                 Split Review: video preview and resizable flight map above the timeline with altitude, speed, and labeled shots.
               </figcaption>
@@ -195,14 +186,12 @@ export default function DesktopPage() {
             </div>
 
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/app-review-overlay.jpg"
-                  alt="Drone Path Picture-in-Picture mode showing full-frame aerial video with a square flight map overlaid in the bottom-right corner"
-                  width={1440}
-                  height={900}
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/app-review-overlay.jpg"
+                alt="Drone Path Picture-in-Picture mode showing full-frame aerial video with a square flight map overlaid in the bottom-right corner"
+                width={1440}
+                height={900}
+              />
               <figcaption className="media-caption">
                 Picture-in-Picture keeps the live map in the corner of the footage.
               </figcaption>
@@ -211,14 +200,12 @@ export default function DesktopPage() {
 
           <div className="split-block split-block-reverse" style={{ marginTop: '40px' }}>
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/app-review-3d-trees.jpg"
-                  alt="Drone Path Review player: autumn forest footage beside a tilted, close 3D replay map of individual OpenStreetMap trees around a clearing, with buildings beyond and the flight timeline below"
-                  width={1440}
-                  height={900}
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/app-review-3d-trees.jpg"
+                alt="Drone Path Review player: autumn forest footage beside a tilted, close 3D replay map of individual OpenStreetMap trees around a clearing, with buildings beyond and the flight timeline below"
+                width={1440}
+                height={900}
+              />
               <figcaption className="media-caption">
                 <strong>3D Review:</strong> footage beside a tilted 3D map of OpenStreetMap trees and buildings on real terrain, in sync with the timeline.
               </figcaption>
@@ -251,28 +238,24 @@ export default function DesktopPage() {
 
           <div className="card-grid-2">
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/app-review-map-appearance.jpg"
-                  alt="Map appearance dialog showing a live 16:9 preview beside grouped controls for Satellite or Topographic style, trail color swatches, camera mode, and HUD chips"
-                  width={1180}
-                  height={824}
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/app-review-map-appearance.jpg"
+                alt="Map appearance dialog showing a live 16:9 preview beside grouped controls for Satellite or Topographic style, trail color swatches, camera mode, and HUD chips"
+                width={1180}
+                height={824}
+              />
               <figcaption className="media-caption">
                 <strong>View → Map appearance…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, and select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips.
               </figcaption>
             </figure>
 
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/app-export-form.jpg"
-                  alt="Export map video dialog showing an output preview beside width, height, codec, quality, and encoding preset options"
-                  width={1440}
-                  height={900}
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/app-export-form.jpg"
+                alt="Export map video dialog showing an output preview beside width, height, codec, quality, and encoding preset options"
+                width={1440}
+                height={900}
+              />
               <figcaption className="media-caption">
                 <strong>File → Export map video… &amp; Export telemetry…:</strong> Encode full-recording H.264 or H.265 map videos at your chosen resolution and quality, or export <span className="inline-code">.gpx</span>, <span className="inline-code">.geojson</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.telemetry.json</span> files byte-identical to the CLI.
               </figcaption>

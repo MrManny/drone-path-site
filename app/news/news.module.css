@@ -60,6 +60,15 @@
   overflow-wrap: anywhere;
 }
 
+.body strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.body em {
+  font-style: italic;
+}
+
 .featured .body,
 .expandedPost .body {
   font-size: 1.0625rem;

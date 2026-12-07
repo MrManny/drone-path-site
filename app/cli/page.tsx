@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HeroContourBackdrop } from '../../components/Icons';
+import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { FaqSection, type FaqItem } from '../../components/Faq';
 import { createPageMetadata } from '../../lib/metadata';
 import { TerminalDemo, type TerminalExample } from './TerminalDemo';
@@ -183,27 +184,23 @@ export default function CliPage() {
 
           <div className={`card-grid-2 ${styles.demoSpacing}`}>
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/example-source-frame.jpg"
-                  alt="Source DJI video frame looking over autumn forest toward mountain peaks"
-                  width={1280}
-                  height={720}
-                  loading="lazy"
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/example-source-frame.jpg"
+                alt="Source DJI video frame looking over autumn forest toward mountain peaks"
+                width={1280}
+                height={720}
+                loading="lazy"
+              />
               <figcaption className="media-caption">Source footage</figcaption>
             </figure>
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/example-map-topo-hud.jpg"
-                  alt="Rendered topographic map video frame with heading, altitude, and speed HUD readout chips along the bottom"
-                  width={768}
-                  height={768}
-                  loading="lazy"
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/example-map-topo-hud.jpg"
+                alt="Rendered topographic map video frame with heading, altitude, and speed HUD readout chips along the bottom"
+                width={768}
+                height={768}
+                loading="lazy"
+              />
               <figcaption className="media-caption">
                 Rendered overlay: <span className="inline-code">--style topo --hud heading,alt,speed</span>
               </figcaption>
