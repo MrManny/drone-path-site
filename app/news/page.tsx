@@ -38,7 +38,10 @@ export default function NewsPage() {
           </article>
         )}
         {recent.length > 0 && (
-          <div>
+          <section aria-labelledby="older-news">
+            <p id="older-news" className={styles.olderLabel}>
+              Older news <span aria-hidden="true">↓</span>
+            </p>
             {recent.map((post) => (
               <article
                 className={styles.entry}
@@ -61,7 +64,7 @@ export default function NewsPage() {
                 <Link href={newsArchivePath(1)}>Older posts →</Link>
               </nav>
             )}
-          </div>
+          </section>
         )}
       </div>
     </div>
