@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
+import { ExpandableScreenshot } from '../components/ExpandableScreenshot';
 import {
   ArrowRightIcon,
   GitHubIcon,
-  HeroContourBackdrop,
   MonitorIcon,
   ServerIcon,
   TerminalIcon,
@@ -102,118 +103,143 @@ export default function HomePage() {
         }}
       />
 
-      <section className="hero" aria-labelledby="hero-heading">
-        <HeroContourBackdrop />
-        <div className="container hero-grid">
-          <div>
-            <h1 id="hero-heading">
-              Free, open-source flight-path map overlays for DJI drone videos.
-            </h1>
-            <p className="hero-lead">
-              Turn GPS data from your DJI videos or .SRT files into map overlays that stay in sync with your footage. Find past flights in the Desktop Archive and export their tracks. All processing happens on your computer.
-            </p>
-            <div className="cta-row">
-              <a
-                href="https://github.com/MrManny/drone-path/releases"
-                className="btn btn-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Download latest release
-              </a>
-              <a
-                href="https://github.com/MrManny/drone-path"
-                className="btn btn-secondary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <GitHubIcon size={17} />
-                <span>View on GitHub</span>
-              </a>
-            </div>
-            <div className="hero-command" role="region" aria-label="Quick start command">
-              <span className="hero-command-prompt" aria-hidden="true">$</span>
-              <code>npx drone-path &quot;my-flight.mp4&quot;</code>
-            </div>
+      <section className={styles.hero} aria-labelledby="hero-heading">
+        <Image
+          className={styles.heroImage}
+          src="/images/example-source-frame.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <div className={`${styles.editorialWidth} ${styles.heroContent}`}>
+          <h1 id="hero-heading">
+            <span>Free, open-source</span>{' '}
+            <span>flight-path map overlays</span>{' '}
+            <span>for DJI drone videos.</span>
+          </h1>
+          <p>
+            Turn GPS data from your DJI videos or .SRT files into map overlays that stay in sync with your footage. Find past flights in the Desktop Archive and export their tracks. All processing happens on your computer.
+          </p>
+          <div className={`cta-row ${styles.heroActions}`}>
+            <a
+              href="https://github.com/MrManny/drone-path/releases"
+              className="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download latest release
+            </a>
+            <a
+              href="https://github.com/MrManny/drone-path"
+              className={`btn btn-secondary ${styles.heroSecondary}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <GitHubIcon size={17} />
+              <span>View on GitHub</span>
+            </a>
           </div>
-
-          <div className={`media-figure ${styles.heroScreenshot}`}>
-            <img
-              src="/images/app-archive-workspace.jpg"
-              alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
-              width={1600}
-              height={950}
-            />
-          </div>
-
-          <section className={styles.whatsNew} aria-labelledby="whats-new-heading">
-            <h2 id="whats-new-heading">What&apos;s new?</h2>
-            <div className={styles.highlights}>
-          <div className={styles.featured}>
-            <div>
-              <h3>3D buildings and forests <span className={styles.version}>v2.0.0 · v2.3.0</span></h3>
-              <p>
-                Replay flights in 3D on the Desktop Review map over satellite imagery and terrain. Turn on Buildings &amp; trees to add OpenStreetMap buildings and, new in v2.3.0, single trees, tree rows, and forests.
-              </p>
-            </div>
-            <div>
-              <h3>Movable Picture-in-Picture map <span className={styles.version}>v2.3.0</span></h3>
-              <p>
-                Drag the Desktop corner map anywhere over the footage, resize it from any edge or corner, and restore it with Reset PiP layout.
-              </p>
-            </div>
-          </div>
-          <ul className={styles.secondary}>
-            <li><strong>Recording tags</strong> <span className={styles.version}>v2.2.0</span> – Label recordings in Desktop, the CLI, or MCP, then filter by one or several tags.</li>
-            <li><strong>Review timeline</strong> <span className={styles.version}>v2.1.0</span> – Follow altitude, speed, and labeled shots alongside your footage, then select a shot to jump to its start.</li>
-            <li><strong>What filmed here?</strong> <span className={styles.version}>v1.2.1</span> – Select a point on the map to find the recordings that filmed it.</li>
-            <li><strong>Sharpness scoring</strong> <span className={styles.version}>v1.2.0</span> – Score frame sharpness and export clip-wide sharpness timelines from the CLI or MCP.</li>
-          </ul>
-        </div>
-          </section>
         </div>
       </section>
 
-      <section className="section section-alt" aria-labelledby="desktop-archive-heading">
-        <div className="container">
-          <div className="section-header">
+      <section className={`${styles.editorialWidth} ${styles.demo}`} aria-labelledby="outputs-heading">
+        <div className={styles.editorialCopy}>
+          <p className="section-kicker">Map rendering</p>
+          <h2 id="outputs-heading">Seen from above</h2>
+          <p>
+            Render your flight path from telemetry over Esri satellite imagery or OpenTopoMap terrain. Export the result as a map video for your edit.
+          </p>
+        </div>
+        <figure className={styles.demoFigure}>
+          <div className={styles.featureMedia}>
+            <video
+              src="/videos/footage-map-demo.mp4"
+              poster="/images/footage-map-demo-poster.jpg"
+              width={1200}
+              height={432}
+              controls
+              muted
+              playsInline
+              preload="none"
+              aria-label="DJI footage near Hochosterwitz Castle alongside a satellite map with a growing flight trail, heading, altitude, and speed"
+            />
+          </div>
+          <figcaption className={styles.featureCaption}>
+            DJI footage near Hochosterwitz Castle, Austria (left), next to the synchronized satellite map video rendered by Drone Path (right).
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className={`${styles.editorialWidth} ${styles.archive}`} aria-labelledby="desktop-archive-heading">
+        <div className={styles.archiveIntro}>
+          <div className={`${styles.editorialCopy} ${styles.archiveCopy}`}>
             <p className="section-kicker">Desktop Archive App (Windows, Linux)</p>
             <h2 id="desktop-archive-heading">Browse every flight on one map and jump straight to the shot</h2>
             <p>
               Turn local folders or external drives into a visual, searchable flight library.
             </p>
+            <Link href="/desktop/#archive-heading" className={`card-link ${styles.archiveCta}`}>
+              <span>Explore Desktop Archive</span>
+              <ArrowRightIcon />
+            </Link>
           </div>
 
-          <div className="split-block">
-            <div className="split-copy">
-              <h3>Multi-flight map</h3>
-              <p>
-                Add watched folders and explore date-grouped flight cards beside a fast Canvas map with automatic zoom clustering, hover highlighting, and offline drive tracking. Small start bubbles stay visible as you zoom in, marking each recording&apos;s first GPS position.
-              </p>
-              <ul className="feature-list">
-                <li><strong>Point-in-view search:</strong> Click any spot on the map with <em>What filmed here?</em> to rank clips by camera footprint or track proximity and open Review at that exact second.</li>
-                <li><strong>Flight filters:</strong> Narrow flights by total duration, GPS availability, date range, location or folder, and the current map view.</li>
-                <li><strong>Combined exports:</strong> Save filtered flights as GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction.</li>
-              </ul>
-              <Link href="/desktop/#archive-heading" className={`card-link ${styles.archiveCta}`}>
-                <span>Explore Desktop Archive</span>
-                <ArrowRightIcon />
-              </Link>
-            </div>
+          <figure className={styles.archiveFigure}>
+            <ExpandableScreenshot
+              frameClassName={styles.featureMedia}
+              src="/images/app-archive-point-search.jpg"
+              alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
+              width={1600}
+              height={950}
+              loading="lazy"
+            />
+            <figcaption className={styles.featureCaption}>
+              Point-in-view search: click any landmark with <strong>What filmed here?</strong> to see every clip that captured or flew past it and jump straight to that second in Review.
+            </figcaption>
+          </figure>
+        </div>
 
-            <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/app-archive-point-search.jpg"
-                  alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
-                  width={1600}
-                  height={950}
-                />
+        <div className={`split-copy ${styles.archiveDetails}`}>
+          <div>
+            <h3>Multi-flight map</h3>
+            <p>
+              Add watched folders and explore date-grouped flight cards beside a fast Canvas map with automatic zoom clustering, hover highlighting, and offline drive tracking. Small start bubbles stay visible as you zoom in, marking each recording&apos;s first GPS position.
+            </p>
+          </div>
+          <ul className="feature-list">
+            <li><strong>Point-in-view search:</strong> Click any spot on the map with <em>What filmed here?</em> to rank clips by camera footprint or track proximity and open Review at that exact second.</li>
+            <li><strong>Flight filters:</strong> Narrow flights by total duration, GPS availability, date range, location or folder, and the current map view.</li>
+            <li><strong>Combined exports:</strong> Save filtered flights as GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className={`section section-alt ${styles.whatsNew}`} aria-labelledby="whats-new-heading">
+        <div className="container">
+          <h2 id="whats-new-heading">What&apos;s new?</h2>
+          <div className={styles.highlights}>
+            <div className={styles.featured}>
+              <div>
+                <h3>3D buildings and forests <span className={styles.version}>v2.0.0 · v2.3.0</span></h3>
+                <p>
+                  Replay flights in 3D on the Desktop Review map over satellite imagery and terrain. Turn on Buildings &amp; trees to add OpenStreetMap buildings and, new in v2.3.0, single trees, tree rows, and forests.
+                </p>
               </div>
-              <figcaption className="media-caption">
-                Point-in-view search: click any landmark with <strong>What filmed here?</strong> to see every clip that captured or flew past it and jump straight to that second in Review.
-              </figcaption>
-            </figure>
+              <div>
+                <h3>Movable Picture-in-Picture map <span className={styles.version}>v2.3.0</span></h3>
+                <p>
+                  Drag the Desktop corner map anywhere over the footage, resize it from any edge or corner, and restore it with Reset PiP layout.
+                </p>
+              </div>
+            </div>
+            <ul className={styles.secondary}>
+              <li><strong>Recording tags</strong> <span className={styles.version}>v2.2.0</span> – Label recordings in Desktop, the CLI, or MCP, then filter by one or several tags.</li>
+              <li><strong>Review timeline</strong> <span className={styles.version}>v2.1.0</span> – Follow altitude, speed, and labeled shots alongside your footage, then select a shot to jump to its start.</li>
+              <li><strong>What filmed here?</strong> <span className={styles.version}>v1.2.1</span> – Select a point on the map to find the recordings that filmed it.</li>
+              <li><strong>Sharpness scoring</strong> <span className={styles.version}>v1.2.0</span> – Score frame sharpness and export clip-wide sharpness timelines from the CLI or MCP.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -246,61 +272,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-labelledby="outputs-heading">
+      <section className="section section-alt" aria-labelledby="map-examples-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Map rendering</p>
-            <h2 id="outputs-heading">Seen from above</h2>
-            <p>
-              Render your flight path from telemetry over Esri satellite imagery or OpenTopoMap terrain. Export the result as a map video for your edit.
-            </p>
+            <h2 id="map-examples-heading">Satellite and topographic map examples</h2>
           </div>
-
-          <figure className="media-figure">
-            <div className="media-frame">
-              <video
-                src="/videos/footage-map-demo.mp4"
-                poster="/images/footage-map-demo-poster.jpg"
-                width={1200}
-                height={432}
-                autoPlay
-                controls
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="DJI footage near Hochosterwitz Castle alongside a satellite map with a growing flight trail, heading, altitude, and speed"
-              />
-            </div>
-            <figcaption className="media-caption">
-              DJI footage near Hochosterwitz Castle, Austria (left), next to the synchronized satellite map video rendered by Drone Path (right).
-            </figcaption>
-          </figure>
-
-          <div className="card-grid-2 section-media">
+          <div className="card-grid-2">
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/example-map-satellite.jpg"
-                  alt="Rendered 768 by 768 satellite map video frame showing the growing coral flight trail and drone heading arrow"
-                  width={768}
-                  height={768}
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/example-map-satellite.jpg"
+                alt="Rendered 768 by 768 satellite map video frame showing the growing coral flight trail and drone heading arrow"
+                width={768}
+                height={768}
+                loading="lazy"
+              />
               <figcaption className="media-caption">
                 Esri satellite map
               </figcaption>
             </figure>
 
             <figure className="media-figure">
-              <div className="media-frame">
-                <img
-                  src="/images/example-map-topo-hud.jpg"
-                  alt="Rendered topographic map video frame with heading, altitude, and speed HUD readout chips along the bottom"
-                  width={768}
-                  height={768}
-                />
-              </div>
+              <ExpandableScreenshot
+                src="/images/example-map-topo-hud.jpg"
+                alt="Rendered topographic map video frame with heading, altitude, and speed HUD readout chips along the bottom"
+                width={768}
+                height={768}
+                loading="lazy"
+              />
               <figcaption className="media-caption">
                 OpenTopoMap map
               </figcaption>
@@ -342,6 +340,10 @@ export default function HomePage() {
               <p>
                 A scriptable command-line tool for Windows, Linux, and macOS (Node.js 24+) for batch map rendering, converting DJI telemetry to GPX or KML, keyframe and sharpness timeline analysis, and a searchable footage library.
               </p>
+              <div className={`hero-command ${styles.quickStart}`} role="region" aria-label="Quick start command">
+                <span className="hero-command-prompt" aria-hidden="true">$</span>
+                <code>npx drone-path &quot;my-flight.mp4&quot;</code>
+              </div>
               <Link href="/cli/" className="card-link">
                 <span>Explore CLI &amp; archive</span>
                 <ArrowRightIcon />

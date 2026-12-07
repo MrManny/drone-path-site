@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HeroContourBackdrop } from '../../components/Icons';
+import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { FaqSection, type FaqItem } from '../../components/Faq';
 import { createPageMetadata } from '../../lib/metadata';
 
@@ -102,15 +103,13 @@ export default function McpPage() {
           </div>
 
           <figure className="media-figure section-media">
-            <div className="media-frame">
-              <img
-                src="/images/app-archive-workspace.jpg"
-                alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
-                width={1600}
-                height={950}
-                loading="lazy"
-              />
-            </div>
+            <ExpandableScreenshot
+              src="/images/app-archive-workspace.jpg"
+              alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
+              width={1600}
+              height={950}
+              loading="lazy"
+            />
             <figcaption className="media-caption">
               Agents query the same local spatial archive that the Desktop app shows on its multi-flight map.
             </figcaption>

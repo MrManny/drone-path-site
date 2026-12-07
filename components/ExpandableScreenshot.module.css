@@ -1,0 +1,77 @@
+.trigger {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+}
+
+.trigger:focus-visible {
+  outline-offset: -3px;
+}
+
+.hint {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bar);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.trigger:hover .hint,
+.trigger:focus-visible .hint {
+  color: var(--accent-text);
+}
+
+.dialog {
+  max-inline-size: calc(100vw - 24px);
+  max-block-size: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  color: var(--text);
+  box-shadow: var(--shadow-hero);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 12px;
+}
+
+.toolbar button {
+  min-block-size: 44px;
+  padding-inline: 12px;
+  font: inherit;
+  font-size: 0.875rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: var(--surface-3);
+}
+
+.original {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: calc(100dvh - 5rem);
+  margin-inline: auto;
+}
