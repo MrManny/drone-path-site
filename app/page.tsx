@@ -50,7 +50,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.3.0',
+  softwareVersion: '2.3.1',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -205,7 +205,7 @@ export default function HomePage() {
           <div>
             <h3>Multi-flight map</h3>
             <p>
-              Add watched folders and explore date-grouped flight cards beside a fast Canvas map with automatic zoom clustering, hover highlighting, and offline drive tracking. Small start bubbles stay visible as you zoom in, marking each recording&apos;s first GPS position.
+              Add watched folders and explore date-grouped flight rows beside a fast Canvas map with automatic zoom clustering, hover highlighting, and offline drive tracking. Small start bubbles stay visible as you zoom in, marking each recording&apos;s first GPS position.
             </p>
           </div>
           <ul className="feature-list">
