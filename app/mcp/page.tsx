@@ -105,7 +105,7 @@ export default function McpPage() {
           <figure className="media-figure section-media">
             <ExpandableScreenshot
               src="/images/app-archive-workspace.jpg"
-              alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
+              alt="Drone Path Desktop Archive with date-grouped flight rows and recording-start bubbles on a satellite map"
               width={1600}
               height={950}
               loading="lazy"

@@ -16,7 +16,7 @@ export const metadata: Metadata = createPageMetadata({
     url: '/images/app-archive-workspace.jpg',
     width: 1600,
     height: 950,
-    alt: 'Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map',
+    alt: 'Drone Path Desktop Archive with date-grouped flight rows and recording-start bubbles on a satellite map',
   },
 });
 
@@ -84,12 +84,12 @@ export default function DesktopPage() {
           <figure className="media-figure">
             <ExpandableScreenshot
               src="/images/app-archive-workspace.jpg"
-              alt="Drone Path Desktop Archive with date-grouped flight cards and recording-start bubbles on a satellite map"
+              alt="Drone Path Desktop Archive with date-grouped flight rows and recording-start bubbles on a satellite map"
               width={1600}
               height={950}
             />
             <figcaption className="media-caption">
-              Archive explorer: date-grouped flight cards beside a satellite map with persistent bubbles at each recording&apos;s first GPS position.
+              Archive explorer: date-grouped flight rows beside a satellite map with persistent bubbles at each recording&apos;s first GPS position.
             </figcaption>
           </figure>
         </div>
@@ -127,7 +127,7 @@ export default function DesktopPage() {
                 <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
                 <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available. Works from the keyboard too: move the map under a center crosshair with the arrow keys and press Enter.</li>
                 <li><strong>Recording tags (v2.2.0):</strong> Tag recordings from the sidebar with suggestions as you type, then find them by typing a tag or clicking a tag chip. Pick several tags to show only recordings that have them all.</li>
-                <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight card or recording row to preview eight stills from the clip.</li>
+                <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight or recording row to preview eight stills from the clip.</li>
                 <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search.</li>
                 <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or open the selected flight&apos;s <strong>Export</strong> menu on the map for its track or a map video.</li>
               </ul>
