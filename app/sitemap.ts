@@ -4,7 +4,7 @@ import { SITE_URL } from '../lib/metadata';
 
 export const dynamic = 'force-static';
 
-const LAST_MODIFIED = '2026-12-07';
+const LAST_MODIFIED = '2026-12-09';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
