@@ -64,7 +64,16 @@ export function ExpandableScreenshot({
         }}
       >
         <div className={styles.toolbar}>
-          <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+          <button
+            type="button"
+            aria-label="Close preview"
+            title="Close"
+            onClick={() => dialog.current?.close()}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+            </svg>
+          </button>
         </div>
         {isOpen && <img className={styles.original} src={src} alt={alt} width={width} height={height} />}
       </dialog>

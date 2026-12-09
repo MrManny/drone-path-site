@@ -234,7 +234,7 @@ a:hover {
 .nav-link[aria-current="true"] {
   color: var(--accent-text);
   background: var(--accent-tint);
-  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  border-color: transparent;
   font-weight: 600;
 }
 
@@ -252,14 +252,15 @@ a:hover {
   height: 38px;
   padding: 0;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface-1);
-  color: var(--text);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
   cursor: pointer;
 }
 
 .nav-toggle:hover {
   background: var(--surface-2);
+  color: var(--text);
 }
 
 .header-repo-link {
@@ -267,11 +268,11 @@ a:hover {
   align-items: center;
   gap: 8px;
   min-height: 38px;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface-1);
-  color: var(--text);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -279,7 +280,8 @@ a:hover {
 
 .header-repo-link:hover {
   background: var(--surface-2);
-  border-color: var(--hairline-hover);
+  border-color: transparent;
+  color: var(--text);
 }
 
 .site-header[data-home] {
@@ -455,12 +457,12 @@ a:hover {
 .btn-secondary {
   background: var(--surface-2);
   color: var(--text);
-  border-color: var(--hairline-strong);
+  border-color: transparent;
 }
 
 .btn-secondary:hover {
   background: var(--surface-3);
-  border-color: var(--hairline-hover);
+  border-color: transparent;
   color: var(--text);
 }
 
@@ -470,7 +472,7 @@ a:hover {
   gap: 10px;
   padding: 10px 16px;
   background: var(--surface-1);
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 14px;
@@ -488,7 +490,7 @@ a:hover {
 .media-figure {
   margin: 0;
   background: var(--surface-1);
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-hero);
@@ -496,7 +498,6 @@ a:hover {
 
 .media-frame {
   background: var(--frame-bg);
-  border-bottom: 1px solid var(--hairline);
 }
 
 .media-frame img,
@@ -597,22 +598,12 @@ a:hover {
   flex-direction: column;
   padding: 24px;
   background: var(--surface-1);
-  border: 1px solid var(--hairline-strong);
+  border: 0;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
 }
 
-.card-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 16px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-tint);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  color: var(--accent-text);
+.section-alt .card {
+  background: var(--surface-2);
 }
 
 .card h3 {
@@ -697,7 +688,7 @@ a:hover {
   margin: 0;
   padding: 18px 20px;
   background: #1a1a1a;
-  border: 1px solid var(--hairline-strong);
+  border: 0;
   border-radius: var(--radius-md);
   font-family: var(--font-mono);
   font-size: 13.5px;
@@ -762,7 +753,7 @@ a:hover {
 /* Accessible data tables */
 .table-scroll {
   overflow-x: auto;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
   background: var(--surface-1);
 }
@@ -820,7 +811,7 @@ a:hover {
   display: inline-block;
   padding: 2px 7px;
   background: var(--surface-2);
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: 5px;
   font-family: var(--font-mono);
   font-size: 12.5px;

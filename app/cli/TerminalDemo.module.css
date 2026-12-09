@@ -1,7 +1,7 @@
 .terminal {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
   background: #1a1a1a;
 }

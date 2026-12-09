@@ -111,7 +111,7 @@
 
 .featureMedia {
   overflow: hidden;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   background: var(--frame-bg);
   box-shadow: var(--shadow-card);
