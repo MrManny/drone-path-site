@@ -202,7 +202,7 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-3d-trees.jpg"
-                alt="Drone Path Review player: autumn forest footage beside a tilted, close 3D replay map of individual OpenStreetMap trees around a clearing, with buildings beyond and the flight timeline below"
+                alt="Drone Path Review player: forest footage beside a tilted, close 3D replay map with OpenStreetMap buildings and trees, with the flight timeline below"
                 width={1440}
                 height={900}
               />
@@ -241,8 +241,8 @@ export default function DesktopPage() {
               <ExpandableScreenshot
                 src="/images/app-review-map-appearance.jpg"
                 alt="Map appearance dialog showing a live 16:9 preview beside grouped controls for Satellite or Topographic style, trail color swatches, camera mode, and HUD chips"
-                width={1180}
-                height={824}
+                width={1440}
+                height={900}
               />
               <figcaption className="media-caption">
                 <strong>View → Map appearance…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, and select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips.
