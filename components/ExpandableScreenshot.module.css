@@ -16,16 +16,21 @@
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
-  background: var(--bar);
-  color: var(--text);
+  background: rgb(35 35 35 / 78%);
+  backdrop-filter: blur(6px);
+  color: var(--text-2);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
+  transition:
+    color var(--motion) var(--ease),
+    background-color var(--motion) var(--ease);
 }
 
 .trigger:hover .hint,
 .trigger:focus-visible .hint {
+  background: var(--bar);
   color: var(--accent-text);
 }
 
@@ -34,7 +39,7 @@
   max-block-size: calc(100dvh - 24px);
   margin: auto;
   padding: 0;
-  border: 1px solid var(--hairline-strong);
+  border: 0;
   border-radius: var(--radius-lg);
   background: var(--surface-1);
   color: var(--text);
@@ -42,29 +47,36 @@
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 80%);
+  background: rgb(10 10 10 / 64%);
+  backdrop-filter: blur(4px);
 }
 
 .toolbar {
   display: flex;
   justify-content: flex-end;
-  padding: 4px 12px;
+  padding: 6px 8px;
 }
 
 .toolbar button {
-  min-block-size: 44px;
-  padding-inline: 12px;
-  font: inherit;
-  font-size: 0.875rem;
-  border: 1px solid var(--hairline-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 0;
   border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  color: var(--text);
+  background: transparent;
+  color: var(--text-2);
   cursor: pointer;
+  transition:
+    color var(--motion) var(--ease),
+    background-color var(--motion) var(--ease);
 }
 
 .toolbar button:hover {
   background: var(--surface-3);
+  color: var(--text);
 }
 
 .original {
