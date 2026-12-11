@@ -201,7 +201,7 @@ export default function McpPage() {
                 <tr>
                   <th scope="row"><code>render_map_video</code></th>
                   <td>Render flight-path map overlay videos and optional tracks (max 10 inputs per call)</td>
-                  <td><code>inputs</code>, <code>style?</code>, <code>view?</code>, <code>zoom?</code>, <code>trailColor?</code>, <code>hud?</code>, <code>codec?</code>, <code>quality?</code>, <code>trackOut?</code></td>
+                  <td><code>inputs</code>, <code>style?</code>, <code>view?</code>, <code>zoom?</code>, <code>trailColor?</code>, <code>hud?</code>, <code>headingFormat?</code>, <code>codec?</code>, <code>quality?</code>, <code>trackOut?</code></td>
                 </tr>
               </tbody>
             </table>

@@ -125,7 +125,7 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
-                <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available. Works from the keyboard too: move the map under a center crosshair with the arrow keys and press Enter.</li>
+                <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available. Works from the keyboard too: move the map under a center crosshair with the arrow keys and press Enter. New in v2.4.0: hovering a match previews its estimated camera footprint on the map, and the searched point carries over into Review.</li>
                 <li><strong>Recording tags (v2.2.0):</strong> Tag recordings from the sidebar with suggestions as you type, then find them by typing a tag or clicking a tag chip. Pick several tags to show only recordings that have them all.</li>
                 <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight or recording row to preview eight stills from the clip.</li>
                 <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search.</li>
@@ -167,6 +167,8 @@ export default function DesktopPage() {
               <ul className="feature-list">
                 <li><strong>Review timeline (v2.1.0):</strong> Inspect altitude and speed as you scrub, or select a labeled shot to jump to its start. A sharpness lane appears when the recording has a saved archive analysis.</li>
                 <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there.</li>
+                <li><strong>Camera view (v2.4.0):</strong> Turn on <strong>Camera view</strong> on the Review map to draw the estimated camera footprint and sightline in split and Picture-in-Picture layouts, with a lightweight direction cue in 3D.</li>
+                <li><strong>Live telemetry placement (v2.4.0):</strong> Show live telemetry outside the footage and map, on the map, or on the footage from the <strong>View</strong> menu, remembered across restarts.</li>
               </ul>
             </div>
           </div>
@@ -175,7 +177,7 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Full-frame footage with corner map overlay</h3>
               <p>
-                Use the Review map toolbar or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
+                Choose <strong>Picture-in-Picture</strong> from the Review <strong>Map</strong> menu or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
               </p>
               <p>
                 New in v2.3.0: drag the overlay to move it, resize it from any edge or corner, and choose <strong>Reset PiP layout</strong> to restore it.
@@ -201,16 +203,28 @@ export default function DesktopPage() {
           <div className="split-block split-block-reverse" style={{ marginTop: '40px' }}>
             <figure className="media-figure">
               <ExpandableScreenshot
-                src="/images/app-review-3d-trees.jpg"
-                alt="Drone Path Review player: forest footage beside a tilted, close 3D replay map with OpenStreetMap buildings and trees, with the flight timeline below"
+                src="/images/app-review-camera-view.jpg"
+                alt="Drone Path Review showing the estimated camera view footprint and sightline on the 2D map beside the footage"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>3D Review:</strong> footage beside a tilted 3D map of OpenStreetMap trees and buildings on real terrain, in sync with the timeline.
+                <strong>Camera view (v2.4.0):</strong> the estimated camera footprint and sightline on the Review map, in sync with playback.
               </figcaption>
             </figure>
 
+            <div className="split-copy">
+              <h3>See what the camera saw</h3>
+              <p>
+                New in v2.4.0: turn on <strong>Camera view</strong> on the Review map to draw where the camera was looking—the estimated footprint and sightline on the 2D map in split and Picture-in-Picture layouts, and a lightweight direction cue in 3D.
+              </p>
+              <p>
+                In the Archive, hovering or focusing a point-in-view search match previews its camera footprint on the map, and the searched point carries over into Review.
+              </p>
+            </div>
+          </div>
+
+          <div className="split-block" style={{ marginTop: '40px' }}>
             <div className="split-copy">
               <h3>3D flight replay</h3>
               <p>
@@ -222,6 +236,18 @@ export default function DesktopPage() {
                 <li><strong>Buildings &amp; trees:</strong> Turn on <strong>Buildings &amp; trees</strong> to add OpenStreetMap buildings with heights and supported roof shapes, plus single trees, tree rows, and forests (new in v2.3.0). It is off by default and needs an internet connection, like the rest of 3D.</li>
               </ul>
             </div>
+
+            <figure className="media-figure">
+              <ExpandableScreenshot
+                src="/images/app-review-3d-trees.jpg"
+                alt="Drone Path Review player: forest footage beside a tilted, close 3D replay map with OpenStreetMap buildings and trees, with the flight timeline below"
+                width={1440}
+                height={900}
+              />
+              <figcaption className="media-caption">
+                <strong>3D Review:</strong> footage beside a tilted 3D map of OpenStreetMap trees and buildings on real terrain, in sync with the timeline.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -245,7 +271,7 @@ export default function DesktopPage() {
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>View → Map appearance…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, and select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips.
+                <strong>Map → Settings…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, and select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips—new in v2.4.0 with the heading as a redesigned arrow or numeric degrees.
               </figcaption>
             </figure>
 

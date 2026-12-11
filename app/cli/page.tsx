@@ -246,6 +246,11 @@ export default function CliPage() {
                     <td>Comma-separated HUD chips (<span className="inline-code">heading,alt,speed</span>) or <span className="inline-code">none</span></td>
                   </tr>
                   <tr>
+                    <th scope="row"><code>--heading-format</code></th>
+                    <td><code>arrow</code></td>
+                    <td>Heading readout as a directional <span className="inline-code">arrow</span> or numeric <span className="inline-code">degrees</span> (new in v2.4.0)</td>
+                  </tr>
+                  <tr>
                     <th scope="row"><code>--codec</code>, <code>--quality</code>, <code>--preset</code></th>
                     <td><code>h264</code>, <code>high</code>, <code>medium</code></td>
                     <td>Encoder (<span className="inline-code">h264</span>/<span className="inline-code">h265</span>), quality (<span className="inline-code">near-lossless</span> to <span className="inline-code">low</span>), and speed</td>
