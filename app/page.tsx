@@ -50,7 +50,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.3.1',
+  softwareVersion: '2.4.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -84,6 +84,7 @@ const softwareJsonLd = {
     'Desktop flight explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
     'Recording tags with autocomplete in the Desktop Archive, CLI, and MCP server, plus hover previews of archived clips',
     'Desktop Review timeline with altitude, speed, and labeled shots, plus click-to-seek on the 2D flight path',
+    'Estimated camera view footprint and sightline on the Desktop Review map, with footprint previews in Archive point-in-view search',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings and trees',
     'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
     'DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
@@ -222,23 +223,29 @@ export default function HomePage() {
           <div className={styles.highlights}>
             <div className={styles.featured}>
               <div>
-                <h3>3D buildings and forests <span className={styles.version}>v2.0.0 · v2.3.0</span></h3>
+                <h3>See what the camera saw <span className={styles.version}>v2.4.0</span></h3>
                 <p>
-                  Replay flights in 3D on the Desktop Review map over satellite imagery and terrain. Turn on Buildings &amp; trees to add OpenStreetMap buildings and, new in v2.3.0, single trees, tree rows, and forests.
+                  Turn on Camera view in Desktop Review to draw the estimated camera footprint and sightline on the 2D map in split and Picture-in-Picture layouts, with a lightweight direction cue in 3D. Archive point-in-view search now previews each match&apos;s footprint, and hands the searched point into Review.
                 </p>
               </div>
               <div>
-                <h3>Movable Picture-in-Picture map <span className={styles.version}>v2.3.0</span></h3>
+                <h3>Live telemetry where you want it <span className={styles.version}>v2.4.0</span></h3>
                 <p>
-                  Drag the Desktop corner map anywhere over the footage, resize it from any edge or corner, and restore it with Reset PiP layout.
+                  Show Review live telemetry outside the footage and map, on the map, or on the footage from the View menu, remembered across restarts. Review controls consolidated into the header and a dedicated Map menu.
+                </p>
+              </div>
+              <div>
+                <h3>Heading in degrees <span className={styles.version}>v2.4.0</span></h3>
+                <p>
+                  Pick a numeric Degrees heading readout or the clearer redesigned arrow in Map appearance, or pass --heading-format degrees on the CLI; the choice applies to both preview and exported map videos.
                 </p>
               </div>
             </div>
             <ul className={styles.secondary}>
+              <li><strong>3D buildings and forests</strong> <span className={styles.version}>v2.0.0 · v2.3.0</span> – Replay flights in 3D over satellite imagery and terrain with OpenStreetMap buildings, trees, and forests.</li>
+              <li><strong>Movable Picture-in-Picture map</strong> <span className={styles.version}>v2.3.0</span> – Drag the corner map anywhere over the footage and resize it from any edge or corner.</li>
               <li><strong>Recording tags</strong> <span className={styles.version}>v2.2.0</span> – Label recordings in Desktop, the CLI, or MCP, then filter by one or several tags.</li>
               <li><strong>Review timeline</strong> <span className={styles.version}>v2.1.0</span> – Follow altitude, speed, and labeled shots alongside your footage, then select a shot to jump to its start.</li>
-              <li><strong>What filmed here?</strong> <span className={styles.version}>v1.2.1</span> – Select a point on the map to find the recordings that filmed it.</li>
-              <li><strong>Sharpness scoring</strong> <span className={styles.version}>v1.2.0</span> – Score frame sharpness and export clip-wide sharpness timelines from the CLI or MCP.</li>
             </ul>
           </div>
         </div>
