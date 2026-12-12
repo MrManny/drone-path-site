@@ -4,7 +4,7 @@ const LLMS_TXT = `# Drone Path
 
 > Local-first flight-path map overlays, spatial SQLite archive, and stdio Model Context Protocol (MCP) server for DJI drone recordings. MIT-licensed open-source software by Manuel Warum.
 
-Drone Path decodes embedded DJI CAM meta (DVTM protobuf) and \`.SRT\` sidecar telemetry directly from MP4 recordings without inventing timestamps or interpolating over signal dropouts. Every exported map video matches the source recording's exact frame count and frame rate.
+Drone Path reads embedded DJI CAM meta (DVTM protobuf) from MP4 recordings or telemetry from a matching \`.SRT\` file. It uses recorded telemetry timestamps and leaves gaps in the flight path where telemetry is missing. Every exported map video matches the source recording's exact frame count and frame rate.
 
 - **Latest highlighted release:** [v2.3.0](https://github.com/MrManny/drone-path/releases/tag/v2.3.0) (OpenStreetMap trees and forests in Desktop 3D flight replay; movable and resizable Picture-in-Picture minimap; map credits in the Review playback bar)
 - **Quick start (CLI):** \`npx drone-path "my-flight.mp4"\`

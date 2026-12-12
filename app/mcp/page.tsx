@@ -11,7 +11,7 @@ export const metadata: Metadata = createPageMetadata({
     'Free, local Model Context Protocol (MCP) server that lets Claude Desktop, Cursor, and other AI assistants search your DJI drone footage, score shot sharpness, inspect telemetry and frames, and render map overlays.',
   path: '/mcp/',
   ogDescription:
-    'Connect Claude Desktop, Cursor, and other MCP clients to local DJI drone recordings with 13 structured tools and strict --allow-root filesystem confinement. No video uploads.',
+    'Give Claude Desktop, Cursor, or another MCP client 13 tools for working with DJI recordings. Use --allow-root to limit where the tools read and write. Raw video stays on your computer.',
 });
 
 const mcpFaq: FaqItem[] = [
@@ -75,27 +75,27 @@ export default function McpPage() {
             <p className="section-kicker">Agent workflows</p>
             <h2 id="workflows-heading">What you can ask an AI assistant to do</h2>
             <p>
-              Keep raw 4K video on your disk while Claude Desktop, Cursor, or any MCP client discovers landmarks, ranks your smoothest and sharpest takes, and exports edit-ready timeline markers or map overlays.
+              Ask Claude Desktop, Cursor, or another MCP client to find footage of a landmark, rank takes by smoothness or sharpness, or export timeline markers and map overlays. Your raw 4K footage stays on your disk.
             </p>
           </div>
 
           <div className="card-grid-3">
             <article className="card">
-              <h3>Location &amp; gaze discovery</h3>
+              <h3>Find footage of a location</h3>
               <p>
                 &ldquo;Scan my trip folder, find every recording whose camera gaze passed over 46.62, 14.31 within 250 m, and summarize the flights.&rdquo;
               </p>
             </article>
 
             <article className="card">
-              <h3>Automated top-shot culling</h3>
+              <h3>Shortlist smooth, sharp shots</h3>
               <p>
                 &ldquo;List smooth-glide shots with smoothness above 0.85, analyze clip-wide sharpness to find the sharpest windows, extract preview keyframes with sharpness scores, and export DaVinci Resolve timeline markers.&rdquo;
               </p>
             </article>
 
             <article className="card">
-              <h3>Targeted map rendering</h3>
+              <h3>Render a map for one clip</h3>
               <p>
                 &ldquo;Render a topographic map overlay with speed and altitude HUD for the selected clip and save a GPX track beside it.&rdquo;
               </p>
@@ -121,9 +121,9 @@ export default function McpPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Tool catalog</p>
-            <h2 id="tools-heading">Thirteen tools exposed over MCP</h2>
+            <h2 id="tools-heading">The 13 MCP tools</h2>
             <p>
-              Agents can index clips, search by geography or shot kinematics, analyze and query sharpness timelines, inspect telemetry and frames, and produce NLE markers or map renders.
+              Use these tools to index clips, search by location or shot type, and analyze or query sharpness over time. You can also inspect telemetry and frames, export markers for video editors, or render map overlays.
             </p>
           </div>
 
@@ -276,7 +276,7 @@ export default function McpPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Safety boundaries</p>
-            <h2 id="security-heading">Strict filesystem confinement by design</h2>
+            <h2 id="security-heading">Where MCP tools can read and write</h2>
             <p>
               Every file and directory argument accepted by an MCP tool is validated before any read, FFmpeg invocation, or file write occurs.
             </p>
@@ -284,16 +284,16 @@ export default function McpPage() {
 
           <div className="card-grid-2">
             <article className="card">
-              <h3>Mandatory --allow-root jail</h3>
+              <h3>Required --allow-root directories</h3>
               <p>
-                You must pass at least one existing directory via <span className="inline-code">--allow-root &lt;dir...&gt;</span>. Each root is resolved canonically via <span className="inline-code">realpath</span>, and every input path, discovered clip, and planned output path is verified inside those roots after resolving symlinks and <span className="inline-code">..</span> segments.
+                Pass at least one existing directory to <span className="inline-code">--allow-root &lt;dir...&gt;</span>. The server uses <span className="inline-code">realpath</span> to resolve each root. It checks that inputs, discovered clips, and planned outputs are inside those roots after resolving symlinks and <span className="inline-code">..</span> segments.
               </p>
             </article>
 
             <article className="card">
-              <h3>Protected state &amp; safe defaults</h3>
+              <h3>Archive protection and overwrite rules</h3>
               <p>
-                Archive queries filter results to clips inside the allowed roots. Tools cannot overwrite the archive SQLite database (or its <span className="inline-code">-wal</span>, <span className="inline-code">-shm</span>, and <span className="inline-code">-journal</span> files), <span className="inline-code">export_markers</span> and <span className="inline-code">render_map_video</span> refuse to overwrite existing files unless <span className="inline-code">DRONE_PATH_MCP_ALLOW_OVERWRITE=1</span> is set, <span className="inline-code">archive_get_sharpness</span> (<span className="inline-code">outPath</span>) never overwrites existing files, and <span className="inline-code">render_map_video</span> caps calls at 10 recordings.
+                Archive queries return only clips inside the allowed roots. Tools cannot overwrite the SQLite archive database or its <span className="inline-code">-wal</span>, <span className="inline-code">-shm</span>, and <span className="inline-code">-journal</span> files. <span className="inline-code">export_markers</span> and <span className="inline-code">render_map_video</span> overwrite other files only when you set <span className="inline-code">DRONE_PATH_MCP_ALLOW_OVERWRITE=1</span>. <span className="inline-code">archive_get_sharpness</span> (<span className="inline-code">outPath</span>) never overwrites an existing file. <span className="inline-code">render_map_video</span> accepts up to 10 recordings per call.
               </p>
             </article>
           </div>

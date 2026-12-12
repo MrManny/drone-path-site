@@ -14,7 +14,7 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="footer-summary">
-            Local-first flight-path map rendering, spatial library indexing, and Model Context Protocol tools for DJI drone recordings.
+            Render flight maps, index DJI recordings by location, and search them with Model Context Protocol tools. The software runs on your computer.
           </p>
           <p className="footer-license">
             Open-source software licensed under the MIT License.

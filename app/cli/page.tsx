@@ -10,7 +10,7 @@ import styles from './page.module.css';
 export const metadata: Metadata = createPageMetadata({
   title: 'Extract GPS from DJI Video – SRT to GPX, KML & GeoJSON CLI',
   description:
-    'Free command-line tool that extracts GPS telemetry from DJI videos and .SRT files, converts it to GPX, KML, or GeoJSON, renders map overlays in batch, scores frame sharpness, and organizes footage by location.',
+    'Extract GPS telemetry from DJI videos or .SRT files and save it as GPX, KML, or GeoJSON. The free CLI also renders map overlays in batches, scores frame sharpness, and indexes footage by location.',
   path: '/cli/',
   ogDescription:
     'Convert DJI telemetry to GPX/KML/GeoJSON, batch-render flight-path map overlays, extract keyframes with sharpness scoring, search drone footage by location, and export editor markers.',
@@ -79,9 +79,9 @@ const archiveExamples: TerminalExample[] = [
     result: 'Found 5 matching shots',
   },
   {
-    note: 'Analyze and query clip-wide sharpness timelines (1 sample/sec cached in SQLite)',
+    note: 'Save one sharpness sample per second in SQLite and query a time range',
     command: 'drone-path archive analyze-sharpness "flight.mp4" --json && drone-path archive sharpness "flight.mp4" --start-sec 5 --end-sec 20 --json',
-    processing: 'Computing luminance blurdetect timeline and querying cached range…',
+    processing: 'Scoring frame sharpness with blurdetect and reading the requested range…',
     result: 'Returned 16 sharpness samples',
   },
   {
@@ -149,7 +149,7 @@ export default function CliPage() {
             Extract GPS from DJI videos, render map overlays, and search your footage.
           </h1>
           <p className="hero-lead">
-            The free, open-source <span className="inline-code">drone-path</span> CLI converts DJI telemetry (embedded in the MP4 or from .SRT files) to GPX, KML, and GeoJSON, batch-renders flight-path map overlay videos, extracts keyframes, and builds a local footage library that finds clips by location in milliseconds.
+            Use the free, open-source <span className="inline-code">drone-path</span> CLI to turn DJI telemetry from MP4 or .SRT files into GPX, KML, or GeoJSON tracks. Render map overlays in batches, extract keyframes, and index your footage locally so you can find clips by location in milliseconds.
           </p>
           <div className="cta-row">
             <a
@@ -172,9 +172,9 @@ export default function CliPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Map video rendering</p>
-            <h2 id="render-heading">Render flight-path overlays in batch or single runs</h2>
+            <h2 id="render-heading">Render a map overlay for one clip or a folder</h2>
             <p>
-              Pass individual <span className="inline-code">.mp4</span> files or folders (with <span className="inline-code">--recurse</span>). Options can also live in a <span className="inline-code">.dronepath.json</span> config file discovered upward from the working directory.
+              Pass individual <span className="inline-code">.mp4</span> files or use <span className="inline-code">--recurse</span> with a folder. You can also save options in <span className="inline-code">.dronepath.json</span>. The CLI looks for it in the working directory and its parent directories.
             </p>
           </div>
 
@@ -273,7 +273,7 @@ export default function CliPage() {
             <p className="section-kicker">Tracks &amp; keyframes</p>
             <h2 id="tracks-heading">Convert DJI telemetry to GPX, KML, and GeoJSON tracks</h2>
             <p>
-              Track vertices sit only at decoded GPS fixes—telemetry gaps break lines into separate segments, altitude uses absolute GPS meters above mean sea level, and timestamps are never invented.
+              Each track point comes from a decoded GPS fix. Gaps in telemetry split the track into separate segments. The export uses GPS altitude in meters above mean sea level and keeps the recorded timestamps.
             </p>
           </div>
 
@@ -314,9 +314,9 @@ export default function CliPage() {
             </div>
 
             <div className="card">
-              <h3>Extract targeted keyframes &amp; score sharpness</h3>
+              <h3>Extract keyframes and score sharpness</h3>
               <p>
-                Pull JPEG frames at exact seconds (<span className="inline-code">2.5</span>) or 0-based frame numbers (<span className="inline-code">f90</span>) using fast input seeking without decoding preceding GOPs. With <span className="inline-code">--json</span>, each entry returns dimensions and the nearest telemetry snapshot (<span className="inline-code">lat</span>, <span className="inline-code">lon</span>, <span className="inline-code">altRelM</span>, <span className="inline-code">altAbsM</span>, <span className="inline-code">speedMps</span>, <span className="inline-code">headingDeg</span>, gimbal angles, ISO, and shutter); add <span className="inline-code">--sharpness</span> to score decoded luminance before JPEG compression.
+                Extract JPEGs at an exact time in seconds (<span className="inline-code">2.5</span>) or by a zero-based frame number (<span className="inline-code">f90</span>). The CLI seeks directly without decoding earlier groups of pictures (GOPs). With <span className="inline-code">--json</span>, each entry includes frame dimensions and the nearest telemetry snapshot (<span className="inline-code">lat</span>, <span className="inline-code">lon</span>, <span className="inline-code">altRelM</span>, <span className="inline-code">altAbsM</span>, <span className="inline-code">speedMps</span>, <span className="inline-code">headingDeg</span>, gimbal angles, ISO, and shutter). Add <span className="inline-code">--sharpness</span> to score decoded luminance before JPEG compression.
               </p>
               <TerminalDemo label="Extract keyframes example" examples={keyframeExample} />
             </div>
@@ -330,7 +330,7 @@ export default function CliPage() {
             <p className="section-kicker">Footage library</p>
             <h2 id="archive-heading">Organize and search your drone footage by location</h2>
             <p>
-              <span className="inline-code">drone-path archive</span> indexes clips incrementally into a local spatial archive (Node 24&apos;s built-in <span className="inline-code">node:sqlite</span>, zero native addons) and remembers footage even when external drives are disconnected (<span className="inline-code">offline</span> vs. <span className="inline-code">online</span>).
+              <span className="inline-code">drone-path archive</span> updates a local index as clips are added or changed. It uses Node 24&apos;s built-in <span className="inline-code">node:sqlite</span> without native addons. Indexed clips stay searchable when you unplug a drive, with <span className="inline-code">offline</span> or <span className="inline-code">online</span> status.
             </p>
           </div>
 
@@ -342,14 +342,14 @@ export default function CliPage() {
             <article>
               <h3>Kinematic shots &amp; sharpness</h3>
               <p>
-                Classifies segments into <span className="inline-code">takeoff</span>, <span className="inline-code">landing</span>, <span className="inline-code">hover</span>, <span className="inline-code">smooth-glide</span>, <span className="inline-code">orbit</span>, <span className="inline-code">gimbal-reveal</span>, and <span className="inline-code">reposition</span> with smoothness scores from 0 to 1, and pairs with opt-in <span className="inline-code">archive analyze-sharpness</span> / <span className="inline-code">archive sharpness</span> timelines cached in SQLite for offline culling and NDJSON export.
+                The archive scores shot smoothness from 0 to 1 and labels each segment <span className="inline-code">takeoff</span>, <span className="inline-code">landing</span>, <span className="inline-code">hover</span>, <span className="inline-code">smooth-glide</span>, <span className="inline-code">orbit</span>, <span className="inline-code">gimbal-reveal</span>, or <span className="inline-code">reposition</span>. To compare sharpness, run <span className="inline-code">archive analyze-sharpness</span> to save a timeline in SQLite. Use <span className="inline-code">archive sharpness</span> to query it offline or export it as NDJSON.
               </p>
             </article>
 
             <article>
               <h3>Search by where the camera pointed</h3>
               <p>
-                Projects an approximate 75°×50° ground footprint from the gimbal angles embedded in DJI videos (DVTM) so <span className="inline-code">archive near --include-gaze</span> finds clips that looked at a landmark even when the drone flew past it.
+                <span className="inline-code">archive near --include-gaze</span> uses gimbal angles from DJI&apos;s embedded DVTM telemetry to project an approximate 75°×50° camera footprint onto the ground. It can find clips where the camera was likely pointed at a landmark even if the drone flew past it.
               </p>
             </article>
 
