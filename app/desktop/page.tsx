@@ -8,7 +8,7 @@ import { createPageMetadata } from '../../lib/metadata';
 export const metadata: Metadata = createPageMetadata({
   title: 'DJI Telemetry Overlay & Flight Archive App for Windows & Linux (Free)',
   description:
-    'Free, open-source desktop app with a flight explorer, synchronized Review player, and 3D flight replay for DJI footage. Browse flights on one map, search what filmed a spot, and export overlays or GPX/KML tracks.',
+    'Browse DJI flights on a map, find footage of a spot, and replay flights in 3D. Export map overlays or GPX and KML tracks with the free, open-source desktop app.',
   path: '/desktop/',
   ogDescription:
     'Browse DJI flights in the Desktop Archive, search with "What filmed here?", review footage beside a synchronized 2D or 3D flight map, and export H.264/H.265 overlays or GPX/KML tracks. Free for Windows and Linux.',
@@ -64,7 +64,7 @@ export default function DesktopPage() {
               Free DJI flight archive &amp; synchronized telemetry overlay app.
             </h1>
             <p className="hero-lead">
-              The free, open-source Drone Path desktop app for Windows and Linux opens straight into a flight explorer and plays recordings in place with a frame-accurate <strong>Review</strong> player. Watch footage folders on a multi-flight map, find clips with &ldquo;What filmed here?&rdquo;, then scrub beside a live 2D or 3D map and export overlay videos or GPX, KML, and GeoJSON tracks.
+              Drone Path is a free, open-source desktop app for Windows and Linux. It opens on a map of the flights in your watched folders. Find clips with &ldquo;What filmed here?&rdquo; and scrub frame by frame beside a 2D or 3D map in <strong>Review</strong>. Export map overlay videos or GPX, KML, and GeoJSON tracks.
             </p>
             <div className="cta-row">
               <a
@@ -99,9 +99,9 @@ export default function DesktopPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Archive explorer · Updated in v2.2.0</p>
-            <h2 id="archive-heading">Search every flight on one map and jump straight to the shot</h2>
+            <h2 id="archive-heading">Find recordings on the flight map</h2>
             <p>
-              Bring footage from local folders and external drives into one searchable library. The app always opens on the map: browse flights by location, play a recording in place, and go straight from a spot on the map to the moment you filmed it.
+              Add footage from local folders and external drives to one searchable library. Browse by location, play a recording from the map, or pick a spot and jump to the matching moment.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-archive-point-search.jpg"
-                alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
+                alt="Satellite map with markers for recording starts and ranked results from the “What filmed here?” search"
                 width={1600}
                 height={950}
               />
@@ -121,7 +121,7 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>&ldquo;What filmed here?&rdquo;, filters &amp; combined exports</h3>
               <p>
-                Explore grouped flights on a Satellite or Topographic Canvas map that clusters clips at wide zoom and keeps small start bubbles visible as detailed tracks appear. Click any spot or track to jump into Review.
+                Browse grouped flights on a Canvas map with Satellite or Topographic tiles. The map clusters clips as you zoom out and keeps start markers visible as you zoom in to see the tracks. Select a spot or track to open Review.
               </p>
               <ul className="feature-list">
                 <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
@@ -140,9 +140,9 @@ export default function DesktopPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Review workspace</p>
-            <h2 id="review-views-heading">Instant open, split view, Picture-in-Picture, and 3D</h2>
+            <h2 id="review-views-heading">Review footage with a 2D or 3D flight map</h2>
             <p>
-              As soon as a recording&apos;s telemetry is decoded, the flight trail draws immediately while map tiles stream on demand—playback never stalls waiting for tiles.
+              The flight trail appears as soon as the app reads the recording&apos;s telemetry. Playback can start while the map tiles are still loading.
             </p>
           </div>
 
@@ -168,7 +168,7 @@ export default function DesktopPage() {
                 <li><strong>Review timeline (v2.1.0):</strong> Inspect altitude and speed as you scrub, or select a labeled shot to jump to its start. A sharpness lane appears when the recording has a saved archive analysis.</li>
                 <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there.</li>
                 <li><strong>Camera view (v2.4.0):</strong> Turn on <strong>Camera view</strong> on the Review map to draw the estimated camera footprint and sightline in split and Picture-in-Picture layouts, with a lightweight direction cue in 3D.</li>
-                <li><strong>Live telemetry placement (v2.4.0):</strong> Show live telemetry outside the footage and map, on the map, or on the footage from the <strong>View</strong> menu, remembered across restarts.</li>
+                <li><strong>Live telemetry placement (v2.4.0):</strong> In the <strong>View</strong> menu, choose whether to show live telemetry outside the footage and map, on the map, or on the footage. The app remembers your choice after a restart.</li>
               </ul>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Full-frame footage with corner map overlay</h3>
               <p>
-                Choose <strong>Picture-in-Picture</strong> from the Review <strong>Map</strong> menu or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
+                In Review, choose <strong>Map</strong> → <strong>Picture-in-Picture</strong> or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
               </p>
               <p>
                 New in v2.3.0: drag the overlay to move it, resize it from any edge or corner, and choose <strong>Reset PiP layout</strong> to restore it.
@@ -214,12 +214,12 @@ export default function DesktopPage() {
             </figure>
 
             <div className="split-copy">
-              <h3>See what the camera saw</h3>
+              <h3>Camera view on the flight map</h3>
               <p>
-                New in v2.4.0: turn on <strong>Camera view</strong> on the Review map to draw where the camera was looking—the estimated footprint and sightline on the 2D map in split and Picture-in-Picture layouts, and a lightweight direction cue in 3D.
+                In v2.4.0, turn on <strong>Camera view</strong> to see the camera&apos;s estimated footprint and sightline on the 2D map in split view or Picture-in-Picture. The 3D map shows which way the camera was pointing.
               </p>
               <p>
-                In the Archive, hovering or focusing a point-in-view search match previews its camera footprint on the map, and the searched point carries over into Review.
+                In the Archive, hover over a search result or move keyboard focus to it to preview its camera footprint. Open the match to bring the searched location into Review.
               </p>
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Overview &amp; Follow cameras:</strong> Keep the camera on the drone as you play or scrub, then right-drag to orbit or tilt and scroll to zoom.</li>
-                <li><strong>Ground-relative altitude:</strong> Altitude is estimated from the recording&apos;s telemetry so the track sits plausibly over the terrain.</li>
+                <li><strong>Ground-relative altitude:</strong> The app estimates altitude from the recording&apos;s telemetry to position the flight track over the terrain.</li>
                 <li><strong>Buildings &amp; trees:</strong> Turn on <strong>Buildings &amp; trees</strong> to add OpenStreetMap buildings with heights and supported roof shapes, plus single trees, tree rows, and forests (new in v2.3.0). It is off by default and needs an internet connection, like the rest of 3D.</li>
               </ul>
             </div>
@@ -256,9 +256,9 @@ export default function DesktopPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Customization</p>
-            <h2 id="appearance-heading">Live map appearance and deterministic export</h2>
+            <h2 id="appearance-heading">Preview the map before you export</h2>
             <p>
-              Tune map styles, camera behavior, and HUD readouts beside a live 16:9 export preview before encoding.
+              Change the map style, camera mode, or on-screen readouts and see the result in a live 16:9 preview.
             </p>
           </div>
 

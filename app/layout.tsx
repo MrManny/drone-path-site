@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     siteName: 'Drone Path',
     title: 'Drone Path – Free DJI Flight Path Map Overlay & GPS Telemetry Extractor',
     description:
-      'Turn the GPS data in your DJI drone videos into synchronized flight-path map overlays, GPX/KML tracks, a searchable footage library, and AI-ready MCP tools. Free and open source.',
+      'Render map videos that stay in sync with DJI footage and export GPX or KML tracks. Search your footage by location with the free, open-source app or its MCP tools.',
     images: [
       {
         url: '/images/app-archive-workspace.jpg',

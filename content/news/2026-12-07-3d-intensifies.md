@@ -12,8 +12,8 @@ image:
 Good news, everyone! The holidays are upon us.
 
 To celebrate this occasion, trees are now also fetched alongside buildings.
-Pretty cool, huh? It may not show for you immediately when it's fetching data for
-tiles it downloaded recently due to caching. If you need it _now_, empty these folders:
+Pretty cool, huh? Trees may take a while to show up in recently cached map tiles.
+If you need them _now_, empty the cache folder for your operating system:
 
 | Operating System | Cache folder                            |
 | ---------------- | --------------------------------------- |
@@ -21,11 +21,9 @@ tiles it downloaded recently due to caching. If you need it _now_, empty these f
 | Linux            | `~/.config/drone-path/Cache/Cache_Data` |
 
 You can grab [Drone Path 2.3.0 here](https://github.com/MrManny/drone-path/releases/tag/v2.3.0).
-There are also some minor quality of life improvements shipping along with it. For instance,
-Picture-in-Picture (PiP) became a little bit more usable, allowing you to resize and move
-the overlay to your heart's content.
+You can also resize and move the Picture-in-Picture (PiP) overlay to your heart's content.
 
-There's also a new app icon, which is 5% more pretty than the previous one.
+There's a new app icon, which is 5% more pretty than the previous one.
 
 Development and releases will probably slow down a little, largely because I already have
 everything that I need in there. If there's something _you_ need, please let me know on the
@@ -37,6 +35,5 @@ Between all the other things I have (or had running previously), I really dig ho
 handles project work, with Antigravity and Codex as my runners-up.
 
 Little heads-up:
-2.0.0 removed some rather bespoke rendering options previously. Today, it's giving you a
-soft error: there was a warning message and the arguments were ignored.
-The next version will completely remove it, so it will become a hard error.
+2.0.0 removed some rather bespoke rendering options. For now, Drone Path warns you and
+ignores those arguments. The next version will reject them with an error.

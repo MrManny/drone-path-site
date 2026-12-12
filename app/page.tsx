@@ -148,9 +148,9 @@ export default function HomePage() {
       <section className={`${styles.editorialWidth} ${styles.demo}`} aria-labelledby="outputs-heading">
         <div className={styles.editorialCopy}>
           <p className="section-kicker">Map rendering</p>
-          <h2 id="outputs-heading">Seen from above</h2>
+          <h2 id="outputs-heading">A flight map in sync with your footage</h2>
           <p>
-            Render your flight path from telemetry over Esri satellite imagery or OpenTopoMap terrain. Export the result as a map video for your edit.
+            Draw your flight path over Esri satellite imagery or OpenTopoMap terrain, then export the map as a video you can use in your edit.
           </p>
         </div>
         <figure className={styles.demoFigure}>
@@ -177,9 +177,9 @@ export default function HomePage() {
         <div className={styles.archiveIntro}>
           <div className={`${styles.editorialCopy} ${styles.archiveCopy}`}>
             <p className="section-kicker">Desktop Archive App (Windows, Linux)</p>
-            <h2 id="desktop-archive-heading">Browse every flight on one map and jump straight to the shot</h2>
+            <h2 id="desktop-archive-heading">Find your flights on a map</h2>
             <p>
-              Turn local folders or external drives into a visual, searchable flight library.
+              Add footage from local folders or external drives to a searchable flight library.
             </p>
             <Link href="/desktop/#archive-heading" className={`card-link ${styles.archiveCta}`}>
               <span>Explore Desktop Archive</span>
@@ -191,13 +191,13 @@ export default function HomePage() {
             <ExpandableScreenshot
               frameClassName={styles.featureMedia}
               src="/images/app-archive-point-search.jpg"
-              alt="Archive satellite map with recording-start bubbles and What filmed here search results ranking matching recordings"
+              alt="Satellite map with markers for recording starts and ranked results from the “What filmed here?” search"
               width={1600}
               height={950}
               loading="lazy"
             />
             <figcaption className={styles.featureCaption}>
-              Point-in-view search: click any landmark with <strong>What filmed here?</strong> to see every clip that captured or flew past it and jump straight to that second in Review.
+              With <strong>What filmed here?</strong>, click a landmark to find clips that captured it or flew past it. Select a match to open Review at the matching time.
             </figcaption>
           </figure>
         </div>
@@ -206,7 +206,7 @@ export default function HomePage() {
           <div>
             <h3>Multi-flight map</h3>
             <p>
-              Add watched folders and explore date-grouped flight rows beside a fast Canvas map with automatic zoom clustering, hover highlighting, and offline drive tracking. Small start bubbles stay visible as you zoom in, marking each recording&apos;s first GPS position.
+              The Canvas map groups nearby flights as you zoom out and highlights flights on hover. The list groups flights by date, including recordings on disconnected drives. As you zoom in, start markers stay visible at each recording&apos;s first GPS position.
             </p>
           </div>
           <ul className="feature-list">
@@ -223,21 +223,21 @@ export default function HomePage() {
           <div className={styles.highlights}>
             <div className={styles.featured}>
               <div>
-                <h3>See what the camera saw <span className={styles.version}>v2.4.0</span></h3>
+                <h3>Camera view on the map <span className={styles.version}>v2.4.0</span></h3>
                 <p>
-                  Turn on Camera view in Desktop Review to draw the estimated camera footprint and sightline on the 2D map in split and Picture-in-Picture layouts, with a lightweight direction cue in 3D. Archive point-in-view search now previews each match&apos;s footprint, and hands the searched point into Review.
+                  Turn on Camera view in Desktop Review to see the estimated camera footprint and sightline on the 2D map in split view or Picture-in-Picture. The 3D map shows which way the camera was pointing. In the Archive, preview a match&apos;s footprint, then open it to bring the searched location into Review.
                 </p>
               </div>
               <div>
-                <h3>Live telemetry where you want it <span className={styles.version}>v2.4.0</span></h3>
+                <h3>Live telemetry placement <span className={styles.version}>v2.4.0</span></h3>
                 <p>
-                  Show Review live telemetry outside the footage and map, on the map, or on the footage from the View menu, remembered across restarts. Review controls consolidated into the header and a dedicated Map menu.
+                  In Review, use the View menu to put live telemetry outside the footage and map, on the map, or on the footage. The app remembers your choice after a restart. Review controls are in the header and the Map menu.
                 </p>
               </div>
               <div>
                 <h3>Heading in degrees <span className={styles.version}>v2.4.0</span></h3>
                 <p>
-                  Pick a numeric Degrees heading readout or the clearer redesigned arrow in Map appearance, or pass --heading-format degrees on the CLI; the choice applies to both preview and exported map videos.
+                  In Map appearance, choose Degrees or the redesigned arrow for the heading. In the CLI, use <code>--heading-format degrees</code> for a numeric readout. The setting applies to previews and exported map videos.
                 </p>
               </div>
             </div>
@@ -257,7 +257,7 @@ export default function HomePage() {
             <p className="section-kicker">Telemetry extraction</p>
             <h2 id="telemetry-heading">Extract GPS telemetry straight from DJI videos</h2>
             <p>
-              Drone Path decodes GPS position, altitude, drone and gimbal orientation, and camera settings straight from your recordings without inventing timestamps or interpolating over telemetry dropouts. Tested with DJI Neo 2 footage.
+              Drone Path reads GPS position, altitude, drone and gimbal orientation, and camera settings from your recordings. It uses recorded telemetry timestamps and leaves gaps in the flight path where telemetry is missing. Tested with DJI Neo 2 footage.
             </p>
           </div>
 
@@ -265,14 +265,14 @@ export default function HomePage() {
             <article className={styles.feature}>
               <h3>GPS data embedded in the MP4 (CAM meta / DVTM)</h3>
               <p>
-                Reads DJI&apos;s embedded telemetry stream (protobuf CAM meta, also called DVTM) directly from the MP4 file when present—extracting GPS coordinates, absolute altitude, 3-axis body and gimbal attitude, drone yaw heading, and camera exposure settings per frame.
+                If the MP4 contains DJI&apos;s protobuf CAM meta stream (DVTM), Drone Path reads it directly. It extracts GPS coordinates, absolute altitude, 3-axis drone and gimbal orientation, drone yaw heading, and camera exposure settings per frame.
               </p>
             </article>
 
             <article className={styles.feature}>
               <h3>DJI .SRT subtitle telemetry</h3>
               <p>
-                Automatically parses the matching <span className="inline-code">.SRT</span> subtitle file DJI writes next to your video when no embedded telemetry stream exists, computing heading from the GPS track and breaking lines cleanly across signal gaps.
+                If the MP4 has no embedded telemetry, Drone Path reads the matching <span className="inline-code">.SRT</span> file next to the video. It calculates heading from the GPS track and splits the track wherever the signal drops out.
               </p>
             </article>
           </div>
@@ -307,7 +307,7 @@ export default function HomePage() {
                 loading="lazy"
               />
               <figcaption className="media-caption">
-                OpenTopoMap map
+                OpenTopoMap
               </figcaption>
             </figure>
           </div>
@@ -317,10 +317,10 @@ export default function HomePage() {
       <section className="section" aria-labelledby="pillars-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Three interfaces, one core</p>
+            <p className="section-kicker">Desktop app, CLI, and MCP</p>
             <h2 id="pillars-heading">Review, script, or connect to AI agents</h2>
             <p>
-              All three interfaces share the same deterministic telemetry parser, spatial math, and video rendering engine.
+              All three use the same code to read telemetry, calculate positions, and render videos.
             </p>
           </div>
 
@@ -331,7 +331,7 @@ export default function HomePage() {
               </div>
               <h3>Desktop app</h3>
               <p>
-                An Electron workspace for Windows and Linux: watched folders on a multi-flight map, &ldquo;What filmed here?&rdquo; search, synchronized split, Picture-in-Picture, or 3D review, and full-recording export.
+                The Electron app for Windows and Linux watches footage folders and shows their flights on one map. Find clips with &ldquo;What filmed here?&rdquo; and review them in sync with the map in split view, Picture-in-Picture, or 3D. Exports cover the full recording.
               </p>
               <Link href="/desktop/" className="card-link">
                 <span>Explore desktop app</span>
@@ -345,7 +345,7 @@ export default function HomePage() {
               </div>
               <h3>CLI &amp; spatial archive</h3>
               <p>
-                A scriptable command-line tool for Windows, Linux, and macOS (Node.js 24+) for batch map rendering, converting DJI telemetry to GPX or KML, keyframe and sharpness timeline analysis, and a searchable footage library.
+                Use the CLI in scripts on Windows, Linux, or macOS with Node.js 24 or newer. Render maps in batches, export DJI telemetry as GPX or KML, extract keyframes, and score sharpness over time. Index your clips in a searchable library.
               </p>
               <div className={`hero-command ${styles.quickStart}`} role="region" aria-label="Quick start command">
                 <span className="hero-command-prompt" aria-hidden="true">$</span>
@@ -363,7 +363,7 @@ export default function HomePage() {
               </div>
               <h3>MCP server</h3>
               <p>
-                A local Model Context Protocol (MCP) server for Windows, Linux, and macOS that gives Claude Desktop, Cursor, and other AI assistants 13 tools to search your drone footage, score sharpness, inspect frames, export timeline markers, and render overlays—without uploading video.
+                The local Model Context Protocol (MCP) server gives Claude Desktop, Cursor, and other AI assistants 13 tools on Windows, Linux, and macOS. They can search footage, score sharpness, inspect frames, export timeline markers, and render overlays while the raw video stays on your computer.
               </p>
               <Link href="/mcp/" className="card-link">
                 <span>Explore MCP server</span>
@@ -377,14 +377,14 @@ export default function HomePage() {
             <article className={styles.feature}>
               <h3>Identify top shots &amp; draft edits</h3>
               <p>
-                Filter smooth-glide or orbit segments with <span className="inline-code">drone-path</span>, score keyframe and clip-wide sharpness to isolate the crispest takes, inspect extracted frames, and export DaVinci Resolve or Final Cut Pro timeline markers.
+                Find smooth-glide or orbit segments with <span className="inline-code">drone-path</span>. Compare keyframe and clip-wide sharpness scores, inspect the extracted frames, then export markers for DaVinci Resolve or Final Cut Pro.
               </p>
             </article>
 
             <article className={styles.feature}>
               <h3>Open-data &amp; OpenStreetMap checks</h3>
               <p>
-                Cross-reference objects and landmarks captured from multiple angles across flights to spot missing details or potential open-data improvements for OpenStreetMap and similar mapping projects.
+                Compare footage of the same object or landmark from different flights and angles to find details that could improve OpenStreetMap or other open mapping projects.
               </p>
             </article>
           </div>
@@ -395,9 +395,9 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Open standards</p>
-            <h2 id="formats-heading">Interoperable tracks, maps, and editor timelines</h2>
+            <h2 id="formats-heading">Export formats for maps and video editors</h2>
             <p>
-              Export deterministic, byte-identical files from either the desktop app or the CLI for GIS tools, web viewers, and non-linear video editors.
+              Export files for GIS tools, web maps, and video editors. The desktop app and CLI produce byte-identical files from the same inputs and settings.
             </p>
           </div>
 
