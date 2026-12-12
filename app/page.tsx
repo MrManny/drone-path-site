@@ -50,7 +50,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.4.0',
+  softwareVersion: '2.4.1',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
