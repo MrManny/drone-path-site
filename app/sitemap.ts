@@ -1,19 +1,41 @@
+import { execFileSync } from 'node:child_process';
 import type { MetadataRoute } from 'next';
-import { getNewsArchivePageCount, getNewsPosts, newsArchivePath } from '../content/news';
+import {
+  getNewsArchivePageCount,
+  getNewsPosts,
+  NEWS_ARCHIVE_PAGE_SIZE,
+  NEWS_FRONT_PAGE_SIZE,
+  newsArchivePath,
+} from '../content/news';
 import { SITE_URL } from '../lib/metadata';
 
 export const dynamic = 'force-static';
 
-const LAST_MODIFIED = '2026-12-09';
+function getSiteLastModified(fallback?: string): string {
+  try {
+    const commitDate = execFileSync('git', ['log', '-1', '--format=%cs'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(commitDate)) {
+      return commitDate;
+    }
+  } catch {
+    // Fall back when git metadata is unavailable.
+  }
+  return fallback ?? new Date().toISOString().slice(0, 10);
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   const newsPosts = getNewsPosts();
+  const latestNewsDate = newsPosts[0]?.date;
+  const siteLastModified = getSiteLastModified(latestNewsDate);
 
   return [
     {
       url: `${baseUrl}/`,
-      lastModified: LAST_MODIFIED,
+      lastModified: siteLastModified,
       changeFrequency: 'weekly',
       priority: 1.0,
       images: [
@@ -26,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/desktop/`,
-      lastModified: LAST_MODIFIED,
+      lastModified: siteLastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [
@@ -41,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/cli/`,
-      lastModified: LAST_MODIFIED,
+      lastModified: siteLastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [
@@ -52,17 +74,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/mcp/`,
-      lastModified: LAST_MODIFIED,
+      lastModified: siteLastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
       images: [`${baseUrl}/images/app-archive-workspace.jpg`],
     },
-    { url: `${baseUrl}/news/` },
+    {
+      url: `${baseUrl}/news/`,
+      ...(latestNewsDate ? { lastModified: latestNewsDate } : {}),
+    },
     ...newsPosts.map((post) => ({
       url: `${baseUrl}/news/${post.slug}/`,
+      lastModified: post.date,
     })),
-    ...Array.from({ length: getNewsArchivePageCount(newsPosts.length) }, (_, index) => ({
-      url: `${baseUrl}${newsArchivePath(index + 1)}`,
-    })),
+    ...Array.from({ length: getNewsArchivePageCount(newsPosts.length) }, (_, index) => {
+      const pageFirstPost = newsPosts[NEWS_FRONT_PAGE_SIZE + index * NEWS_ARCHIVE_PAGE_SIZE];
+      const archiveLastModified = pageFirstPost?.date ?? latestNewsDate;
+      return {
+        url: `${baseUrl}${newsArchivePath(index + 1)}`,
+        ...(archiveLastModified ? { lastModified: archiveLastModified } : {}),
+      };
+    }),
   ];
 }

@@ -6,8 +6,9 @@ import { NewsMarkdown } from './NewsMarkdown';
 import styles from './news.module.css';
 
 export const metadata = createPageMetadata({
-  title: 'News',
-  description: 'Release highlights and development notes from the Drone Path project.',
+  title: 'Release Notes & News',
+  description:
+    'Release highlights, 3D flight replay updates, and development notes from Drone Path, the free open-source DJI telemetry and flight map overlay project.',
   path: '/news/',
 });
 
