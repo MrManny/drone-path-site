@@ -8,9 +8,9 @@ import { TerminalDemo, type TerminalExample } from './TerminalDemo';
 import styles from './page.module.css';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Extract GPS from DJI Video – SRT to GPX, KML & GeoJSON CLI',
+  title: 'DJI GPS Extractor & SRT to GPX/KML CLI',
   description:
-    'Extract GPS telemetry from DJI videos or .SRT files and save it as GPX, KML, or GeoJSON. The free CLI also renders map overlays in batches, scores frame sharpness, and indexes footage by location.',
+    'Free, open-source CLI to extract DJI MP4 and .SRT telemetry to GPX, KML, or GeoJSON, batch-render flight map overlays, score sharpness, and index clips.',
   path: '/cli/',
   ogDescription:
     'Convert DJI telemetry to GPX/KML/GeoJSON, batch-render flight-path map overlays, extract keyframes with sharpness scoring, search drone footage by location, and export editor markers.',

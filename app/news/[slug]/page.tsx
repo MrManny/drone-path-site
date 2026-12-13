@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formatNewsDate, getNewsPosts } from '../../../content/news';
-import { createPageMetadata } from '../../../lib/metadata';
+import { createPageMetadata, DEFAULT_OG_IMAGE, SITE_URL } from '../../../lib/metadata';
 import { NewsMarkdown } from '../NewsMarkdown';
 import styles from '../news.module.css';
 
@@ -27,6 +27,16 @@ export async function generateMetadata({ params }: NewsPostPageProps): Promise<M
     title: post.title,
     description: post.summary,
     path: `/news/${post.slug}/`,
+    ...(post.image
+      ? {
+          image: {
+            url: post.image.src,
+            width: post.image.width,
+            height: post.image.height,
+            alt: post.image.alt,
+          },
+        }
+      : {}),
   });
 
   return {
@@ -37,9 +47,38 @@ export async function generateMetadata({ params }: NewsPostPageProps): Promise<M
 
 export default async function NewsPostPage({ params }: NewsPostPageProps) {
   const post = await getPost(params);
+  const pageUrl = new URL(`/news/${post.slug}/`, SITE_URL).toString();
+  const imageUrl = new URL(post.image?.src ?? DEFAULT_OG_IMAGE.url, SITE_URL).toString();
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: pageUrl,
+    url: pageUrl,
+    image: imageUrl,
+    author: {
+      '@type': 'Person',
+      name: 'Manuel Warum',
+      url: 'https://github.com/MrManny',
+    },
+    publisher: {
+      '@type': 'Person',
+      name: 'Manuel Warum',
+      url: SITE_URL,
+    },
+  };
 
   return (
     <article className={`container section ${styles.column}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <Link className={styles.back} href="/news/">← All news</Link>
       <header className={styles.articleHeader}>
         <time className={styles.date} dateTime={post.date}>{formatNewsDate(post.date)}</time>

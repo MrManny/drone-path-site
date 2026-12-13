@@ -12,23 +12,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://dronepath.dev'),
   title: {
-    default: 'Drone Path – Free DJI Flight Path Map Overlay & GPS Telemetry Extractor',
+    default: 'Drone Path – Free DJI Flight Map Overlay & GPS Extractor',
     template: '%s · Drone Path',
   },
   description:
-    'Free, open-source tool that extracts GPS telemetry from DJI drone videos and renders flight-path map overlays. Export GPX, KML, or GeoJSON and search footage by location.',
-  keywords: [
-    'Drone Path',
-    'drone-path',
-    'DJI Neo 2',
-    'DVTM',
-    'flight path map overlay',
-    'drone telemetry',
-    'GPX export',
-    'spatial archive',
-    'MCP server',
-    'Model Context Protocol',
-  ],
+    'Free, open-source DJI tool: extract GPS telemetry, render synchronized flight-path map overlays, export GPX/KML/GeoJSON, and search footage by location.',
   authors: [{ name: 'Manuel Warum', url: 'https://github.com/MrManny' }],
   creator: 'Manuel Warum',
   openGraph: {
@@ -36,7 +24,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://dronepath.dev/',
     siteName: 'Drone Path',
-    title: 'Drone Path – Free DJI Flight Path Map Overlay & GPS Telemetry Extractor',
+    title: 'Drone Path – Free DJI Flight Map Overlay & GPS Extractor',
     description:
       'Render map videos that stay in sync with DJI footage and export GPX or KML tracks. Search your footage by location with the free, open-source app or its MCP tools.',
     images: [

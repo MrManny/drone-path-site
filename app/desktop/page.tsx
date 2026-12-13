@@ -6,9 +6,9 @@ import { FaqSection, type FaqItem } from '../../components/Faq';
 import { createPageMetadata } from '../../lib/metadata';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'DJI Telemetry Overlay & Flight Archive App for Windows & Linux (Free)',
+  title: 'Free DJI Flight Archive & Map Overlay App',
   description:
-    'Browse DJI flights on a map, find footage of a spot, and replay flights in 3D. Export map overlays or GPX and KML tracks with the free, open-source desktop app.',
+    'Free, open-source desktop app for Windows and Linux: browse DJI flights on a map, replay in 3D, search by spot, and export overlays or GPX/KML tracks.',
   path: '/desktop/',
   ogDescription:
     'Browse DJI flights in the Desktop Archive, search with "What filmed here?", review footage beside a synchronized 2D or 3D flight map, and export H.264/H.265 overlays or GPX/KML tracks. Free for Windows and Linux.',
