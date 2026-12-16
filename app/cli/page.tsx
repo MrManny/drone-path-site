@@ -97,6 +97,12 @@ const archiveExamples: TerminalExample[] = [
     result: 'Found 4 matching clips',
   },
   {
+    note: 'Find continuous camera-view shots of a landmark, sorted closest to frame center',
+    command: 'drone-path archive shots-at 46.7554,14.4532 --min-duration 4 --min-smoothness 0.8 --sort closest-to-center --json',
+    processing: 'Finding continuous camera passes covering the coordinate…',
+    result: 'Found 3 matching shots',
+  },
+  {
     note: 'Export editor markers',
     command: 'drone-path archive export-markers shots.csv --segment-type smooth-glide',
     processing: 'Collecting smooth-glide segments…',
@@ -130,7 +136,7 @@ const cliFaq: FaqItem[] = [
   {
     question: 'How do I find drone footage of a specific place?',
     answer:
-      'Index your footage once with drone-path archive scan, then run drone-path archive near <lat>,<lon> --radius 250 --include-gaze to list every clip that flew near the spot or pointed its camera at it. The index also remembers clips on disconnected external drives.',
+      'Index your footage once with drone-path archive scan, then run drone-path archive near <lat>,<lon> --radius 250 --include-gaze to list matching clips, or drone-path archive shots-at <lat>,<lon> to find and rank every continuous camera-view pass covering the landmark. The index also remembers clips on disconnected external drives.',
   },
   {
     question: 'What do I need to run the CLI?',
@@ -349,7 +355,7 @@ export default function CliPage() {
             <article>
               <h3>Search by where the camera pointed</h3>
               <p>
-                <span className="inline-code">archive near --include-gaze</span> uses gimbal angles from DJI&apos;s embedded DVTM telemetry to project an approximate 75°×50° camera footprint onto the ground. It can find clips where the camera was likely pointed at a landmark even if the drone flew past it.
+                <span className="inline-code">archive near --include-gaze</span> and <span className="inline-code">archive shots-at</span> use gimbal angles from DJI&apos;s embedded DVTM telemetry to project an approximate 75°×50° camera footprint onto the ground. Find matching clips or rank every continuous camera pass covering a landmark by duration, smoothness, or closest-to-center framing.
               </p>
             </article>
 

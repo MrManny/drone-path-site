@@ -50,7 +50,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.4.2',
+  softwareVersion: '2.5.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -81,14 +81,14 @@ const softwareJsonLd = {
     'Extract GPS telemetry from DJI videos: embedded CAM meta (DVTM) and .SRT subtitle files',
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
-    'Desktop flight explorer with multi-flight map, point-in-view search, duration/GPS/date/location filters, and offline drive support',
+    'Desktop flight explorer with multi-flight map, point-in-view Recordings and Shots search, duration/GPS/date/location filters, and offline drive support',
     'Recording tags with autocomplete in the Desktop Archive, CLI, and MCP server, plus hover previews of archived clips',
-    'Desktop Review timeline with altitude, speed, and labeled shots, plus click-to-seek on the 2D flight path',
+    'Zoomable Desktop Review timeline with dynamic filmstrip stills, altitude, speed, labeled shots, and a Distance from frame center lane, plus click-to-seek on the 2D flight path',
     'Estimated camera view footprint and sightline on the Desktop Review map, with footprint previews in Archive point-in-view search',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings and trees',
     'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
     'DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
-    'Local Model Context Protocol (MCP) server with 13 tools so AI assistants like Claude and Cursor can search and cull your drone footage',
+    'Local Model Context Protocol (MCP) server with 14 tools so AI assistants like Claude and Cursor can search and cull your drone footage',
   ],
   description:
     'Free, open-source tool that extracts GPS telemetry from DJI drone videos, renders synchronized flight-path map overlay videos, exports GPX/KML/GeoJSON tracks, organizes footage in a visual Desktop Archive, replays flights in 3D, scores shot sharpness, and connects AI agents over Model Context Protocol.',
@@ -191,13 +191,13 @@ export default function HomePage() {
             <ExpandableScreenshot
               frameClassName={styles.featureMedia}
               src="/images/app-archive-point-search.jpg"
-              alt="Satellite map with markers for recording starts and ranked results from the “What filmed here?” search"
+              alt="Satellite map with the bottom-docked “What filmed here?” tray showing ranked Shots and Recordings for a clicked spot"
               width={1600}
               height={950}
               loading="lazy"
             />
             <figcaption className={styles.featureCaption}>
-              With <strong>What filmed here?</strong>, click a landmark to find clips that captured it or flew past it. Select a match to open Review at the matching time.
+              With <strong>What filmed here?</strong>, click a landmark to browse matching recordings and continuous camera passes in the bottom tray. Select a shot to open Review paused at the start of the pass.
             </figcaption>
           </figure>
         </div>
@@ -210,7 +210,7 @@ export default function HomePage() {
             </p>
           </div>
           <ul className="feature-list">
-            <li><strong>Point-in-view search:</strong> Click any spot on the map with <em>What filmed here?</em> to rank clips by camera footprint or track proximity and open Review at that exact second.</li>
+            <li><strong>Point-in-view search:</strong> Click any spot on the map with <em>What filmed here?</em> to browse matching recordings or filter and sort continuous camera-view shots in the bottom tray, then open Review at the start of a pass.</li>
             <li><strong>Flight filters:</strong> Narrow flights by total duration, GPS availability, date range, location or folder, and the current map view.</li>
             <li><strong>Combined exports:</strong> Save filtered flights as GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction.</li>
           </ul>
@@ -223,29 +223,29 @@ export default function HomePage() {
           <div className={styles.highlights}>
             <div className={styles.featured}>
               <div>
+                <h3>Find every shot of a location <span className={styles.version}>v2.5.0</span></h3>
+                <p>
+                  In the Archive, What filmed here? now docks along the bottom of the map with Recordings and Shots tabs so you can filter, sort, and preview every continuous camera pass covering a landmark. Click a shot to open Review paused at the pass start on a zoomed timeline with a Distance from frame center lane, or query the same shots from the CLI (<code>drone-path archive shots-at</code>) and MCP (<code>archive_find_shots_at_point</code>).
+                </p>
+              </div>
+              <div>
+                <h3>Zoomable Review timeline <span className={styles.version}>v2.4.2 · v2.5.0</span></h3>
+                <p>
+                  Zoom and pan the Review timeline to inspect short sections with dynamic filmstrip stills, shot segment details on hover or focus, and a target framing lane while playback stays in place.
+                </p>
+              </div>
+              <div>
                 <h3>Camera view on the map <span className={styles.version}>v2.4.0</span></h3>
                 <p>
-                  Turn on Camera view in Desktop Review to see the estimated camera footprint and sightline on the 2D map in split view or Picture-in-Picture. The 3D map shows which way the camera was pointing. In the Archive, preview a match&apos;s footprint, then open it to bring the searched location into Review.
-                </p>
-              </div>
-              <div>
-                <h3>Live telemetry placement <span className={styles.version}>v2.4.0</span></h3>
-                <p>
-                  In Review, use the View menu to put live telemetry outside the footage and map, on the map, or on the footage. The app remembers your choice after a restart. Review controls are in the header and the Map menu.
-                </p>
-              </div>
-              <div>
-                <h3>Heading in degrees <span className={styles.version}>v2.4.0</span></h3>
-                <p>
-                  In Map appearance, choose Degrees or the redesigned arrow for the heading. In the CLI, use <code>--heading-format degrees</code> for a numeric readout. The setting applies to previews and exported map videos.
+                  Turn on Camera view in Desktop Review to see the estimated camera footprint and sightline on the 2D map in split view or Picture-in-Picture, with a direction cue in 3D and footprint previews in Archive searches.
                 </p>
               </div>
             </div>
             <ul className={styles.secondary}>
+              <li><strong>Live telemetry placement</strong> <span className={styles.version}>v2.4.0</span> – Place live telemetry outside the footage and map, on the map, or on the footage from the View menu.</li>
+              <li><strong>Heading in degrees</strong> <span className={styles.version}>v2.4.0</span> – Show heading as numeric degrees or the redesigned arrow in Map appearance and CLI renders (<code>--heading-format degrees</code>).</li>
               <li><strong>3D buildings and forests</strong> <span className={styles.version}>v2.0.0 · v2.3.0</span> – Replay flights in 3D over satellite imagery and terrain with OpenStreetMap buildings, trees, and forests.</li>
               <li><strong>Movable Picture-in-Picture map</strong> <span className={styles.version}>v2.3.0</span> – Drag the corner map anywhere over the footage and resize it from any edge or corner.</li>
-              <li><strong>Recording tags</strong> <span className={styles.version}>v2.2.0</span> – Label recordings in Desktop, the CLI, or MCP, then filter by one or several tags.</li>
-              <li><strong>Review timeline</strong> <span className={styles.version}>v2.1.0</span> – Follow altitude, speed, and labeled shots alongside your footage, then select a shot to jump to its start.</li>
             </ul>
           </div>
         </div>
@@ -363,7 +363,7 @@ export default function HomePage() {
               </div>
               <h3>MCP server</h3>
               <p>
-                The local Model Context Protocol (MCP) server gives Claude Desktop, Cursor, and other AI assistants 13 tools on Windows, Linux, and macOS. They can search footage, score sharpness, inspect frames, export timeline markers, and render overlays while the raw video stays on your computer.
+                The local Model Context Protocol (MCP) server gives Claude Desktop, Cursor, and other AI assistants 14 tools on Windows, Linux, and macOS. They can search footage, score sharpness, inspect frames, export timeline markers, and render overlays while the raw video stays on your computer.
               </p>
               <Link href="/mcp/" className="card-link">
                 <span>Explore MCP server</span>
