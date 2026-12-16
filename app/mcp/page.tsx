@@ -8,17 +8,17 @@ import { createPageMetadata } from '../../lib/metadata';
 export const metadata: Metadata = createPageMetadata({
   title: 'DJI MCP Server for Claude, Cursor & AI Agents',
   description:
-    'Free, local DJI MCP server (npx drone-path mcp) with 13 tools for Claude Desktop and Cursor: search recorded MP4/.SRT footage, score shots, no upload.',
+    'Free, local DJI MCP server (npx drone-path mcp) with 14 tools for Claude Desktop and Cursor: search recorded MP4/.SRT footage, score shots, no upload.',
   path: '/mcp/',
   ogDescription:
-    'Give Claude Desktop, Cursor, or another MCP client 13 tools for working with DJI recordings. Use --allow-root to limit where the tools read and write. Raw video stays on your computer.',
+    'Give Claude Desktop, Cursor, or another MCP client 14 tools for working with DJI recordings. Use --allow-root to limit where the tools read and write. Raw video stays on your computer.',
 });
 
 const mcpFaq: FaqItem[] = [
   {
     question: 'What is the Drone Path MCP server?',
     answer:
-      'A free, open-source Model Context Protocol server started with npx drone-path mcp. It gives AI assistants such as Claude Desktop and Cursor 13 tools to index, search, score sharpness, and inspect your DJI drone footage and to render flight-path map overlays.',
+      'A free, open-source Model Context Protocol server started with npx drone-path mcp. It gives AI assistants such as Claude Desktop and Cursor 14 tools to index, search, score sharpness, and inspect your DJI drone footage and to render flight-path map overlays.',
   },
   {
     question: 'Does my drone footage get uploaded to the AI provider?',
@@ -121,7 +121,7 @@ export default function McpPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Tool catalog</p>
-            <h2 id="tools-heading">The 13 MCP tools</h2>
+            <h2 id="tools-heading">The 14 MCP tools</h2>
             <p>
               Use these tools to index clips, search by location or shot type, and analyze or query sharpness over time. You can also inspect telemetry and frames, export markers for video editors, or render map overlays.
             </p>
@@ -157,6 +157,11 @@ export default function McpPage() {
                   <th scope="row"><code>archive_find_at_point</code></th>
                   <td>Find clips passing near or viewing a coordinate</td>
                   <td><code>lat</code>, <code>lon</code>, <code>radiusM?</code>, <code>includeGaze?</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>archive_find_shots_at_point</code></th>
+                  <td>Find continuous camera-view shot ranges covering a coordinate</td>
+                  <td><code>lat</code>, <code>lon</code>, <code>minDurationSec?</code>, <code>segmentType?</code>, <code>minSmoothness?</code>, <code>sortBy?</code> (<code>duration</code> | <code>smoothness</code> | <code>closest-to-center</code>), <code>availability?</code>, <code>tags?</code>, <code>limit?</code>, <code>offset?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_segments</code></th>

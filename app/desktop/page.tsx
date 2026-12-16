@@ -98,7 +98,7 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="archive-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Archive explorer · Updated in v2.2.0</p>
+            <p className="section-kicker">Archive explorer · Updated in v2.5.0</p>
             <h2 id="archive-heading">Find recordings on the flight map</h2>
             <p>
               Add footage from local folders and external drives to one searchable library. Browse by location, play a recording from the map, or pick a spot and jump to the matching moment.
@@ -109,12 +109,12 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-archive-point-search.jpg"
-                alt="Satellite map with markers for recording starts and ranked results from the “What filmed here?” search"
+                alt="Satellite map with the bottom-docked “What filmed here?” tray showing ranked Shots and Recordings for a clicked spot"
                 width={1600}
                 height={950}
               />
               <figcaption className="media-caption">
-                <strong>What filmed here?:</strong> Click any spot on the map to rank recordings by camera footprint or track proximity in the <strong>Recordings at this spot</strong> popover.
+                <strong>What filmed here?:</strong> Click any spot on the map to browse matching recordings or filter and sort continuous camera-view passes in the bottom tray&apos;s <strong>Recordings</strong> and <strong>Shots</strong> tabs.
               </figcaption>
             </figure>
 
@@ -125,7 +125,7 @@ export default function DesktopPage() {
               </p>
               <ul className="feature-list">
                 <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
-                <li><strong>Point-in-view search:</strong> Find clips that captured or flew near a spot, then jump to the matching moment in <strong>Review</strong> when the clip is available. Works from the keyboard too: move the map under a center crosshair with the arrow keys and press Enter. New in v2.4.0: hovering a match previews its estimated camera footprint on the map, and the searched point carries over into Review.</li>
+                <li><strong>Point-in-view search (updated in v2.5.0):</strong> Click any spot on the map (or aim the center crosshair with arrow keys and press Enter) to open the bottom-docked <strong>What filmed here?</strong> tray with <strong>Recordings</strong> and <strong>Shots</strong> tabs. Filter continuous camera passes by duration, motion, or smoothness, sort by duration, smoothness, or closest to center, hover or focus a match to preview its track section or camera footprint, and open an online shot in <strong>Review</strong> paused at the pass start on a zoomed timeline with the reference pin preserved.</li>
                 <li><strong>Recording tags (v2.2.0):</strong> Tag recordings from the sidebar with suggestions as you type, then find them by typing a tag or clicking a tag chip. Pick several tags to show only recordings that have them all.</li>
                 <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight or recording row to preview eight stills from the clip.</li>
                 <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search.</li>
@@ -150,12 +150,12 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-split.jpg"
-                alt="Drone Path Review showing footage next to a synchronized 2D flight map, with labeled shots and telemetry lanes below"
+                alt="Drone Path Review showing footage next to a synchronized 2D flight map, with a zoomed timeline, dynamic filmstrip stills, labeled shots, and telemetry lanes below"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                Split Review: video preview and resizable flight map above the timeline with altitude, speed, and labeled shots.
+                Split Review: video preview and resizable flight map above the zoomable timeline with dynamic filmstrip stills, altitude, speed, labeled shots, and target framing.
               </figcaption>
             </figure>
 
@@ -165,7 +165,7 @@ export default function DesktopPage() {
                 Open any clip directly or click <strong>Open in Review</strong> from the Archive to inspect your recording beside a synchronized flight map with a compact telemetry and zoom strip.
               </p>
               <ul className="feature-list">
-                <li><strong>Review timeline (v2.1.0):</strong> Inspect altitude and speed as you scrub, or select a labeled shot to jump to its start. A sharpness lane appears when the recording has a saved archive analysis.</li>
+                <li><strong>Zoomable Review timeline (v2.4.2, v2.5.0):</strong> Zoom and pan the timeline to inspect short sections with dynamic filmstrip stills while playback stays in place. Hover or focus a labeled shot segment for details, click to jump to its start, follow altitude and speed, check the <strong>Sharpness</strong> lane when analyzed, and track target framing in the <strong>Distance from frame center</strong> lane when opened from <strong>What filmed here?</strong>.</li>
                 <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there.</li>
                 <li><strong>Camera view (v2.4.0):</strong> Turn on <strong>Camera view</strong> on the Review map to draw the estimated camera footprint and sightline in split and Picture-in-Picture layouts, with a lightweight direction cue in 3D.</li>
                 <li><strong>Live telemetry placement (v2.4.0):</strong> In the <strong>View</strong> menu, choose whether to show live telemetry outside the footage and map, on the map, or on the footage. The app remembers your choice after a restart.</li>
@@ -177,7 +177,7 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Full-frame footage with corner map overlay</h3>
               <p>
-                In Review, choose <strong>Map</strong> → <strong>Picture-in-Picture</strong> or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
+                In Review, choose <strong>View</strong> → <strong>Map layout</strong> → <strong>Picture-in-picture</strong> or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
               </p>
               <p>
                 New in v2.3.0: drag the overlay to move it, resize it from any edge or corner, and choose <strong>Reset PiP layout</strong> to restore it.
@@ -271,7 +271,7 @@ export default function DesktopPage() {
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>Map → Settings…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, and select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips—new in v2.4.0 with the heading as a redesigned arrow or numeric degrees.
+                <strong>View → Map appearance…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, and select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips—with the heading as a redesigned arrow or numeric degrees.
               </figcaption>
             </figure>
 
@@ -356,8 +356,12 @@ export default function DesktopPage() {
                     <td>During <strong>What filmed here?</strong>, move the map under the center crosshair, search that spot, or leave search mode</td>
                   </tr>
                   <tr>
+                    <th scope="row"><kbd className="kbd">Page Up</kbd> / <kbd className="kbd">Page Down</kbd>, <kbd className="kbd">0</kbd></th>
+                    <td>Pan the focused Review timeline by one visible range, or press <kbd className="kbd">0</kbd> to fit the full recording</td>
+                  </tr>
+                  <tr>
                     <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd>, <kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
-                    <td>Resize the Review map pane when the split-view divider is focused</td>
+                    <td>Resize the Review map pane when the split-view divider is focused (or switch Recordings and Shots tabs in the <strong>What filmed here?</strong> tray)</td>
                   </tr>
                 </tbody>
               </table>
