@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { formatNewsDate, getNewsPosts, newsArchivePath, NEWS_FRONT_PAGE_SIZE } from '../../content/news';
-import { createPageMetadata } from '../../lib/metadata';
+import {
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from '../../lib/metadata';
 import { NewsMarkdown } from './NewsMarkdown';
 import styles from './news.module.css';
 
@@ -12,12 +16,23 @@ export const metadata = createPageMetadata({
   path: '/news/',
 });
 
+const newsBreadcrumbJsonLd = createBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'News', path: '/news/' },
+]);
+
 export default function NewsPage() {
   const posts = getNewsPosts();
   const [latest, ...recent] = posts.slice(0, NEWS_FRONT_PAGE_SIZE);
 
   return (
     <div className={`container ${styles.newsIndex}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(newsBreadcrumbJsonLd),
+        }}
+      />
       <header className={styles.indexHeader}>
         <h1>News</h1>
         <p>Release highlights and development notes from Drone Path.</p>

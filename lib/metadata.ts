@@ -10,6 +10,28 @@ export interface OgImageSpec {
   alt: string;
 }
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export function serializeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+export function createBreadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: new URL(item.path, SITE_URL).toString(),
+    })),
+  };
+}
+
 export const DEFAULT_OG_IMAGE: OgImageSpec = {
   url: '/images/app-main-window.jpg',
   width: 1440,

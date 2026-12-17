@@ -11,6 +11,7 @@ import {
   TerminalIcon,
 } from '../components/Icons';
 import { FaqSection, type FaqItem } from '../components/Faq';
+import { SITE_NAME, SITE_URL, serializeJsonLd } from '../lib/metadata';
 
 export const metadata: Metadata = {
   alternates: {
@@ -94,13 +95,27 @@ const softwareJsonLd = {
     'Free, open-source tool that extracts GPS telemetry from DJI drone videos, renders synchronized flight-path map overlay videos, exports GPX/KML/GeoJSON tracks, organizes footage in a visual Desktop Archive, replays flights in 3D, scores shot sharpness, and connects AI agents over Model Context Protocol.',
 };
 
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  alternateName: 'drone-path',
+  url: `${SITE_URL}/`,
+};
+
 export default function HomePage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(softwareJsonLd).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(softwareJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(websiteJsonLd),
         }}
       />
 
