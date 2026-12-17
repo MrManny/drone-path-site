@@ -103,21 +103,6 @@ const websiteJsonLd = {
   url: `${SITE_URL}/`,
 };
 
-const demoVideoJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: 'DJI flight footage synchronized with a Drone Path satellite map overlay',
-  description:
-    'DJI footage near Hochosterwitz Castle, Austria alongside a synchronized satellite flight-path map video rendered by Drone Path with heading, altitude, and speed.',
-  thumbnailUrl: [`${SITE_URL}/images/footage-map-demo-poster.jpg`],
-  contentUrl: `${SITE_URL}/videos/footage-map-demo.mp4`,
-  uploadDate: '2026-12-11T15:06:11Z',
-  duration: 'PT6S',
-  encodingFormat: 'video/mp4',
-  width: 1200,
-  height: 432,
-};
-
 export default function HomePage() {
   return (
     <>
@@ -131,12 +116,6 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(websiteJsonLd),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(demoVideoJsonLd),
         }}
       />
 
