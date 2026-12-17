@@ -3,7 +3,11 @@ import Link from 'next/link';
 import { HeroContourBackdrop } from '../../components/Icons';
 import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { FaqSection, type FaqItem } from '../../components/Faq';
-import { createPageMetadata } from '../../lib/metadata';
+import {
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from '../../lib/metadata';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'DJI MCP Server for Claude, Cursor & AI Agents',
@@ -37,9 +41,20 @@ const mcpFaq: FaqItem[] = [
   },
 ];
 
+const mcpBreadcrumbJsonLd = createBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'MCP server', path: '/mcp/' },
+]);
+
 export default function McpPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(mcpBreadcrumbJsonLd),
+        }}
+      />
       <section className="hero" aria-labelledby="mcp-heading">
         <HeroContourBackdrop />
         <div className="container hero-grid-single">

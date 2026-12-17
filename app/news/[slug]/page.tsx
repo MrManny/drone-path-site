@@ -2,7 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formatNewsDate, getNewsPosts } from '../../../content/news';
-import { createPageMetadata, DEFAULT_OG_IMAGE, SITE_URL } from '../../../lib/metadata';
+import {
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  DEFAULT_OG_IMAGE,
+  serializeJsonLd,
+  SITE_URL,
+} from '../../../lib/metadata';
 import { NewsMarkdown } from '../NewsMarkdown';
 import styles from '../news.module.css';
 
@@ -71,12 +77,24 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
     },
   };
 
+  const breadcrumbJsonLd = createBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'News', path: '/news/' },
+    { name: post.title, path: `/news/${post.slug}/` },
+  ]);
+
   return (
     <article className={`container section ${styles.column}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(articleJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
         }}
       />
       <Link className={styles.back} href="/news/">← All news</Link>

@@ -3,7 +3,11 @@ import Link from 'next/link';
 import { HeroContourBackdrop } from '../../components/Icons';
 import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { FaqSection, type FaqItem } from '../../components/Faq';
-import { createPageMetadata } from '../../lib/metadata';
+import {
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from '../../lib/metadata';
 import { TerminalDemo, type TerminalExample } from './TerminalDemo';
 import styles from './page.module.css';
 
@@ -145,9 +149,20 @@ const cliFaq: FaqItem[] = [
   },
 ];
 
+const cliBreadcrumbJsonLd = createBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'CLI & spatial archive', path: '/cli/' },
+]);
+
 export default function CliPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(cliBreadcrumbJsonLd),
+        }}
+      />
       <section className="hero" aria-labelledby="cli-heading">
         <HeroContourBackdrop />
         <div className="container hero-grid-single">

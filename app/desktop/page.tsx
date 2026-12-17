@@ -3,7 +3,11 @@ import Link from 'next/link';
 import { HeroContourBackdrop } from '../../components/Icons';
 import { ExpandableScreenshot } from '../../components/ExpandableScreenshot';
 import { FaqSection, type FaqItem } from '../../components/Faq';
-import { createPageMetadata } from '../../lib/metadata';
+import {
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from '../../lib/metadata';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Free DJI Flight Archive & Map Overlay App',
@@ -53,9 +57,20 @@ const desktopFaq: FaqItem[] = [
   },
 ];
 
+const desktopBreadcrumbJsonLd = createBreadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Desktop app', path: '/desktop/' },
+]);
+
 export default function DesktopPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(desktopBreadcrumbJsonLd),
+        }}
+      />
       <section className="hero" aria-labelledby="desktop-heading">
         <HeroContourBackdrop />
         <div className="container hero-grid">
@@ -131,6 +146,10 @@ export default function DesktopPage() {
                 <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search.</li>
                 <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or open the selected flight&apos;s <strong>Export</strong> menu on the map for its track or a map video.</li>
               </ul>
+              <p>
+                The same local SQLite archive also powers the <Link href="/cli/">CLI</Link> and{' '}
+                <Link href="/mcp/">MCP server</Link> for AI assistants.
+              </p>
             </div>
           </div>
         </div>

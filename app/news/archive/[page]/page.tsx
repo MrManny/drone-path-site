@@ -7,7 +7,11 @@ import {
   NEWS_ARCHIVE_PAGE_SIZE,
   NEWS_FRONT_PAGE_SIZE,
 } from '../../../../content/news';
-import { createPageMetadata } from '../../../../lib/metadata';
+import {
+  createBreadcrumbJsonLd,
+  createPageMetadata,
+  serializeJsonLd,
+} from '../../../../lib/metadata';
 import { NewsPostList } from '../../NewsPostList';
 import styles from '../../news.module.css';
 
@@ -39,8 +43,20 @@ export default async function NewsArchivePage({ params }: ArchivePageProps) {
   const start = NEWS_FRONT_PAGE_SIZE + (page - 1) * NEWS_ARCHIVE_PAGE_SIZE;
   const archivePosts = posts.slice(start, start + NEWS_ARCHIVE_PAGE_SIZE);
 
+  const archiveBreadcrumbJsonLd = createBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'News', path: '/news/' },
+    { name: page === 1 ? 'Archive' : `Archive, page ${page}`, path: newsArchivePath(page) },
+  ]);
+
   return (
     <div className={`container section ${styles.column}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(archiveBreadcrumbJsonLd),
+        }}
+      />
       <Link className={styles.back} href="/news/">← All news</Link>
       <header className={styles.articleHeader}><h1>News archive</h1></header>
       {archivePosts.length > 0 ? <NewsPostList posts={archivePosts} /> : <p>No older posts yet.</p>}
