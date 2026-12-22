@@ -71,7 +71,7 @@ const archiveExamples: TerminalExample[] = [
     result: 'Archive index updated',
   },
   {
-    note: 'Group clips into inferred flights',
+    note: 'Group clips into inferred flights (includes custom flight names set in Desktop)',
     command: 'drone-path archive list --group-by flight',
     processing: 'Grouping clips by flight…',
     result: 'Found 3 flights',

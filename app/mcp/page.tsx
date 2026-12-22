@@ -37,7 +37,7 @@ const mcpFaq: FaqItem[] = [
   {
     question: 'How do I add it to Claude Desktop or Cursor?',
     answer:
-      'Add a drone-path entry to the mcpServers section of your client configuration with the command npx and the arguments -y drone-path mcp --allow-root followed by your footage folder. The --allow-root folders are the only places the tools can read or write.',
+      'Add a drone-path entry to the mcpServers section of your client configuration with the command npx and the arguments -y drone-path mcp --allow-root followed by your footage folder—or open Share & Connect → Connect AI Assistants in the Desktop app to manage Allowed Folders and copy one-click JSON Config or Codex setup snippets backed by the bundled offline MCP launcher.',
   },
 ];
 
@@ -165,7 +165,7 @@ export default function McpPage() {
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_flights</code></th>
-                  <td>List matching clips grouped into inferred flights</td>
+                  <td>List matching clips grouped into inferred flights (including custom flight names)</td>
                   <td>Same filter fields as <code>archive_list_clips</code></td>
                 </tr>
                 <tr>
@@ -235,7 +235,7 @@ export default function McpPage() {
             <p className="section-kicker">Client setup</p>
             <h2 id="config-heading">Configure your MCP client</h2>
             <p>
-              Add Drone Path to any MCP-compatible host (such as Claude Desktop or Cursor) and point <span className="inline-code">--allow-root</span> at the folders containing your DJI recordings. Diagnostics go to <span className="inline-code">stderr</span> with absolute filesystem paths redacted.
+              Add Drone Path to any MCP-compatible host (such as Claude Desktop, Cursor, or Codex) and point <span className="inline-code">--allow-root</span> at the folders containing your DJI recordings. Disconnected external drives passed to <span className="inline-code">--allow-root</span> are tolerated at startup, and the Desktop app&apos;s <strong>Share &amp; Connect → Connect AI Assistants</strong> tab can also generate ready-to-paste JSON and Codex snippets. Diagnostics go to <span className="inline-code">stderr</span> with absolute filesystem paths redacted.
             </p>
           </div>
 
