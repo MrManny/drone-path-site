@@ -51,7 +51,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.5.1',
+  softwareVersion: '2.6.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -73,6 +73,7 @@ const softwareJsonLd = {
   screenshot: [
     'https://dronepath.dev/images/app-archive-workspace.jpg',
     'https://dronepath.dev/images/app-archive-point-search.jpg',
+    'https://dronepath.dev/images/app-share-connect.jpg',
     'https://dronepath.dev/images/app-review-3d-trees.jpg',
     'https://dronepath.dev/images/app-review-split.jpg',
     'https://dronepath.dev/images/example-map-satellite.jpg',
@@ -82,14 +83,14 @@ const softwareJsonLd = {
     'Extract GPS telemetry from DJI videos: embedded CAM meta (DVTM) and .SRT subtitle files',
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
-    'Desktop flight explorer with multi-flight map, point-in-view Recordings and Shots search, duration/GPS/date/location filters, and offline drive support',
-    'Recording tags with autocomplete in the Desktop Archive, CLI, and MCP server, plus hover previews of archived clips',
-    'Zoomable Desktop Review timeline with dynamic filmstrip stills, altitude, speed, labeled shots, and a Distance from frame center lane, plus click-to-seek on the 2D flight path',
-    'Estimated camera view footprint and sightline on the Desktop Review map, with footprint previews in Archive point-in-view search',
+    'Three-mode Desktop workspace (Atlas, Player, and Share & Connect) with persistent Folders popover, custom flight names, and offline drive support',
+    'Landmark Shots camera-gaze finder in Atlas with per-pass camera view cones, Centered/Smoothest/Longest pass cards, and 250 m .SRT proximity fallback',
+    'Unified Player with Side-by-Side, PiP, and 3D maps, J/K/L playback speed, Save Still Frame, zoomable timeline with dynamic filmstrip stills, and collapsible Shots & Markers and Map Studio inspectors',
+    'Integrated Map Studio inside Player with reusable .dronepath.json presets, live styling, sidecar track exports, and single-clip or whole-flight batch rendering',
+    'Share & Connect multi-flight exports (GPX, GeoJSON, KML, KMZ, standalone HTML web maps) with live 0–250 m launch-privacy redaction preview and one-click Connect AI Assistants MCP setup',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings and trees',
-    'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite',
-    'DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
-    'Local Model Context Protocol (MCP) server with 14 tools so AI assistants like Claude and Cursor can search and cull your drone footage',
+    'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite, plus DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
+    'Local Model Context Protocol (MCP) server with 14 tools so AI assistants like Claude, Cursor, and Codex can search and cull your drone footage',
   ],
   description:
     'Free, open-source tool that extracts GPS telemetry from DJI drone videos, renders synchronized flight-path map overlay videos, exports GPX/KML/GeoJSON tracks, organizes footage in a visual Desktop Archive, replays flights in 3D, scores shot sharpness, and connects AI agents over Model Context Protocol.',
@@ -206,28 +207,28 @@ export default function HomePage() {
             <ExpandableScreenshot
               frameClassName={styles.featureMedia}
               src="/images/app-archive-point-search.jpg"
-              alt="Satellite map with the bottom-docked “What filmed here?” tray showing ranked Shots and Recordings for a clicked spot"
+              alt="Atlas Landmark Shots rail showing ranked camera-gaze pass cards beside a satellite map with an orange coordinate pin and camera view cone"
               width={1600}
               height={950}
               loading="lazy"
             />
             <figcaption className={styles.featureCaption}>
-              With <strong>What filmed here?</strong>, click a landmark to browse matching recordings and continuous camera passes in the bottom tray. Select a shot to open Review paused at the start of the pass.
+              In <strong>Atlas</strong>, switch to <strong>Landmark Shots</strong> and click any spot on the map to browse ranked camera-gaze passes with per-pass view cones. Select a pass to open <strong>Player</strong> paused at the start of the shot.
             </figcaption>
           </figure>
         </div>
 
         <div className={`split-copy ${styles.archiveDetails}`}>
           <div>
-            <h3>Multi-flight map</h3>
+            <h3>Three-mode desktop workspace</h3>
             <p>
-              The Canvas map groups nearby flights as you zoom out and highlights flights on hover. The list groups flights by date, including recordings on disconnected drives. As you zoom in, start markers stay visible at each recording&apos;s first GPS position.
+              <strong>Atlas</strong> groups flights on a Canvas map with search, sort, availability pills, <strong>Sync with map</strong>, custom flight names, and offline drive support. Switch to <strong>Player</strong> for synchronized review and <strong>Map Studio</strong> rendering, or <strong>Share &amp; Connect</strong> for launch-redacted exports and AI assistant setup.
             </p>
           </div>
           <ul className="feature-list">
-            <li><strong>Point-in-view search:</strong> Click any spot on the map with <em>What filmed here?</em> to browse matching recordings or filter and sort continuous camera-view shots in the bottom tray, then open Review at the start of a pass.</li>
-            <li><strong>Flight filters:</strong> Narrow flights by total duration, GPS availability, date range, location or folder, and the current map view.</li>
-            <li><strong>Combined exports:</strong> Save filtered flights as GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction.</li>
+            <li><strong>Landmark Shots:</strong> Click any spot on the Atlas map to drop a pin, toggle <em>Camera view cones</em>, and sort continuous passes by Centered, Smoothest, or Longest—with 250 m proximity fallback for <code>.SRT</code> clips.</li>
+            <li><strong>Filters &amp; Folders:</strong> Filter flights by duration, GPS availability, date range, tags, location, or current map bounds, and manage watched folders from the persistent <strong>Folders</strong> popover in any mode.</li>
+            <li><strong>Share &amp; Connect:</strong> Export combined GPX, GeoJSON, KML, KMZ, or standalone HTML maps with a live 0–250 m launch-privacy preview, or copy one-click MCP setup snippets for AI assistants.</li>
           </ul>
         </div>
       </section>
@@ -238,29 +239,29 @@ export default function HomePage() {
           <div className={styles.highlights}>
             <div className={styles.featured}>
               <div>
-                <h3>Find every shot of a location <span className={styles.version}>v2.5.0</span></h3>
+                <h3>Find landmark shots in Atlas <span className={styles.version}>v2.6.0</span></h3>
                 <p>
-                  In the Archive, What filmed here? now docks along the bottom of the map with Recordings and Shots tabs so you can filter, sort, and preview every continuous camera pass covering a landmark. Click a shot to open Review paused at the pass start on a zoomed timeline with a Distance from frame center lane, or query the same shots from the CLI (<code>drone-path archive shots-at</code>) and MCP (<code>archive_find_shots_at_point</code>).
+                  The redesigned Desktop workspace opens in <strong>Atlas</strong> with a persistent <strong>Folders</strong> popover, custom flight names, and a <strong>Landmark Shots</strong> rail. Click any map point to drop a pin, toggle per-pass camera view cones, and browse keyframe pass cards sorted by Centered, Smoothest, or Longest—falling back to 250 m proximity matches for <code>.SRT</code> clips.
                 </p>
               </div>
               <div>
-                <h3>Zoomable Review timeline <span className={styles.version}>v2.4.2 · v2.5.0</span></h3>
+                <h3>Review and render in the unified Player <span className={styles.version}>v2.6.0</span></h3>
                 <p>
-                  Zoom and pan the Review timeline to inspect short sections with dynamic filmstrip stills, shot segment details on hover or focus, and a target framing lane while playback stays in place.
+                  Open any shot in <strong>Player</strong> to scrub Side-by-Side, Picture-in-Picture, or 3D maps with J/K/L playback speed, <strong>Save Still Frame</strong>, and a zoomable timeline. Expand collapsible <strong>Shots</strong> (DaVinci Resolve CSV, Final Cut Pro FCPXML, telemetry JSON) and <strong>Map Studio</strong> inspectors for live styling, reusable <code>.dronepath.json</code> presets, and single-clip or whole-flight batch rendering.
                 </p>
               </div>
               <div>
-                <h3>Camera view on the map <span className={styles.version}>v2.4.0</span></h3>
+                <h3>Hide your launch location in Share &amp; Connect <span className={styles.version}>v2.6.0</span></h3>
                 <p>
-                  Turn on Camera view in Desktop Review to see the estimated camera footprint and sightline on the 2D map in split view or Picture-in-Picture, with a direction cue in 3D and footprint previews in Archive searches.
+                  Switch to <strong>Share &amp; Connect</strong> to export all flights, the current Atlas filter, tagged clips, or selected flights to GPX, GeoJSON, KML, KMZ, or standalone HTML web maps with a live 0–250 m launch-privacy preview (50 m recommended) that automatically disables camera cones while redaction is active. In the same workspace, manage Allowed Folders and copy one-click JSON or Codex snippets for <strong>Connect AI Assistants</strong>.
                 </p>
               </div>
             </div>
             <ul className={styles.secondary}>
-              <li><strong>Live telemetry placement</strong> <span className={styles.version}>v2.4.0</span> – Place live telemetry outside the footage and map, on the map, or on the footage from the View menu.</li>
-              <li><strong>Heading in degrees</strong> <span className={styles.version}>v2.4.0</span> – Show heading as numeric degrees or the redesigned arrow in Map appearance and CLI renders (<code>--heading-format degrees</code>).</li>
-              <li><strong>3D buildings and forests</strong> <span className={styles.version}>v2.0.0 · v2.3.0</span> – Replay flights in 3D over satellite imagery and terrain with OpenStreetMap buildings, trees, and forests.</li>
-              <li><strong>Movable Picture-in-Picture map</strong> <span className={styles.version}>v2.3.0</span> – Drag the corner map anywhere over the footage and resize it from any edge or corner.</li>
+              <li><strong>Localized offline manual</strong> <span className={styles.version}>v2.6.0</span> – Read the offline user manual in English, German, Spanish, French, or Japanese inside the Desktop app.</li>
+              <li><strong>Custom flight names everywhere</strong> <span className={styles.version}>v2.6.0</span> – Name flights in Atlas and see them across search, Player breadcrumbs, Share &amp; Connect pickers, CLI, and MCP queries.</li>
+              <li><strong>Zoomable timeline &amp; framing lane</strong> <span className={styles.version}>v2.4.2 · v2.5.0</span> – Zoom and pan the timeline with dynamic filmstrip stills, shot details, sharpness analysis, and a Distance from frame center lane.</li>
+              <li><strong>3D buildings, forests &amp; camera view</strong> <span className={styles.version}>v2.0.0 · v2.3.0 · v2.4.0</span> – Replay flights in 3D over satellite imagery and terrain with OpenStreetMap buildings and trees, plus live camera view footprints on 2D maps.</li>
             </ul>
           </div>
         </div>
@@ -346,7 +347,7 @@ export default function HomePage() {
               </div>
               <h3>Desktop app</h3>
               <p>
-                The Electron app for Windows and Linux watches footage folders and shows their flights on one map. Find clips with &ldquo;What filmed here?&rdquo; and review them in sync with the map in split view, Picture-in-Picture, or 3D. Exports cover the full recording.
+                The Electron app for Windows and Linux pairs three modes: <strong>Atlas</strong> for browsing flights and <strong>Landmark Shots</strong>, <strong>Player</strong> for synchronized Side-by-Side, PiP, or 3D review and <strong>Map Studio</strong> rendering, and <strong>Share &amp; Connect</strong> for launch-redacted exports and AI setup.
               </p>
               <Link href="/desktop/" className="card-link">
                 <span>Explore desktop app</span>
