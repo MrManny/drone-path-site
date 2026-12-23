@@ -91,6 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...examples.map((example) => ({
       url: `${baseUrl}/examples/${example.slug}/`,
       lastModified: example.date,
+      ...(example.image ? { images: [`${baseUrl}${example.image.src}`] } : {}),
     })),
     {
       url: `${baseUrl}/news/`,

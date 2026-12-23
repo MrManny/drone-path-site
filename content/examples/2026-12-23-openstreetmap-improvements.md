@@ -2,6 +2,11 @@
 title: "OpenStreetMap mapping with DJI drone footage"
 date: "2026-12-23"
 summary: "Using Drone Path CLI, OpenCode, Strata, and Qwen4 locally to cross-reference DJI Neo 2 footage against OpenStreetMap and find map improvements."
+image:
+  src: "/images/example-osm-drone-still.jpg"
+  alt: "DJI Neo 2 aerial still of a detached farmhouse, gravel track, fence, meadow, and mixed woods annotated with simulated OpenStreetMap candidate tags"
+  width: 1600
+  height: 900
 ---
 
 ## Why map OpenStreetMap with drone footage
