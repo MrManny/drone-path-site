@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import type { MetadataRoute } from 'next';
+import { getExamples } from '../content/examples';
 import {
   getNewsArchivePageCount,
   getNewsPosts,
@@ -29,7 +30,9 @@ function getSiteLastModified(fallback?: string): string {
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   const newsPosts = getNewsPosts();
+  const examples = getExamples();
   const latestNewsDate = newsPosts[0]?.date;
+  const latestExampleDate = examples[0]?.date;
   const siteLastModified = getSiteLastModified(latestNewsDate);
 
   return [
@@ -81,6 +84,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [`${baseUrl}/images/app-archive-workspace.jpg`],
     },
+    {
+      url: `${baseUrl}/examples/`,
+      ...(latestExampleDate
+        ? { lastModified: latestExampleDate }
+        : { lastModified: siteLastModified }),
+    },
+    ...examples.map((example) => ({
+      url: `${baseUrl}/examples/${example.slug}/`,
+      lastModified: example.date,
+      ...(example.image ? { images: [`${baseUrl}${example.image.src}`] } : {}),
+    })),
     {
       url: `${baseUrl}/news/`,
       ...(latestNewsDate ? { lastModified: latestNewsDate } : {}),

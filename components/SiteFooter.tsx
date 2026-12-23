@@ -46,6 +46,9 @@ export function SiteFooter() {
               <Link href="/news/">News</Link>
             </li>
             <li>
+              <Link href="/examples/">Examples</Link>
+            </li>
+            <li>
               <a
                 href="https://github.com/MrManny/drone-path"
                 target="_blank"

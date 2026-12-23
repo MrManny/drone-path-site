@@ -8,6 +8,7 @@ import { DronePathLogo, GitHubIcon } from './Icons';
 const NAV_ITEMS = [
   { href: '/', label: 'Overview' },
   { href: '/news/', label: 'News' },
+  { href: '/examples/', label: 'Examples' },
   { href: '/desktop/', label: 'Desktop app' },
   { href: '/cli/', label: 'CLI' },
   { href: '/mcp/', label: 'MCP server' },
@@ -54,14 +55,16 @@ export function SiteHeader() {
             <ul className="nav-list">
               {NAV_ITEMS.map((item) => {
                 const isCurrent = pathname === item.href;
-                const isWithinNews = item.href === '/news/' && pathname.startsWith(item.href);
+                const isWithinSection =
+                  (item.href === '/news/' || item.href === '/examples/') &&
+                  pathname.startsWith(item.href);
                 return (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       className="nav-link"
                       onClick={() => setMenuOpen(false)}
-                      aria-current={isCurrent ? 'page' : isWithinNews ? 'true' : undefined}
+                      aria-current={isCurrent ? 'page' : isWithinSection ? 'true' : undefined}
                     >
                       {item.label}
                     </Link>
