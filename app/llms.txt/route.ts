@@ -17,7 +17,7 @@ Drone Path reads embedded DJI CAM meta (DVTM protobuf) from MP4 recordings or te
 - [CLI & spatial archive](https://dronepath.dev/cli/): Command-line reference for Windows, Linux, and macOS (Node.js 24 or 26) covering batch map rendering, track exports, keyframe extraction with \`--sharpness\`, clip-wide sharpness timelines, and the \`node:sqlite\` spatial archive.
 - [MCP server](https://dronepath.dev/mcp/): Root-confined stdio JSON-RPC 2.0 Model Context Protocol server exposing 14 structured tools for AI agents (Claude Desktop, Cursor, and other MCP hosts).
 - [News](https://dronepath.dev/news/): Drone Path release highlights and development notes.
-- [Examples](https://dronepath.dev/examples/): Real-world Drone Path reports documenting workflows and finished cuts.
+- [Examples](https://dronepath.dev/examples/): Real-world Drone Path reports documenting workflows.
 
 ## Machine-Readable & Source Links
 
