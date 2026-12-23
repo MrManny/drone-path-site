@@ -181,6 +181,14 @@ export default function CliPage() {
             >
               Full CLI manual on GitHub
             </a>
+            <a
+              href="https://github.com/MrManny/drone-path/blob/main/skills/drone-path/SKILL.md"
+              className="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Agent skill (SKILL.md)
+            </a>
             <Link href="/mcp/" className="btn btn-secondary">
               Expose tools via MCP
             </Link>
@@ -384,7 +392,29 @@ export default function CliPage() {
         </div>
       </section>
 
-      <FaqSection id="cli-faq-heading" items={cliFaq} />
+      <section className="section" aria-labelledby="cli-skill-heading">
+        <div className="container">
+          <div className="section-header">
+            <p className="section-kicker">AI agent skill</p>
+            <h2 id="cli-skill-heading">Use the Drone Path skill with coding agents</h2>
+            <p>
+              Drop <span className="inline-code">SKILL.md</span> into your agent&apos;s skills folder so it picks the right archive, <span className="inline-code">extract-frame</span>, and render commands and parses <span className="inline-code">--json</span> output accurately. It works out of the box with no separate Drone Path install—commands run on demand with <span className="inline-code">npx drone-path@latest</span> (Node.js 24+, FFmpeg bundled) and prefer connected MCP tools when configured.
+            </p>
+          </div>
+          <div className="cta-row">
+            <a
+              href="https://github.com/MrManny/drone-path/blob/main/skills/drone-path/SKILL.md"
+              className="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View SKILL.md on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <FaqSection id="cli-faq-heading" items={cliFaq} alt />
     </>
   );
 }
