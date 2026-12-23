@@ -12,15 +12,15 @@ import {
 export const metadata: Metadata = createPageMetadata({
   title: 'Free DJI Flight Archive & Map Overlay App',
   description:
-    'Free, open-source desktop app for Windows and Linux: browse DJI flights on a map, replay in 3D, search by spot, and export overlays or GPX/KML tracks.',
+    'Free, open-source desktop app for Windows and Linux: browse DJI flights in Atlas, review and render in Player & Map Studio, and share privacy-redacted tracks.',
   path: '/desktop/',
   ogDescription:
-    'Browse DJI flights in the Desktop Archive, search with "What filmed here?", review footage beside a synchronized 2D or 3D flight map, and export H.264/H.265 overlays or GPX/KML tracks. Free for Windows and Linux.',
+    'Browse DJI flights in Atlas, search with Landmark Shots, review footage beside a 2D or 3D flight map in Player, style and batch-render in Map Studio, and share launch-redacted tracks or connect AI assistants in Share & Connect. Free for Windows and Linux.',
   image: {
     url: '/images/app-archive-workspace.jpg',
     width: 1600,
     height: 950,
-    alt: 'Drone Path Desktop Archive with date-grouped flight rows and recording-start bubbles on a satellite map',
+    alt: 'Drone Path Atlas workspace with compact flight rows, search and availability pills, and recording-start bubbles on a satellite map',
   },
 });
 
@@ -33,12 +33,12 @@ const desktopFaq: FaqItem[] = [
   {
     question: 'How does the Desktop Archive work with external drives?',
     answer:
-      'Choose File → Open folder… (or click Add folder…) to watch local or external folders. Clips are indexed into the same local SQLite database used by the CLI and MCP server. When a drive is unplugged, missing clips stay visible as Offline with dashed map tracks so you can still search flights and use "What filmed here?", then reconnect and click Rescan without re-indexing unchanged files.',
+      'Open Folders in the top bar (or choose File → Open folder…) to watch local or external folders. Clips are indexed into the same local SQLite database used by the CLI and MCP server. When a drive is unplugged, missing clips stay visible as Offline with dashed map tracks so you can still search flights, browse Landmark Shots, and open offline metadata in Player, then reconnect and click Rescan without re-indexing unchanged files.',
   },
   {
     question: 'Does it work with DJI Neo 2 footage?',
     answer:
-      'Yes. The desktop app is tested with DJI Neo 2 recordings: open a clip to see its GPS flight path on a synchronized map, or add your footage folder to the Archive workspace to browse all flights on one map. Other DJI drones that embed CAM meta (DVTM) telemetry or write .SRT subtitle files should work too.',
+      'Yes. The desktop app is tested with DJI Neo 2 recordings: open a clip in Player to see its GPS flight path on a synchronized map, or add your footage folder in Atlas to browse all flights on one map. Other DJI drones that embed CAM meta (DVTM) telemetry or write .SRT subtitle files should work too.',
   },
   {
     question: 'Which operating systems are supported?',
@@ -48,12 +48,12 @@ const desktopFaq: FaqItem[] = [
   {
     question: 'Do I need to install FFmpeg?',
     answer:
-      'No. The desktop app ships with FFmpeg and FFprobe. Map video export uses your installed Google Chrome or Microsoft Edge.',
+      'No. The desktop app ships with FFmpeg and FFprobe. Map video export uses Google Chrome or Microsoft Edge when installed and falls back to Electron’s bundled browser when none is configured.',
   },
   {
     question: 'How do I add the flight map to my edit?',
     answer:
-      'Choose File → Export map video to render an H.264 or H.265 map video with the same frame rate and frame count as your clip, then place it on a track above your footage in DaVinci Resolve, Final Cut Pro, or Premiere Pro. It stays in sync without manual alignment.',
+      'Open Map Studio in Player (or choose File → Export map video…) to render an H.264 or H.265 map video for a single clip or a whole flight with the same frame rate and frame count as your source footage, then drop it onto a track above your video in DaVinci Resolve, Final Cut Pro, or Premiere Pro.',
   },
 ];
 
@@ -79,7 +79,7 @@ export default function DesktopPage() {
               Free DJI flight archive &amp; synchronized telemetry overlay app.
             </h1>
             <p className="hero-lead">
-              Drone Path is a free, open-source desktop app for Windows and Linux. It opens on a map of the flights in your watched folders. Find clips with &ldquo;What filmed here?&rdquo; and scrub frame by frame beside a 2D or 3D map in <strong>Review</strong>. Export map overlay videos or GPX, KML, and GeoJSON tracks.
+              Drone Path is a free, open-source desktop app for Windows and Linux built around three modes: <strong>Atlas</strong> to browse flights and find <strong>Landmark Shots</strong>, <strong>Player</strong> to scrub beside a synchronized 2D or 3D map and render overlays in <strong>Map Studio</strong>, and <strong>Share &amp; Connect</strong> to export privacy-redacted tracks or wire up AI assistants.
             </p>
             <div className="cta-row">
               <a
@@ -99,12 +99,12 @@ export default function DesktopPage() {
           <figure className="media-figure">
             <ExpandableScreenshot
               src="/images/app-archive-workspace.jpg"
-              alt="Drone Path Desktop Archive with date-grouped flight rows and recording-start bubbles on a satellite map"
+              alt="Drone Path Atlas workspace with compact flight rows, search and availability pills, and recording-start bubbles on a satellite map"
               width={1600}
               height={950}
             />
             <figcaption className="media-caption">
-              Archive explorer: date-grouped flight rows beside a satellite map with persistent bubbles at each recording&apos;s first GPS position.
+              Atlas workspace: compact two-line flight rows, search and availability pills, persistent <strong>Folders</strong> control, and a satellite map with recording-start bubbles.
             </figcaption>
           </figure>
         </div>
@@ -113,10 +113,10 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="archive-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Archive explorer · Updated in v2.5.0</p>
-            <h2 id="archive-heading">Find recordings on the flight map</h2>
+            <p className="section-kicker">Atlas · Redesigned in v2.6.0</p>
+            <h2 id="archive-heading">Find recordings and landmark shots on the map</h2>
             <p>
-              Add footage from local folders and external drives to one searchable library. Browse by location, play a recording from the map, or pick a spot and jump to the matching moment.
+              Add footage from local folders and external drives via the persistent <strong>Folders</strong> popover. Name flights, filter by tags or map bounds, or drop a pin to find every pass that framed a landmark.
             </p>
           </div>
 
@@ -124,27 +124,26 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-archive-point-search.jpg"
-                alt="Satellite map with the bottom-docked “What filmed here?” tray showing ranked Shots and Recordings for a clicked spot"
+                alt="Atlas Landmark Shots rail showing ranked camera-gaze pass cards beside a satellite map with an orange coordinate pin and camera view cone"
                 width={1600}
                 height={950}
               />
               <figcaption className="media-caption">
-                <strong>What filmed here?:</strong> Click any spot on the map to browse matching recordings or filter and sort continuous camera-view passes in the bottom tray&apos;s <strong>Recordings</strong> and <strong>Shots</strong> tabs.
+                <strong>Landmark Shots (v2.6.0):</strong> Click any spot on the Atlas map to drop a pin, toggle <strong>Camera view cones</strong>, and browse keyframe pass cards sorted by <strong>Centered</strong>, <strong>Smoothest</strong>, or <strong>Longest</strong>.
               </figcaption>
             </figure>
 
             <div className="split-copy">
-              <h3>&ldquo;What filmed here?&rdquo;, filters &amp; combined exports</h3>
+              <h3>Landmark Shots, custom flight names &amp; Atlas filters</h3>
               <p>
-                Browse grouped flights on a Canvas map with Satellite or Topographic tiles. The map clusters clips as you zoom out and keeps start markers visible as you zoom in to see the tracks. Select a spot or track to open Review.
+                Browse grouped flights on a Canvas map with Satellite or Topographic tiles. A non-blocking indexing strip tracks OK, No GPS, and Error counts with expandable warnings while you keep browsing.
               </p>
               <ul className="feature-list">
-                <li><strong>Recording starts:</strong> Bubbles mark each recording&apos;s first GPS position. Numbered bubbles zoom into nearby starts or open a chooser for starts that share a position.</li>
-                <li><strong>Point-in-view search (updated in v2.5.0):</strong> Click any spot on the map (or aim the center crosshair with arrow keys and press Enter) to open the bottom-docked <strong>What filmed here?</strong> tray with <strong>Recordings</strong> and <strong>Shots</strong> tabs. Filter continuous camera passes by duration, motion, or smoothness, sort by duration, smoothness, or closest to center, hover or focus a match to preview its track section or camera footprint, and open an online shot in <strong>Review</strong> paused at the pass start on a zoomed timeline with the reference pin preserved.</li>
-                <li><strong>Recording tags (v2.2.0):</strong> Tag recordings from the sidebar with suggestions as you type, then find them by typing a tag or clicking a tag chip. Pick several tags to show only recordings that have them all.</li>
-                <li><strong>Hover previews (v2.2.0):</strong> Rest the pointer on or focus a flight or recording row to preview eight stills from the clip.</li>
-                <li><strong>Flight filters:</strong> Filter by total flight duration, GPS availability, date range, location or folder, and the current map view, alongside filename search.</li>
-                <li><strong>Offline drives &amp; combined export:</strong> Disconnected clips remain searchable as <strong>Offline</strong> dashed tracks. Export filtered flights as combined GPX, GeoJSON, KML, KMZ, or offline HTML maps with optional launch-area redaction, or open the selected flight&apos;s <strong>Export</strong> menu on the map for its track or a map video.</li>
+                <li><strong>Landmark Shots (v2.6.0):</strong> Switch to the <strong>Landmark Shots</strong> rail and click any point on the map (or aim the center reticle with arrow keys and press Enter) to drop a pin, toggle per-pass <strong>Camera view cones</strong>, and browse keyframe pass cards sorted by <strong>Centered</strong>, <strong>Smoothest</strong>, or <strong>Longest</strong>—with offline placeholders and 250 m proximity fallback for <code>.SRT</code> clips.</li>
+                <li><strong>Custom flight names (v2.6.0):</strong> Name flights directly in Atlas and see those names across search, map readouts, Player breadcrumbs, Share &amp; Connect pickers, CLI, and MCP queries.</li>
+                <li><strong>Atlas toolbar &amp; filters (v2.6.0):</strong> Search by filename, flight name, or tag with autocomplete, switch <strong>All</strong> / <strong>Online</strong> / <strong>Offline</strong> availability pills, toggle <strong>Sync with map</strong>, or open the floating <strong>Filters</strong> popover for duration, date range, GPS, and location filters.</li>
+                <li><strong>Recording tags &amp; hover previews:</strong> Tag recordings with autocomplete, click tag chips to require multiple tags, and hover or focus a flight row to preview eight stills.</li>
+                <li><strong>Offline drives &amp; quick export:</strong> Disconnected clips stay searchable as <strong>Offline</strong> dashed tracks. Select a flight on the map to open its <strong>Export</strong> menu for a single track or map video, or switch to <a href="#share-connect-heading">Share &amp; Connect</a> for multi-flight exports.</li>
               </ul>
               <p>
                 The same local SQLite archive also powers the <Link href="/cli/">CLI</Link> and{' '}
@@ -158,10 +157,10 @@ export default function DesktopPage() {
       <section className="section" aria-labelledby="review-views-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Review workspace</p>
-            <h2 id="review-views-heading">Review footage with a 2D or 3D flight map</h2>
+            <p className="section-kicker">Player workspace · Redesigned in v2.6.0</p>
+            <h2 id="review-views-heading">Review footage beside a 2D or 3D flight map</h2>
             <p>
-              The flight trail appears as soon as the app reads the recording&apos;s telemetry. Playback can start while the map tiles are still loading.
+              Open any recording from Atlas (or press <kbd>Ctrl+O</kbd>) to enter <strong>Player</strong> with a flight clip switcher breadcrumb, responsive layouts, offline metadata mode for disconnected drives, and collapsible <strong>Shots</strong> and <strong>Map Studio</strong> inspectors.
             </p>
           </div>
 
@@ -169,52 +168,52 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-split.jpg"
-                alt="Drone Path Review showing footage next to a synchronized 2D flight map, with a zoomed timeline, dynamic filmstrip stills, labeled shots, and telemetry lanes below"
+                alt="Drone Path Player in Side-by-Side layout showing footage next to a synchronized 2D flight map, with filmstrip stills, labeled shot segments, and altitude, speed, and sharpness lanes below"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                Split Review: video preview and resizable flight map above the zoomable timeline with dynamic filmstrip stills, altitude, speed, labeled shots, and target framing.
+                <strong>Player Side-by-Side (v2.6.0):</strong> Video preview and resizable flight map above the unified timeline with filmstrip stills, consistent motion icons, telemetry curves, and opt-in sharpness analysis.
               </figcaption>
             </figure>
 
             <div className="split-copy">
-              <h3>Side-by-side footage and live flight map</h3>
+              <h3>Side-by-side footage, unified timeline &amp; Shots inspector</h3>
               <p>
-                Open any clip directly or click <strong>Open in Review</strong> from the Archive to inspect your recording beside a synchronized flight map with a compact telemetry and zoom strip.
+                Switch clips within a flight from the Player breadcrumb, scrub with <strong>J/K/L</strong> playback speed controls, capture frames with <strong>Save Still Frame</strong>, or expand <strong>Shots</strong> to export DaVinci Resolve CSV, Final Cut Pro FCPXML, and telemetry JSON.
               </p>
               <ul className="feature-list">
-                <li><strong>Zoomable Review timeline (v2.4.2, v2.5.0):</strong> Zoom and pan the timeline to inspect short sections with dynamic filmstrip stills while playback stays in place. Hover or focus a labeled shot segment for details, click to jump to its start, follow altitude and speed, check the <strong>Sharpness</strong> lane when analyzed, and track target framing in the <strong>Distance from frame center</strong> lane when opened from <strong>What filmed here?</strong>.</li>
-                <li><strong>Click to seek (v2.1.0):</strong> Hover the flight path on the 2D map to see the playback time at the nearest point, then click to jump there.</li>
-                <li><strong>Camera view (v2.4.0):</strong> Turn on <strong>Camera view</strong> on the Review map to draw the estimated camera footprint and sightline in split and Picture-in-Picture layouts, with a lightweight direction cue in 3D.</li>
-                <li><strong>Live telemetry placement (v2.4.0):</strong> In the <strong>View</strong> menu, choose whether to show live telemetry outside the footage and map, on the map, or on the footage. The app remembers your choice after a restart.</li>
+                <li><strong>Zoomable unified timeline:</strong> Zoom and pan with dynamic filmstrip stills, consistent motion icons, hover/focus shot details, opt-in <strong>Analyze Sharpness</strong>, and a <strong>Distance from frame center</strong> lane when opened from <strong>Landmark Shots</strong>.</li>
+                <li><strong>Click to seek:</strong> Hover the flight path on the 2D map to preview the playback time at the nearest point, then click to jump there.</li>
+                <li><strong>Camera view:</strong> Turn on <strong>Camera view</strong> on the Player map to draw the estimated camera footprint and sightline in Side-by-Side and PiP layouts, with a direction cue in 3D.</li>
+                <li><strong>Live telemetry placement:</strong> In the <strong>View</strong> menu, place live Speed and Altitude readouts below the map toolbar, on the map, or on the footage.</li>
               </ul>
             </div>
           </div>
 
           <div className="split-block">
             <div className="split-copy">
-              <h3>Full-frame footage with corner map overlay</h3>
+              <h3>Full-frame footage with Picture-in-Picture or Hidden map</h3>
               <p>
-                In Review, choose <strong>View</strong> → <strong>Map layout</strong> → <strong>Picture-in-picture</strong> or press <kbd>P</kbd> to switch between split view and a corner map overlay. The map stays in sync as you play or scrub through the clip.
+                Use the Player layout picker, press <kbd>M</kbd> to cycle <strong>Side-by-Side → PiP → Hidden</strong>, or press <kbd>P</kbd> to jump straight to Picture-in-Picture. The map stays in sync as you play or scrub.
               </p>
               <p>
-                New in v2.3.0: drag the overlay to move it, resize it from any edge or corner, and choose <strong>Reset PiP layout</strong> to restore it.
+                Drag the PiP overlay by its handle to move it, resize it from any edge or corner, and click the reset button to restore its default position and size.
               </p>
               <p>
-                Also new in v2.3.0: map credits sit in the playback bar below the video instead of covering the map, and the keyboard-accessible <strong>Map credits</strong> popover lists full credits for the active layers.
+                Map provider credits sit in the playback bar below the video instead of covering the map, with a keyboard-accessible <strong>Map credits</strong> popover listing full credits for the active layers.
               </p>
             </div>
 
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-overlay.jpg"
-                alt="Drone Path Picture-in-Picture mode showing full-frame aerial video with a square flight map overlaid in the bottom-right corner"
+                alt="Drone Path Player in Picture-in-Picture mode showing full-frame aerial video with a movable square flight map overlaid on the right"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                Picture-in-Picture keeps the live map in the corner of the footage.
+                Picture-in-Picture keeps the live map floating beside full-frame footage without obscuring the timeline.
               </figcaption>
             </figure>
           </div>
@@ -223,22 +222,22 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-camera-view.jpg"
-                alt="Drone Path Review showing the estimated camera view footprint and sightline on the 2D map beside the footage"
+                alt="Drone Path Player showing the estimated camera view footprint and sightline in blue on the 2D map beside the footage"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>Camera view (v2.4.0):</strong> the estimated camera footprint and sightline on the Review map, in sync with playback.
+                <strong>Camera view:</strong> the estimated camera footprint and sightline on the 2D Player map, in sync with playback.
               </figcaption>
             </figure>
 
             <div className="split-copy">
               <h3>Camera view on the flight map</h3>
               <p>
-                In v2.4.0, turn on <strong>Camera view</strong> to see the camera&apos;s estimated footprint and sightline on the 2D map in split view or Picture-in-Picture. The 3D map shows which way the camera was pointing.
+                Turn on <strong>Camera view</strong> to see the camera&apos;s estimated footprint and sightline on the 2D map in Side-by-Side or Picture-in-Picture. The 3D map shows which way the camera was pointing.
               </p>
               <p>
-                In the Archive, hover over a search result or move keyboard focus to it to preview its camera footprint. Open the match to bring the searched location into Review.
+                In Atlas <strong>Landmark Shots</strong>, toggle <strong>Camera view cones</strong> or hover a pass card to preview its ground footprint, then open the match in Player with the reference pin preserved.
               </p>
             </div>
           </div>
@@ -247,24 +246,24 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>3D flight replay</h3>
               <p>
-                New in v2.0.0: choose <strong>3D</strong> on the Review map to see the flight from an aerial angle over satellite imagery and terrain.
+                Choose <strong>3D</strong> on the Player map to see the flight from an aerial angle over satellite imagery and terrain.
               </p>
               <ul className="feature-list">
                 <li><strong>Overview &amp; Follow cameras:</strong> Keep the camera on the drone as you play or scrub, then right-drag to orbit or tilt and scroll to zoom.</li>
                 <li><strong>Ground-relative altitude:</strong> The app estimates altitude from the recording&apos;s telemetry to position the flight track over the terrain.</li>
-                <li><strong>Buildings &amp; trees:</strong> Turn on <strong>Buildings &amp; trees</strong> to add OpenStreetMap buildings with heights and supported roof shapes, plus single trees, tree rows, and forests (new in v2.3.0). It is off by default and needs an internet connection, like the rest of 3D.</li>
+                <li><strong>Buildings &amp; trees:</strong> Turn on <strong>Buildings &amp; trees</strong> to add OpenStreetMap buildings with heights and supported roof shapes, plus single trees, tree rows, and forests. It is off by default and needs an internet connection, like the rest of 3D.</li>
               </ul>
             </div>
 
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-3d-trees.jpg"
-                alt="Drone Path Review player: forest footage beside a tilted, close 3D replay map with OpenStreetMap buildings and trees, with the flight timeline below"
+                alt="Drone Path Player showing autumn forest footage beside a tilted 3D replay map with OpenStreetMap buildings and trees above the timeline"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>3D Review:</strong> footage beside a tilted 3D map of OpenStreetMap trees and buildings on real terrain, in sync with the timeline.
+                <strong>3D Player:</strong> footage beside a tilted 3D map of OpenStreetMap trees and buildings on real terrain, in sync with the timeline.
               </figcaption>
             </figure>
           </div>
@@ -274,10 +273,10 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="appearance-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Customization</p>
-            <h2 id="appearance-heading">Preview the map before you export</h2>
+            <p className="section-kicker">Map Studio · New in v2.6.0</p>
+            <h2 id="appearance-heading">Style the live map and batch-render overlays inside Player</h2>
             <p>
-              Change the map style, camera mode, or on-screen readouts and see the result in a live 16:9 preview.
+              Open the docked <strong>Map Studio</strong> inspector right beside your synchronized footage. Save reusable <span className="inline-code">.dronepath.json</span> presets, tweak basemaps and HUD chips live, and render one clip or a whole flight without leaving Player.
             </p>
           </div>
 
@@ -285,37 +284,76 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-map-appearance.jpg"
-                alt="Map appearance dialog showing a live 16:9 preview beside grouped controls for Satellite or Topographic style, trail color swatches, camera mode, and HUD chips"
+                alt="Player with the docked Map Studio inspector open showing Presets, Satellite or Topographic basemap, Follow or Overview camera, trail color swatches, and HUD controls"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>View → Map appearance…:</strong> Switch between Satellite and Topographic tiles, pick trail color presets or custom RGBA hex, toggle Overview vs. Follow camera, and select <span className="inline-code">HDG</span>/<span className="inline-code">ALT</span>/<span className="inline-code">SPD</span> chips—with the heading as a redesigned arrow or numeric degrees.
+                <strong>Map Studio → Presets &amp; Appearance:</strong> Save reusable <span className="inline-code">.dronepath.json</span> presets, switch Satellite and Topographic basemaps, choose Follow or Overview camera, pick trail color swatches or custom RGBA hex, and toggle <span className="inline-code">Heading</span> (arrow or degrees), <span className="inline-code">Altitude</span>, and <span className="inline-code">Speed</span> HUD chips.
               </figcaption>
             </figure>
 
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-export-form.jpg"
-                alt="Export map video dialog showing an output preview beside width, height, codec, quality, and encoding preset options"
+                alt="Player with the docked Map Studio inspector scrolled to Export showing Size, Quality and Codec, Output folder, Sidecar flight track, and Render Map Video"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>File → Export map video… &amp; Export telemetry…:</strong> Encode full-recording H.264 or H.265 map videos at your chosen resolution and quality, or export <span className="inline-code">.gpx</span>, <span className="inline-code">.geojson</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.telemetry.json</span> files byte-identical to the CLI.
+                <strong>Map Studio → Export &amp; Batch Queue:</strong> Render H.264 or H.265 map videos for a single clip or a whole flight sequentially with per-clip progress, safe cancellation, failed-item retry, and optional sidecar <span className="inline-code">.gpx</span>, <span className="inline-code">.kml</span>, <span className="inline-code">.kmz</span>, or <span className="inline-code">.geojson</span> tracks.
               </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="shortcuts-heading">
+      <section className="section" aria-labelledby="share-connect-heading">
+        <div className="container">
+          <div className="section-header">
+            <p className="section-kicker">Share &amp; Connect · New in v2.6.0</p>
+            <h2 id="share-connect-heading">Hide your launch location and connect AI assistants</h2>
+            <p>
+              Switch to <strong>Share &amp; Connect</strong> in the top bar to export multi-flight tracks or standalone HTML maps with a live launch-privacy preview, or configure local MCP access for AI assistants.
+            </p>
+          </div>
+
+          <div className="split-block split-block-reverse">
+            <figure className="media-figure">
+              <ExpandableScreenshot
+                src="/images/app-share-connect.jpg"
+                alt="Share and Connect workspace showing a live 50 m takeoff and landing privacy preview over satellite imagery beside GPX, GeoJSON, KML, KMZ, and standalone HTML web map export controls"
+                width={1600}
+                height={950}
+              />
+              <figcaption className="media-caption">
+                <strong>Share &amp; Connect (v2.6.0):</strong> Preview the 0–250 m launch-privacy redaction zone live on the map (50 m recommended) before exporting GPX, GeoJSON, KML, KMZ, or a standalone HTML web map.
+              </figcaption>
+            </figure>
+
+            <div className="split-copy">
+              <h3>Privacy-first multi-flight exports &amp; one-click MCP setup</h3>
+              <ul className="feature-list">
+                <li><strong>Flexible export scopes:</strong> Export <strong>All flights</strong>, the <strong>Current Atlas filter</strong>, <strong>By tag</strong>, or <strong>Selected flights</strong> to GPX, GeoJSON, KML, KMZ, or a standalone interactive HTML map (with an offline-only option).</li>
+                <li><strong>Live launch-privacy preview:</strong> Drag the <strong>Hide Takeoff &amp; Landing Zones</strong> slider from 0 m to 250 m (50 m recommended) to see exactly what is redacted before writing a file, with an inline warning if all points would be removed and automatic camera-cone disabling while redaction is active. Your local library stays untouched.</li>
+                <li><strong>Connect AI Assistants:</strong> Manage persistent <strong>Allowed Folders</strong> with built-in safety guardrails and copy ready-to-paste JSON Config or Codex setup snippets backed by the bundled offline MCP launcher, plus example prompts.</li>
+              </ul>
+              <p>
+                Learn more about the 14 local tools exposed to Claude Desktop, Cursor, and Codex on the{' '}
+                <Link href="/mcp/">MCP server page</Link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt" aria-labelledby="shortcuts-heading">
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Keyboard &amp; accessibility</p>
-            <h2 id="shortcuts-heading">Full keyboard control across Archive, Review, and menu bar</h2>
+            <h2 id="shortcuts-heading">Full keyboard control across Atlas, Player, and menu bar</h2>
             <p>
-              Every transport command, zoom step, Archive list row, split-view divider, and menu item is reachable from the keyboard.
+              Every transport command, zoom step, Atlas flight row, Landmark Shots reticle, split-view divider, and menu item is reachable from the keyboard.
             </p>
           </div>
 
@@ -332,10 +370,10 @@ export default function DesktopPage() {
                 <tbody>
                   <tr>
                     <th scope="row"><kbd className="kbd">Space</kbd> / <kbd className="kbd">K</kbd></th>
-                    <td>Play or pause playback</td>
+                    <td>Play or pause playback (use <kbd className="kbd">J</kbd> / <kbd className="kbd">K</kbd> / <kbd className="kbd">L</kbd> for shuttle speed controls)</td>
                   </tr>
                   <tr>
-                    <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd></th>
+                    <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd> or <kbd className="kbd">,</kbd> / <kbd className="kbd">.</kbd></th>
                     <td>Step backward or forward one frame</td>
                   </tr>
                   <tr>
@@ -343,16 +381,20 @@ export default function DesktopPage() {
                     <td>Jump backward or forward one second</td>
                   </tr>
                   <tr>
+                    <th scope="row"><kbd className="kbd">[</kbd> / <kbd className="kbd">]</kbd></th>
+                    <td>Jump to the previous or next detected shot segment</td>
+                  </tr>
+                  <tr>
                     <th scope="row"><kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
                     <td>Jump to the start or end of the recording</td>
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">Esc</kbd></th>
-                    <td>Close an open menu or dialog</td>
+                    <td>Close an open menu or dialog, or clear an active Landmark Shots pin</td>
                   </tr>
                   <tr>
-                    <th scope="row"><kbd className="kbd">P</kbd></th>
-                    <td>Toggle Picture-in-Picture corner map overlay</td>
+                    <th scope="row"><kbd className="kbd">M</kbd> / <kbd className="kbd">P</kbd></th>
+                    <td>Cycle Player map layout (Side-by-Side → PiP → Hidden) or toggle Picture-in-Picture</td>
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">+</kbd> / <kbd className="kbd">-</kbd></th>
@@ -368,19 +410,19 @@ export default function DesktopPage() {
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">Up</kbd> / <kbd className="kbd">Down</kbd>, <kbd className="kbd">Enter</kbd></th>
-                    <td>Move through recordings in the Archive clip list and open the selected online clip in Review</td>
+                    <td>Move through recordings in the Atlas flight list and open the selected online clip in Player</td>
                   </tr>
                   <tr>
                     <th scope="row">Arrow keys, <kbd className="kbd">Enter</kbd>, <kbd className="kbd">Esc</kbd></th>
-                    <td>During <strong>What filmed here?</strong>, move the map under the center crosshair, search that spot, or leave search mode</td>
+                    <td>In <strong>Landmark Shots</strong>, pan the map under the center reticle, search that spot, or clear the pin</td>
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">Page Up</kbd> / <kbd className="kbd">Page Down</kbd>, <kbd className="kbd">0</kbd></th>
-                    <td>Pan the focused Review timeline by one visible range, or press <kbd className="kbd">0</kbd> to fit the full recording</td>
+                    <td>Pan the focused Player timeline by one visible range, or press <kbd className="kbd">0</kbd> to fit the full recording</td>
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd>, <kbd className="kbd">Home</kbd> / <kbd className="kbd">End</kbd></th>
-                    <td>Resize the Review map pane when the split-view divider is focused (or switch Recordings and Shots tabs in the <strong>What filmed here?</strong> tray)</td>
+                    <td>Resize the Player map pane when the split-view divider is focused (or switch <strong>Flights</strong> and <strong>Landmark Shots</strong> tabs in Atlas)</td>
                   </tr>
                 </tbody>
               </table>
@@ -389,7 +431,7 @@ export default function DesktopPage() {
         </div>
       </section>
 
-      <FaqSection id="desktop-faq-heading" items={desktopFaq} alt />
+      <FaqSection id="desktop-faq-heading" items={desktopFaq} />
     </>
   );
 }
