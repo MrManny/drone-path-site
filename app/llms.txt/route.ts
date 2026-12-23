@@ -24,6 +24,7 @@ Drone Path reads embedded DJI CAM meta (DVTM protobuf) from MP4 recordings or te
 - [Full plain-text documentation](https://dronepath.dev/llms-full.txt): Consolidated Markdown reference of Desktop Archive features, CLI flags, archive commands, MCP configuration, and all 14 MCP tools.
 - [Sitemap](https://dronepath.dev/sitemap.xml): XML sitemap of all pages and screenshots.
 - [GitHub repository](https://github.com/MrManny/drone-path): Source code, issue tracker, and full CLI manual (\`docs/user/cli.md\`).
+- [AI agent skill (\`SKILL.md\`)](https://github.com/MrManny/drone-path/blob/main/skills/drone-path/SKILL.md): Ready-to-use agent skill that prefers connected MCP tools and works out of the box with \`npx drone-path@latest\` (no separate install required).
 - [Releases](https://github.com/MrManny/drone-path/releases): Packaged desktop downloads and release notes.
 `;
 

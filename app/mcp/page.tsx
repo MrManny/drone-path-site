@@ -73,6 +73,14 @@ export default function McpPage() {
             >
               MCP docs on GitHub
             </a>
+            <a
+              href="https://github.com/MrManny/drone-path/blob/main/skills/drone-path/SKILL.md"
+              className="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Agent skill (SKILL.md)
+            </a>
             <Link href="/cli/" className="btn btn-secondary">
               Explore CLI &amp; archive
             </Link>
@@ -292,7 +300,29 @@ export default function McpPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="security-heading">
+      <section className="section" aria-labelledby="mcp-skill-heading">
+        <div className="container">
+          <div className="section-header">
+            <p className="section-kicker">AI agent skill</p>
+            <h2 id="mcp-skill-heading">Pair with the Drone Path skill—or use it standalone</h2>
+            <p>
+              Add <span className="inline-code">SKILL.md</span> to your agent&apos;s skills folder for task-oriented archive, keyframe, telemetry, and map-rendering workflows. It prefers connected MCP tools when configured, and works out of the box with no separate Drone Path install by running <span className="inline-code">npx drone-path@latest</span> on demand.
+            </p>
+          </div>
+          <div className="cta-row">
+            <a
+              href="https://github.com/MrManny/drone-path/blob/main/skills/drone-path/SKILL.md"
+              className="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View SKILL.md on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt" aria-labelledby="security-heading">
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Safety boundaries</p>
@@ -320,7 +350,7 @@ export default function McpPage() {
         </div>
       </section>
 
-      <FaqSection id="mcp-faq-heading" items={mcpFaq} alt />
+      <FaqSection id="mcp-faq-heading" items={mcpFaq} />
     </>
   );
 }

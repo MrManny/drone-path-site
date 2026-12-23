@@ -10,6 +10,7 @@ Examples: https://dronepath.dev/examples/
 Repository: https://github.com/MrManny/drone-path
 Releases: https://github.com/MrManny/drone-path/releases
 Full CLI Manual: https://github.com/MrManny/drone-path/blob/main/docs/user/cli.md
+AI Agent Skill: https://github.com/MrManny/drone-path/blob/main/skills/drone-path/SKILL.md
 
 ---
 
@@ -126,6 +127,10 @@ drone-path archive export-tracks flights.gpx --redact-launch 150
 - **Sharpness timelines:** \`archive analyze-sharpness\` caches FFmpeg \`blurdetect\` scores (\`sampled\` 1/sec or \`every-frame\`) in SQLite; \`archive sharpness\` queries ranges offline or exports full NDJSON timelines.
 - **3D camera gaze search:** Projects an approximate 75°×50° ground footprint from DVTM gimbal yaw and attitude.
 - **Offline drive tracking:** Remembers indexed clips even when external drives are disconnected (\`offline\` vs. \`online\`).
+
+### AI Agent Skill
+
+Drop [\`skills/drone-path/SKILL.md\`](https://github.com/MrManny/drone-path/blob/main/skills/drone-path/SKILL.md) into an agent's skills folder for task-oriented archive, keyframe, telemetry, and render workflows. It prefers connected MCP tools when configured and works out of the box with no separate Drone Path install via \`npx drone-path@latest\` (Node.js 24+, FFmpeg bundled).
 
 ---
 
