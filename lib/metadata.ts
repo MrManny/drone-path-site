@@ -41,6 +41,8 @@ export const DEFAULT_OG_IMAGE: OgImageSpec = {
 
 interface PageMetadataOptions {
   title?: string;
+  /** Full page title, used without the site-wide title template. */
+  absoluteTitle?: string;
   description: string;
   path:
     | '/'
@@ -60,6 +62,7 @@ interface PageMetadataOptions {
 
 export function createPageMetadata({
   title,
+  absoluteTitle,
   description,
   path,
   ogTitle,
@@ -69,12 +72,16 @@ export function createPageMetadata({
   image = DEFAULT_OG_IMAGE,
 }: PageMetadataOptions): Metadata {
   const resolvedOgTitle =
-    ogTitle ?? (title ? `${title} · ${SITE_NAME}` : SITE_NAME);
+    ogTitle ??
+    absoluteTitle ??
+    (title ? `${title} · ${SITE_NAME}` : SITE_NAME);
   const resolvedOgDescription = ogDescription ?? description;
   const pageUrl = new URL(path, SITE_URL).toString();
 
+  const pageTitle = absoluteTitle ? { absolute: absoluteTitle } : title;
+
   return {
-    ...(title ? { title } : {}),
+    ...(pageTitle ? { title: pageTitle } : {}),
     description,
     alternates: {
       canonical: path,

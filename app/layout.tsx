@@ -12,11 +12,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://dronepath.dev'),
   title: {
-    default: 'Drone Path – Free DJI Flight Map Overlay & GPS Extractor',
+    default: 'Drone Path: Free DJI Flight Replay, Map Overlay & SRT to GPX',
     template: '%s · Drone Path',
   },
   description:
-    'Free, open-source DJI tool: extract GPS telemetry, render synchronized flight-path map overlays, export GPX/KML/GeoJSON, and search footage by location.',
+    'Free, open-source DJI app and CLI: replay flights in 2D/3D, render flight-path animations, convert DJI .SRT/MP4 to GPX/KML, and search clips by map.',
   authors: [{ name: 'Manuel Warum', url: 'https://github.com/MrManny' }],
   creator: 'Manuel Warum',
   openGraph: {
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://dronepath.dev/',
     siteName: 'Drone Path',
-    title: 'Drone Path – Free DJI Flight Map Overlay & GPS Extractor',
+    title: 'Drone Path: Free DJI Flight Replay, Map Overlay & SRT to GPX',
     description:
-      'Render map videos that stay in sync with DJI footage and export GPX or KML tracks. Search your footage by location with the free, open-source app or its MCP tools.',
+      'Free, open-source DJI app and CLI: replay flights in 2D/3D, render flight-path animations, convert DJI .SRT/MP4 to GPX/KML, and search clips by map.',
     images: [
       {
         url: '/images/app-archive-workspace.jpg',
