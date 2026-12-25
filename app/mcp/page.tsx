@@ -10,9 +10,9 @@ import {
 } from '../../lib/metadata';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'DJI MCP Server for Claude, Cursor & AI Agents',
+  absoluteTitle: 'Local DJI MCP Server for Claude & Cursor | Drone Path',
   description:
-    'Free, local DJI MCP server (npx drone-path mcp) with 14 tools for Claude Desktop and Cursor: search recorded MP4/.SRT footage, score shots, no upload.',
+    'Free local DJI MCP server for Claude, Cursor & Codex: search MP4/.SRT footage by location, score shots, and render map overlays locally. No upload.',
   path: '/mcp/',
   ogDescription:
     'Give Claude Desktop, Cursor, or another MCP client 14 tools for working with DJI recordings. Use --allow-root to limit where the tools read and write. Raw video stays on your computer.',

@@ -10,12 +10,10 @@ import {
 } from '../../lib/metadata';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Free DJI Flight Archive & Map Overlay App',
+  absoluteTitle: 'Free DJI Flight Replay & Map Overlay App | Drone Path',
   description:
-    'Free, open-source desktop app for Windows and Linux: browse DJI flights in Atlas, review and render in Player & Map Studio, and share privacy-redacted tracks.',
+    'Free Windows and Linux app for DJI footage: replay video beside a 2D/3D flight map, render flight-path overlays, find landmark shots, and hide home points.',
   path: '/desktop/',
-  ogDescription:
-    'Browse DJI flights in Atlas, search with Landmark Shots, review footage beside a 2D or 3D flight map in Player, style and batch-render in Map Studio, and share launch-redacted tracks or connect AI assistants in Share & Connect. Free for Windows and Linux.',
   image: {
     url: '/images/app-archive-workspace.jpg',
     width: 1600,
