@@ -15,14 +15,14 @@ export const metadata: Metadata = createPageMetadata({
     'Free local DJI MCP server for Claude, Cursor & Codex: search MP4/.SRT footage by location, score shots, and render map overlays locally. No upload.',
   path: '/mcp/',
   ogDescription:
-    'Give Claude Desktop, Cursor, or another MCP client 14 tools for working with DJI recordings. Use --allow-root to limit where the tools read and write. Raw video stays on your computer.',
+    'Give Claude Desktop, Cursor, or another MCP client 15 tools for working with DJI recordings. Use --allow-root to limit where the tools read and write. Raw video stays on your computer.',
 });
 
 const mcpFaq: FaqItem[] = [
   {
     question: 'What is the Drone Path MCP server?',
     answer:
-      'A free, open-source Model Context Protocol server started with npx drone-path mcp. It gives AI assistants such as Claude Desktop and Cursor 14 tools to index, search, score sharpness, and inspect your DJI drone footage and to render flight-path map overlays.',
+      'A free, open-source Model Context Protocol server started with npx drone-path mcp. It gives AI assistants such as Claude Desktop and Cursor 15 tools to index, search, score sharpness, and inspect your DJI drone footage and to render flight-path map overlays.',
   },
   {
     question: 'Does my drone footage get uploaded to the AI provider?',
@@ -144,7 +144,7 @@ export default function McpPage() {
         <div className="container">
           <div className="section-header">
             <p className="section-kicker">Tool catalog</p>
-            <h2 id="tools-heading">The 14 MCP tools</h2>
+            <h2 id="tools-heading">The 15 MCP tools</h2>
             <p>
               Use these tools to index clips, search by location or shot type, and analyze or query sharpness over time. You can also inspect telemetry and frames, export markers for video editors, or render map overlays.
             </p>
@@ -220,6 +220,11 @@ export default function McpPage() {
                   <th scope="row"><code>clip_extract_keyframes</code></th>
                   <td>Extract JPEG keyframes, telemetry snapshots, and optional sharpness scores</td>
                   <td><code>videoPath</code>, <code>at</code> (string or array), <code>maxWidth?</code>, <code>outDir?</code>, <code>sharpness?</code></td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>clip_extract_contact_sheet</code></th>
+                  <td>Generate a tiled JPEG contact sheet with optional timestamp labels and per-tile metadata</td>
+                  <td><code>videoPath</code>, <code>fromSec?</code>, <code>toSec?</code>, <code>cols?</code>, <code>rows?</code>, <code>tileWidth?</code>, <code>timestamps?</code>, <code>outPath?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>export_markers</code></th>
