@@ -337,7 +337,7 @@ export default function DesktopPage() {
                 <li><strong>Connect AI Assistants:</strong> Manage persistent <strong>Allowed Folders</strong> with built-in safety guardrails and copy ready-to-paste JSON Config or Codex setup snippets backed by the bundled offline MCP launcher, plus example prompts.</li>
               </ul>
               <p>
-                Learn more about the 14 local tools exposed to Claude Desktop, Cursor, and Codex on the{' '}
+                Learn more about the 15 local tools exposed to Claude Desktop, Cursor, and Codex on the{' '}
                 <Link href="/mcp/">MCP server page</Link>.
               </p>
             </div>

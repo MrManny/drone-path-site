@@ -23,7 +23,7 @@ Drone Path uses embedded DJI telemetry to render a flight map video with the sam
 
 ### Platform Support
 
-- **Desktop app:** Windows (NSIS / portable) and Linux (AppImage). Ships with bundled FFmpeg and FFprobe; video export uses Google Chrome or Microsoft Edge when installed and falls back to Electron's bundled browser when none is configured. Offline user manual localized in English, German, Spanish, French, and Japanese.
+- **Desktop app:** Windows (NSIS / portable) and Linux (AppImage). Ships with bundled FFmpeg and FFprobe; video export uses Google Chrome or Microsoft Edge when installed and falls back to Electron's bundled browser when none is configured. Offline user manual localized in English, German, and Spanish.
 - **CLI & spatial archive:** Windows, Linux, and macOS on Node.js 24 or 26 with bundled FFmpeg & FFprobe.
 - **MCP server:** Windows, Linux, and macOS over stdio JSON-RPC 2.0.
 
@@ -94,6 +94,14 @@ drone-path extract-frame "flight.mp4" --at 2.5,f90 --max-width 640 --sharpness -
 \`\`\`
 
 Extracts JPEG frames at exact seconds (\`2.5\`) or 0-based frame numbers (\`f90\`) using fast input seeking. With \`--json\`, each entry returns dimensions and the nearest telemetry snapshot (\`lat\`, \`lon\`, \`altRelM\`, \`altAbsM\`, \`speedMps\`, \`headingDeg\`, gimbal angles, ISO, and shutter). Adding \`--sharpness\` scores decoded grayscale luminance via FFmpeg \`blurdetect\` before JPEG encoding (\`sharpnessScore\`, \`edgeCoverage\`, \`analyzer\`).
+
+### Video Contact Sheets
+
+\`\`\`sh
+drone-path contact-sheet "flight.mp4" --cols 4 --rows 3 --tile-width 480 --json
+\`\`\`
+
+Generates a tiled JPEG contact sheet across a clip or time range (\`--from\`, \`--to\`) in a single FFmpeg pass using fast input seeking, with configurable grid dimensions (\`--cols\`, \`--rows\`), \`--tile-width\`, optional timestamp overlays (\`--no-timestamps\` to omit), and \`--out\`.
 
 ### Spatial Archive (\`node:sqlite\`)
 
@@ -170,7 +178,7 @@ The Model Context Protocol server runs locally and uses JSON-RPC 2.0 over stdio.
 - \`render_map_video\` caps calls at 10 recordings.
 - Diagnostics go to \`stderr\` with absolute filesystem paths redacted.
 
-### Fourteen Exposed MCP Tools
+### Fifteen Exposed MCP Tools
 
 1. \`archive_scan\`: Index MP4 folders into the SQLite archive (\`dirs\`, \`recurse?\`, \`prune?\`, \`limit?\`, \`offset?\`)
 2. \`archive_list_clips\`: List matching indexed clips (\`bbox?\`, \`after?\`/\`afterMs?\`, \`before?\`/\`beforeMs?\`, \`minDistanceM?\`, \`availability?\`, \`segmentType?\`, \`minSmoothness?\`, \`tags?\`, \`limit?\` (default 100, up to 1000), \`offset?\`; results omit tracks)
@@ -184,8 +192,9 @@ The Model Context Protocol server runs locally and uses JSON-RPC 2.0 over stdio.
 10. \`archive_get_sharpness\`: Query stored sharpness timelines offline (bounded) or export full NDJSON (\`videoPath\`, \`mode?\`, \`startSec?\`, \`endSec?\`, \`limit?\`, \`offset?\`, \`outPath?\`)
 11. \`clip_get_telemetry\`: Probe a clip and return telemetry summary, shot segments, and sampled track records (\`videoPath\`, \`includeSamples?\`, \`maxSamples?\` 1–2000)
 12. \`clip_extract_keyframes\`: Extract JPEG keyframes, telemetry snapshots, and optional sharpness scores (\`videoPath\`, \`at\`, \`maxWidth?\`, \`outDir?\`, \`sharpness?\`)
-13. \`export_markers\`: Write DaVinci Resolve CSV or FCPXML markers from explicit ranges or archive filters (\`outputPath\`, \`ranges?\` or \`filters?\`)
-14. \`render_map_video\`: Render flight-path map overlay videos and optional tracks, max 10 inputs per call (\`inputs\`, \`style?\`, \`view?\`, \`zoom?\`, \`trailColor?\`, \`hud?\`, \`headingFormat?\`, \`codec?\`, \`quality?\`, \`trackOut?\`)
+13. \`clip_extract_contact_sheet\`: Generate a tiled JPEG contact sheet with optional timestamp labels and per-tile metadata (\`videoPath\`, \`fromSec?\`, \`toSec?\`, \`cols?\`, \`rows?\`, \`tileWidth?\`, \`timestamps?\`, \`outPath?\`)
+14. \`export_markers\`: Write DaVinci Resolve CSV or FCPXML markers from explicit ranges or archive filters (\`outputPath\`, \`ranges?\` or \`filters?\`)
+15. \`render_map_video\`: Render flight-path map overlay videos and optional tracks, max 10 inputs per call (\`inputs\`, \`style?\`, \`view?\`, \`zoom?\`, \`trailColor?\`, \`hud?\`, \`headingFormat?\`, \`codec?\`, \`quality?\`, \`trackOut?\`)
 `;
 
 export function GET() {

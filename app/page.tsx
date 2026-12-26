@@ -51,7 +51,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.6.1',
+  softwareVersion: '2.7.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -89,8 +89,8 @@ const softwareJsonLd = {
     'Integrated Map Studio inside Player with reusable .dronepath.json presets, live styling, sidecar track exports, and single-clip or whole-flight batch rendering',
     'Share & Connect multi-flight exports (GPX, GeoJSON, KML, KMZ, standalone HTML web maps) with live 0–250 m launch-privacy redaction preview and one-click Connect AI Assistants MCP setup',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings and trees',
-    'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite, plus DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
-    'Local Model Context Protocol (MCP) server with 14 tools so AI assistants like Claude, Cursor, and Codex can search and cull your drone footage',
+    'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite, tiled JPEG video contact sheets, plus DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
+    'Local Model Context Protocol (MCP) server with 15 tools so AI assistants like Claude, Cursor, and Codex can search and cull your drone footage',
   ],
   description:
     'Free, open-source tool that extracts GPS telemetry from DJI drone videos, renders synchronized flight-path map overlay videos, exports GPX/KML/GeoJSON tracks, organizes footage in a visual Desktop Archive, replays flights in 3D, scores shot sharpness, and connects AI agents over Model Context Protocol.',
@@ -239,6 +239,12 @@ export default function HomePage() {
           <div className={styles.highlights}>
             <div className={styles.featured}>
               <div>
+                <h3>Generate video contact sheets <span className={styles.version}>v2.7.0</span></h3>
+                <p>
+                  Preview an entire clip or time range at a glance as a tiled JPEG contact sheet with optional timestamp overlays in a single fast FFmpeg pass. Run <code>drone-path contact-sheet &lt;video&gt;</code> from the CLI or call <code>clip_extract_contact_sheet</code> over MCP with configurable grid dimensions, time range, and tile width.
+                </p>
+              </div>
+              <div>
                 <h3>Find landmark shots in Atlas <span className={styles.version}>v2.6.0</span></h3>
                 <p>
                   The redesigned Desktop workspace opens in <strong>Atlas</strong> with a persistent <strong>Folders</strong> popover, custom flight names, and a <strong>Landmark Shots</strong> rail. Click any map point to drop a pin, toggle per-pass camera view cones, and browse keyframe pass cards sorted by Centered, Smoothest, or Longest—falling back to 250 m proximity matches for <code>.SRT</code> clips.
@@ -250,18 +256,12 @@ export default function HomePage() {
                   Open any shot in <strong>Player</strong> to scrub Side-by-Side, Picture-in-Picture, or 3D maps with J/K/L playback speed, <strong>Save Still Frame</strong>, and a zoomable timeline. Expand collapsible <strong>Shots</strong> (DaVinci Resolve CSV, Final Cut Pro FCPXML, telemetry JSON) and <strong>Map Studio</strong> inspectors for live styling, reusable <code>.dronepath.json</code> presets, and single-clip or whole-flight batch rendering.
                 </p>
               </div>
-              <div>
-                <h3>Hide your launch location in Share &amp; Connect <span className={styles.version}>v2.6.0</span></h3>
-                <p>
-                  Switch to <strong>Share &amp; Connect</strong> to export all flights, the current Atlas filter, tagged clips, or selected flights to GPX, GeoJSON, KML, KMZ, or standalone HTML web maps with a live 0–250 m launch-privacy preview (50 m recommended) that automatically disables camera cones while redaction is active. In the same workspace, manage Allowed Folders and copy one-click JSON or Codex snippets for <strong>Connect AI Assistants</strong>.
-                </p>
-              </div>
             </div>
             <ul className={styles.secondary}>
-              <li><strong>Localized offline manual</strong> <span className={styles.version}>v2.6.0</span> – Read the offline user manual in English, German, Spanish, French, or Japanese inside the Desktop app.</li>
+              <li><strong>Launch-privacy redaction &amp; AI setup</strong> <span className={styles.version}>v2.6.0</span> – Export multi-flight tracks or standalone HTML maps in Share &amp; Connect with a live 0–250 m launch-privacy preview, and copy one-click MCP setup snippets.</li>
               <li><strong>Custom flight names everywhere</strong> <span className={styles.version}>v2.6.0</span> – Name flights in Atlas and see them across search, Player breadcrumbs, Share &amp; Connect pickers, CLI, and MCP queries.</li>
+              <li><strong>Localized offline manual</strong> <span className={styles.version}>v2.6.0</span> – Read the offline user manual in English, German, or Spanish inside the Desktop app.</li>
               <li><strong>Zoomable timeline &amp; framing lane</strong> <span className={styles.version}>v2.4.2 · v2.5.0</span> – Zoom and pan the timeline with dynamic filmstrip stills, shot details, sharpness analysis, and a Distance from frame center lane.</li>
-              <li><strong>3D buildings, forests &amp; camera view</strong> <span className={styles.version}>v2.0.0 · v2.3.0 · v2.4.0</span> – Replay flights in 3D over satellite imagery and terrain with OpenStreetMap buildings and trees, plus live camera view footprints on 2D maps.</li>
             </ul>
           </div>
         </div>
@@ -379,7 +379,7 @@ export default function HomePage() {
               </div>
               <h3>MCP server</h3>
               <p>
-                The local Model Context Protocol (MCP) server gives Claude Desktop, Cursor, and other AI assistants 14 tools on Windows, Linux, and macOS. They can search footage, score sharpness, inspect frames, export timeline markers, and render overlays while the raw video stays on your computer.
+                The local Model Context Protocol (MCP) server gives Claude Desktop, Cursor, and other AI assistants 15 tools on Windows, Linux, and macOS. They can search footage, score sharpness, inspect frames and contact sheets, export timeline markers, and render overlays while the raw video stays on your computer.
               </p>
               <Link href="/mcp/" className="card-link">
                 <span>Explore MCP server</span>

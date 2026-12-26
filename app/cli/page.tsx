@@ -57,9 +57,16 @@ const renderExamples: TerminalExample[] = [
 
 const keyframeExample: TerminalExample[] = [
   {
+    note: 'Extract keyframes with telemetry and sharpness scores',
     command: 'drone-path extract-frame "flight.mp4" --at 2.5,f90 --max-width 640 --sharpness --json',
     processing: 'Seeking to 2.5 s and frame 90 and scoring luminance sharpness…',
     result: 'Extracted 2 JPEGs with telemetry snapshots and sharpness scores',
+  },
+  {
+    note: 'Generate a tiled JPEG contact sheet with burned-in timestamps',
+    command: 'drone-path contact-sheet "flight.mp4" --cols 4 --rows 3 --tile-width 480 --json',
+    processing: 'Sampling 12 evenly spaced tiles in one FFmpeg pass…',
+    result: 'Wrote flight_sheet.jpg (1920x810, 4x3)',
   },
 ];
 
@@ -343,11 +350,11 @@ export default function CliPage() {
             </div>
 
             <div className="card">
-              <h3>Extract keyframes and score sharpness</h3>
+              <h3>Extract keyframes, contact sheets &amp; sharpness</h3>
               <p>
-                Extract JPEGs at an exact time in seconds (<span className="inline-code">2.5</span>) or by a zero-based frame number (<span className="inline-code">f90</span>). The CLI seeks directly without decoding earlier groups of pictures (GOPs). With <span className="inline-code">--json</span>, each entry includes frame dimensions and the nearest telemetry snapshot (<span className="inline-code">lat</span>, <span className="inline-code">lon</span>, <span className="inline-code">altRelM</span>, <span className="inline-code">altAbsM</span>, <span className="inline-code">speedMps</span>, <span className="inline-code">headingDeg</span>, gimbal angles, ISO, and shutter). Add <span className="inline-code">--sharpness</span> to score decoded luminance before JPEG compression.
+                Extract JPEGs at an exact time in seconds (<span className="inline-code">2.5</span>) or by a zero-based frame number (<span className="inline-code">f90</span>) with <span className="inline-code">extract-frame</span>—seeking directly without decoding earlier GOPs and optionally scoring luminance sharpness (<span className="inline-code">--sharpness</span>). Or run <span className="inline-code">contact-sheet</span> to tile evenly spaced frames across a clip or time range (<span className="inline-code">--from</span>/<span className="inline-code">--to</span>, <span className="inline-code">--cols</span>/<span className="inline-code">--rows</span>, <span className="inline-code">--tile-width</span>) with optional timestamps.
               </p>
-              <TerminalDemo label="Extract keyframes example" examples={keyframeExample} />
+              <TerminalDemo label="Extract keyframes and contact sheet examples" examples={keyframeExample} />
             </div>
           </div>
         </div>
