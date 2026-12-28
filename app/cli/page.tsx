@@ -78,6 +78,12 @@ const archiveExamples: TerminalExample[] = [
     result: 'Archive index updated',
   },
   {
+    note: 'Export photo locations as GPX waypoints',
+    command: 'drone-path archive export-tracks photos.gpx --media-type photo',
+    processing: 'Reading geotagged photos from the archive…',
+    result: 'Wrote photos.gpx',
+  },
+  {
     note: 'Group clips into inferred flights (includes custom flight names set in Desktop)',
     command: 'drone-path archive list --group-by flight',
     processing: 'Grouping clips by flight…',
@@ -366,7 +372,7 @@ export default function CliPage() {
             <p className="section-kicker">Footage library</p>
             <h2 id="archive-heading">Organize and search your drone footage by location</h2>
             <p>
-              <span className="inline-code">drone-path archive</span> updates a local index as clips are added or changed. It uses Node 24&apos;s built-in <span className="inline-code">node:sqlite</span> without native addons. Indexed clips stay searchable when you unplug a drive, with <span className="inline-code">offline</span> or <span className="inline-code">online</span> status.
+              <span className="inline-code">drone-path archive</span> indexes MP4 videos and DJI photos (JPEG and DNG) in a local SQLite database. Search by location even when the drive is offline. Use <span className="inline-code">--media-type photo</span> to find just photos or export their locations as GPX waypoints or GeoJSON and KML points.
             </p>
           </div>
 
