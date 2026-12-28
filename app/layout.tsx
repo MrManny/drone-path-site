@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: '/images/app-archive-workspace.jpg',
         width: 1600,
         height: 950,
-        alt: 'Drone Path Desktop Archive with date-grouped flight rows and recording-start bubbles on a satellite map',
+        alt: 'Atlas listing three DJI photos and two videos beside a satellite map with photo thumbnails',
       },
     ],
   },

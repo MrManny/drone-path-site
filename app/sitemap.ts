@@ -42,6 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1.0,
       images: [
+        `${baseUrl}/images/app-archive-compact.jpg`,
+        `${baseUrl}/images/app-review-photo.jpg`,
         `${baseUrl}/images/app-archive-workspace.jpg`,
         `${baseUrl}/images/app-archive-point-search.jpg`,
         `${baseUrl}/images/app-share-connect.jpg`,
@@ -61,6 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/images/app-share-connect.jpg`,
         `${baseUrl}/images/app-review-3d-trees.jpg`,
         `${baseUrl}/images/app-review-split.jpg`,
+        `${baseUrl}/images/app-review-photo.jpg`,
         `${baseUrl}/images/app-review-overlay.jpg`,
         `${baseUrl}/images/app-review-map-appearance.jpg`,
         `${baseUrl}/images/app-export-form.jpg`,

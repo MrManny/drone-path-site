@@ -32,7 +32,7 @@ const mcpFaq: FaqItem[] = [
   {
     question: 'Can the AI fly or control my drone?',
     answer:
-      'No. Drone Path works only with recorded footage. It reads telemetry from existing video files and has no connection to the drone or controller.',
+      'No. Drone Path works only with recorded footage. It reads telemetry from existing videos and photos and has no connection to the drone or controller.',
   },
   {
     question: 'How do I add it to Claude Desktop or Cursor?',
@@ -128,7 +128,7 @@ export default function McpPage() {
           <figure className="media-figure section-media">
             <ExpandableScreenshot
               src="/images/app-archive-workspace.jpg"
-              alt="Drone Path Desktop Archive with date-grouped flight rows and recording-start bubbles on a satellite map"
+              alt="Atlas listing three DJI photos and two videos beside a satellite map with photo thumbnails"
               width={1600}
               height={950}
               loading="lazy"
@@ -146,7 +146,7 @@ export default function McpPage() {
             <p className="section-kicker">Tool catalog</p>
             <h2 id="tools-heading">The 15 MCP tools</h2>
             <p>
-              Use these tools to index clips, search by location or shot type, and analyze or query sharpness over time. You can also inspect telemetry and frames, export markers for video editors, or render map overlays.
+              Filter archive searches with <code>mediaType</code> (<code>photo</code>, <code>video</code>, or <code>all</code>). For photos, omit segment and smoothness filters. Pass a JPEG or DNG path in <code>videoPath</code> to inspect its metadata with <code>clip_get_telemetry</code>.
             </p>
           </div>
 
@@ -163,32 +163,32 @@ export default function McpPage() {
               <tbody>
                 <tr>
                   <th scope="row"><code>archive_scan</code></th>
-                  <td>Index MP4 folders into the SQLite archive</td>
+                  <td>Index MP4 videos and DJI photos (JPEG/DNG) in SQLite</td>
                   <td><code>dirs</code>, <code>recurse?</code>, <code>prune?</code>, <code>limit?</code>, <code>offset?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_clips</code></th>
-                  <td>List matching indexed clips without tracks, 100 per page by default</td>
-                  <td><code>bbox?</code>, <code>after?</code>/<code>afterMs?</code>, <code>before?</code>/<code>beforeMs?</code>, <code>minDistanceM?</code>, <code>availability?</code>, <code>segmentType?</code>, <code>minSmoothness?</code>, <code>tags?</code>, <code>limit?</code>, <code>offset?</code></td>
+                  <td>List matching indexed videos and photos without tracks, 100 per page by default</td>
+                  <td><code>bbox?</code>, <code>after?</code>/<code>afterMs?</code>, <code>before?</code>/<code>beforeMs?</code>, <code>minDistanceM?</code>, <code>availability?</code>, <code>mediaType?</code>, <code>segmentType?</code>, <code>minSmoothness?</code>, <code>tags?</code>, <code>limit?</code>, <code>offset?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_flights</code></th>
-                  <td>List matching clips grouped into inferred flights (including custom flight names)</td>
+                  <td>List matching videos and photos grouped into inferred flights (including custom flight names)</td>
                   <td>Same filter fields as <code>archive_list_clips</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_find_at_point</code></th>
-                  <td>Find clips passing near or viewing a coordinate</td>
-                  <td><code>lat</code>, <code>lon</code>, <code>radiusM?</code>, <code>includeGaze?</code></td>
+                  <td>Find videos or photos taken near or looking at a coordinate</td>
+                  <td><code>lat</code>, <code>lon</code>, <code>radiusM?</code>, <code>includeGaze?</code>, <code>mediaType?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_find_shots_at_point</code></th>
-                  <td>Find continuous camera-view shot ranges covering a coordinate</td>
-                  <td><code>lat</code>, <code>lon</code>, <code>minDurationSec?</code>, <code>segmentType?</code>, <code>minSmoothness?</code>, <code>sortBy?</code> (<code>duration</code> | <code>smoothness</code> | <code>closest-to-center</code>), <code>availability?</code>, <code>tags?</code>, <code>limit?</code>, <code>offset?</code></td>
+                  <td>Find video passes or photos showing a coordinate</td>
+                  <td><code>lat</code>, <code>lon</code>, <code>minDurationSec?</code>, <code>segmentType?</code>, <code>minSmoothness?</code>, <code>sortBy?</code> (<code>duration</code> | <code>smoothness</code> | <code>closest-to-center</code>), <code>availability?</code>, <code>mediaType?</code>, <code>tags?</code>, <code>limit?</code>, <code>offset?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>archive_list_segments</code></th>
-                  <td>List kinematic shot segments ordered by smoothness</td>
+                  <td>List video segments by smoothness (rejects photo-only searches)</td>
                   <td>Same filter fields as <code>archive_list_clips</code></td>
                 </tr>
                 <tr>
@@ -213,7 +213,7 @@ export default function McpPage() {
                 </tr>
                 <tr>
                   <th scope="row"><code>clip_get_telemetry</code></th>
-                  <td>Probe a clip and return telemetry summary, shot segments, and sampled track records</td>
+                  <td>Read video or photo telemetry, including shot segments for videos</td>
                   <td><code>videoPath</code>, <code>includeSamples?</code>, <code>maxSamples?</code> (1–2000)</td>
                 </tr>
                 <tr>
@@ -296,7 +296,7 @@ export default function McpPage() {
                   <tr>
                     <th scope="row"><code>DRONE_PATH_MCP_ALLOW_OVERWRITE</code></th>
                     <td>Optional (<span className="inline-code">1</span> / <span className="inline-code">true</span>)</td>
-                    <td>Allow <span className="inline-code">export_markers</span> and <span className="inline-code">render_map_video</span> to overwrite existing files</td>
+                    <td>Allow <span className="inline-code">clip_extract_keyframes</span>, <span className="inline-code">clip_extract_contact_sheet</span>, <span className="inline-code">export_markers</span>, and <span className="inline-code">render_map_video</span> to overwrite existing files</td>
                   </tr>
                 </tbody>
               </table>
@@ -348,7 +348,7 @@ export default function McpPage() {
             <article className="card">
               <h3>Archive protection and overwrite rules</h3>
               <p>
-                Archive queries return only clips inside the allowed roots. Tools cannot overwrite the SQLite archive database or its <span className="inline-code">-wal</span>, <span className="inline-code">-shm</span>, and <span className="inline-code">-journal</span> files. <span className="inline-code">export_markers</span> and <span className="inline-code">render_map_video</span> overwrite other files only when you set <span className="inline-code">DRONE_PATH_MCP_ALLOW_OVERWRITE=1</span>. <span className="inline-code">archive_get_sharpness</span> (<span className="inline-code">outPath</span>) never overwrites an existing file. <span className="inline-code">render_map_video</span> accepts up to 10 recordings per call.
+                Archive queries return only clips inside the allowed roots. Tools cannot overwrite the SQLite archive database or its <span className="inline-code">-wal</span>, <span className="inline-code">-shm</span>, and <span className="inline-code">-journal</span> files. <span className="inline-code">clip_extract_keyframes</span>, <span className="inline-code">clip_extract_contact_sheet</span>, <span className="inline-code">export_markers</span>, and <span className="inline-code">render_map_video</span> overwrite other files only when you set <span className="inline-code">DRONE_PATH_MCP_ALLOW_OVERWRITE=1</span>. <span className="inline-code">archive_get_sharpness</span> (<span className="inline-code">outPath</span>) never overwrites an existing file. <span className="inline-code">render_map_video</span> accepts up to 10 recordings per call.
               </p>
             </article>
           </div>

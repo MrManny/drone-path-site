@@ -18,7 +18,7 @@ export const metadata: Metadata = createPageMetadata({
     url: '/images/app-archive-workspace.jpg',
     width: 1600,
     height: 950,
-    alt: 'Drone Path Atlas workspace with compact flight rows, search and availability pills, and recording-start bubbles on a satellite map',
+    alt: 'Atlas listing three DJI photos and two videos beside a satellite map with photo thumbnails',
   },
 });
 
@@ -46,7 +46,7 @@ const desktopFaq: FaqItem[] = [
   {
     question: 'Do I need to install FFmpeg?',
     answer:
-      'No. The desktop app ships with FFmpeg and FFprobe. Map video export uses Google Chrome or Microsoft Edge when installed and falls back to Electron’s bundled browser when none is configured.',
+      'No. The desktop app ships with FFmpeg and FFprobe. Map videos render locally with native Canvas.',
   },
   {
     question: 'How do I add the flight map to my edit?',
@@ -97,12 +97,12 @@ export default function DesktopPage() {
           <figure className="media-figure">
             <ExpandableScreenshot
               src="/images/app-archive-workspace.jpg"
-              alt="Drone Path Atlas workspace with compact flight rows, search and availability pills, and recording-start bubbles on a satellite map"
+              alt="Atlas listing three DJI photos and two videos beside a satellite map with photo thumbnails"
               width={1600}
               height={950}
             />
             <figcaption className="media-caption">
-              Atlas workspace: compact two-line flight rows, search and availability pills, persistent <strong>Folders</strong> control, and a satellite map with recording-start bubbles.
+              Atlas groups photos and videos into flights by time and location. Each thumbnail marks where the drone took the photo.
             </figcaption>
           </figure>
         </div>
@@ -111,11 +111,36 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="archive-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Atlas · Redesigned in v2.6.0</p>
-            <h2 id="archive-heading">Find recordings and landmark shots on the map</h2>
+            <p className="section-kicker">Atlas · Photo support in v2.8.0</p>
+            <h2 id="archive-heading">Find photos and videos on the map</h2>
             <p>
               Add footage from local folders and external drives via the persistent <strong>Folders</strong> popover. Name flights, filter by tags or map bounds, or drop a pin to find every pass that framed a landmark.
             </p>
+          </div>
+
+          <div className="split-block" style={{ marginBottom: '40px' }}>
+            <figure className="media-figure">
+              <ExpandableScreenshot
+                src="/images/app-review-photo.jpg"
+                alt="Player showing a JPEG of rolling hills beside the drone’s position on the map"
+                width={1440}
+                height={900}
+                loading="lazy"
+              />
+              <figcaption className="media-caption">
+                A photo pin marks the drone’s position, not the subject.
+              </figcaption>
+            </figure>
+
+            <div className="split-copy">
+              <h3>Browse photos from a flight</h3>
+              <p>
+                Add a folder of DJI JPEGs, DNGs, and MP4s. Choose <strong>Photos</strong> in Atlas and zoom in to see individual thumbnails. Open a JPEG in <strong>Player</strong> to see the full image. Atlas indexes DNG metadata, but Player needs a JPEG to display the photo.
+              </p>
+              <p>
+                Export photo locations as GPX waypoints or GeoJSON and KML points. If a flight contains just one photo, launch redaction removes its only point.
+              </p>
+            </div>
           </div>
 
           <div className="split-block split-block-reverse">
@@ -158,7 +183,7 @@ export default function DesktopPage() {
             <p className="section-kicker">Player workspace · Redesigned in v2.6.0</p>
             <h2 id="review-views-heading">Review footage beside a 2D or 3D flight map</h2>
             <p>
-              Open any recording from Atlas (or press <kbd>Ctrl+O</kbd>) to enter <strong>Player</strong> with a flight clip switcher breadcrumb, responsive layouts, offline metadata mode for disconnected drives, and collapsible <strong>Shots</strong> and <strong>Map Studio</strong> inspectors.
+              Open a video from Atlas (or press <kbd>Ctrl+O</kbd>) to enter <strong>Player</strong> with a flight clip switcher breadcrumb, responsive layouts, offline metadata mode for disconnected drives, and collapsible <strong>Shots</strong> and <strong>Map Studio</strong> inspectors.
             </p>
           </div>
 
@@ -178,7 +203,7 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Side-by-side footage, unified timeline &amp; Shots inspector</h3>
               <p>
-                Switch clips within a flight from the Player breadcrumb, scrub with <strong>J/K/L</strong> playback speed controls, capture frames with <strong>Save Still Frame</strong>, or expand <strong>Shots</strong> to export DaVinci Resolve CSV, Final Cut Pro FCPXML, and telemetry JSON.
+                Switch clips within a flight from the Player breadcrumb, capture frames with <strong>Save Still Frame</strong>, or expand <strong>Shots</strong> to export DaVinci Resolve CSV, Final Cut Pro FCPXML, and telemetry JSON.
               </p>
               <ul className="feature-list">
                 <li><strong>Zoomable unified timeline:</strong> Zoom and pan with dynamic filmstrip stills, consistent motion icons, hover/focus shot details, opt-in <strong>Analyze Sharpness</strong>, and a <strong>Distance from frame center</strong> lane when opened from <strong>Landmark Shots</strong>.</li>
@@ -220,7 +245,7 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-camera-view.jpg"
-                alt="Drone Path Player showing the estimated camera view footprint and sightline in blue on the 2D map beside the footage"
+                alt="Drone Path Player showing the estimated camera footprint and sightline on the 2D map beside the footage"
                 width={1440}
                 height={900}
               />
@@ -256,12 +281,12 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-3d-trees.jpg"
-                alt="Drone Path Player showing autumn forest footage beside a tilted 3D replay map with OpenStreetMap buildings and trees above the timeline"
+                alt="Drone Path Player showing autumn forest footage beside a tilted 3D replay map with trees above the timeline"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>3D Player:</strong> footage beside a tilted 3D map of OpenStreetMap trees and buildings on real terrain, in sync with the timeline.
+                <strong>3D Player:</strong> footage beside a tilted 3D map with OpenStreetMap trees on real terrain, in sync with the timeline.
               </figcaption>
             </figure>
           </div>
@@ -368,7 +393,7 @@ export default function DesktopPage() {
                 <tbody>
                   <tr>
                     <th scope="row"><kbd className="kbd">Space</kbd> / <kbd className="kbd">K</kbd></th>
-                    <td>Play or pause playback (use <kbd className="kbd">J</kbd> / <kbd className="kbd">K</kbd> / <kbd className="kbd">L</kbd> for shuttle speed controls)</td>
+                    <td>Play or pause playback</td>
                   </tr>
                   <tr>
                     <th scope="row"><kbd className="kbd">Left</kbd> / <kbd className="kbd">Right</kbd> or <kbd className="kbd">,</kbd> / <kbd className="kbd">.</kbd></th>

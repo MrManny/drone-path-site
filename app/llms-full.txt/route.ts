@@ -23,7 +23,7 @@ Drone Path uses embedded DJI telemetry to render a flight map video with the sam
 
 ### Platform Support
 
-- **Desktop app:** Windows (NSIS / portable) and Linux (AppImage). Ships with bundled FFmpeg and FFprobe; video export uses Google Chrome or Microsoft Edge when installed and falls back to Electron's bundled browser when none is configured. Offline user manual localized in English, German, and Spanish.
+- **Desktop app:** Windows (NSIS / portable) and Linux (AppImage). Ships with bundled FFmpeg and FFprobe; map videos render locally with native Canvas. Offline user manual localized in English, German, and Spanish.
 - **CLI & spatial archive:** Windows, Linux, and macOS on Node.js 24 or 26 with bundled FFmpeg & FFprobe.
 - **MCP server:** Windows, Linux, and macOS over stdio JSON-RPC 2.0.
 
@@ -47,10 +47,11 @@ Archive and synchronized flight-map review player for Windows and Linux:
 - **Recording-start bubbles:** Small halos remain visible as map clusters expand into tracks. Each bubble marks the recording's first GPS position; recordings without GPS have none. Hover or Tab to highlight a start, then click or press Enter or Space to select it. Numbered bubbles zoom into nearby starts or open a recording chooser for coincident starts.
 
 - **Atlas workspace (Redesigned in v2.6.0):** The app opens in **Atlas** with a persistent **Folders** popover across all modes, a non-blocking indexing status strip (OK, No GPS, Error counts with expandable warnings), compact two-line flight rows, custom flight names, and an Atlas toolbar with search, sort, availability pills, **Sync with map**, and a floating **Filters** popover (duration, GPS, date range, location/folder, current map view). Tag recordings with autocomplete, click tag chips to require multiple tags, and hover or focus a row for eight preview stills. **Landmark Shots** lets you click any map point to drop a pin, toggle per-pass **Camera view cones**, and browse keyframe pass cards sorted by **Centered**, **Smoothest**, or **Longest** (with offline placeholders and 250 m proximity fallback for \`.SRT\` clips).
-- **Unified Player & Map Studio (Redesigned in v2.6.0):** Opening a recording enters **Player** with a flight clip switcher breadcrumb, responsive **Side-by-Side**, **PiP**, and **Hidden** map layouts (\`M\` / \`P\`), offline metadata mode for disconnected drives, **J/K/L** playback speed and **Save Still Frame**, a zoomable timeline with consistent motion icons, opt-in **Sharpness** analysis, and a **Distance from frame center** lane when opened from **Landmark Shots**, plus collapsible **Shots** (DaVinci Resolve CSV, Final Cut Pro FCPXML, telemetry JSON) and **Map Studio** inspectors. Inside **Map Studio**, save reusable \`.dronepath.json\` presets, live-preview basemap, camera, zoom, trail color, and HUD settings (\`Arrow\` or \`Degrees\` heading), export sidecar tracks (\`.gpx\`, \`.kml\`, \`.kmz\`, \`.geojson\`), and run single-clip or whole-flight sequential batch renders with per-clip progress, safe cancellation, and failed-item retry.
+- **DJI photos (v2.8.0):** Atlas indexes JPEG and DNG metadata alongside MP4 videos. Filter by **Photos** or **Videos**. Zoom in to see individual photo locations. Player displays JPEGs beside their GPS position, not DNG images.
+- **Unified Player & Map Studio (Redesigned in v2.6.0):** Opening a video enters **Player** with a flight clip switcher breadcrumb, responsive **Side-by-Side**, **PiP**, and **Hidden** map layouts (\`M\` / \`P\`), offline metadata mode for disconnected drives, **Save Still Frame**, a zoomable timeline with consistent motion icons, opt-in **Sharpness** analysis, and a **Distance from frame center** lane when opened from **Landmark Shots**, plus collapsible **Shots** (DaVinci Resolve CSV, Final Cut Pro FCPXML, telemetry JSON) and **Map Studio** inspectors. Inside **Map Studio**, save reusable \`.dronepath.json\` presets, live-preview basemap, camera, zoom, trail color, and HUD settings (\`Arrow\` or \`Degrees\` heading), export sidecar tracks (\`.gpx\`, \`.kml\`, \`.kmz\`, \`.geojson\`), and run single-clip or whole-flight sequential batch renders with per-clip progress, safe cancellation, and failed-item retry.
 - **Share & Connect (New in v2.6.0):** Export **All flights**, **Current Atlas filter**, **By tag**, or **Selected flights** to GPX, GeoJSON, KML, KMZ, or standalone HTML web maps with a live **Hide Takeoff & Landing Zones** launch-privacy preview (0–250 m slider, default 0 m, 50 m recommended, inline warning when all points are redacted, and automatic camera-cone disabling while redaction is active). In **Connect AI Assistants**, manage persistent **Allowed Folders** with safety guardrails and copy one-click JSON Config or Codex setup snippets backed by the bundled offline MCP launcher.
 - **3D flight replay & Camera view:** Switch the Player map to **3D** to follow the flight over EOxCloudless satellite imagery and Mapterhorn terrain with Overview and Follow cameras, ground-relative altitude, orbit/tilt/zoom controls, and an opt-in OpenStreetMap **Buildings & trees** overlay. Turn on **Camera view** to draw the estimated ground footprint and sightline on the 2D map (direction cue in 3D). Choose **View → Live telemetry** to place live Speed and Altitude readouts below the map toolbar, on the map, or on the footage.
-- **Keyboard shortcuts:** \`Space\`/\`K\` (play/pause), \`J\`/\`K\`/\`L\` (shuttle speed), \`Left\`/\`Right\` or \`,\`/\`.\` (1 frame), \`Shift+Left\`/\`Shift+Right\` (1 second), \`[\`/\`]\` (previous/next shot), \`Home\`/\`End\`, \`Page Up\`/\`Page Down\` (pan focused timeline), \`0\` (fit focused timeline), \`Esc\` (close menus/dialogs or clear Landmark Shots pin), \`M\` (cycle layout), \`P\` (PiP), \`+\`/\`-\` (2D zoom 2–19 or 3D camera zoom), \`Ctrl+O\` (open), \`Alt\`/\`Alt+F\`/\`Alt+V\`/\`Alt+H\` (menu bar), plus \`Up\`/\`Down\`/\`Enter\` in Atlas, arrow keys/\`Enter\`/\`Esc\` in **Landmark Shots**, and \`Left\`/\`Right\`/\`Home\`/\`End\` on the split-view divider.
+- **Keyboard shortcuts:** \`Space\`/\`K\` (play/pause), \`Left\`/\`Right\` or \`,\`/\`.\` (1 frame), \`Shift+Left\`/\`Shift+Right\` (1 second), \`[\`/\`]\` (previous/next shot), \`Home\`/\`End\`, \`Page Up\`/\`Page Down\` (pan focused timeline), \`0\` (fit focused timeline), \`Esc\` (close menus/dialogs or clear Landmark Shots pin), \`M\` (cycle layout), \`P\` (PiP), \`+\`/\`-\` (2D zoom 2–19 or 3D camera zoom), \`Ctrl+O\` (open), \`Alt\`/\`Alt+F\`/\`Alt+V\`/\`Alt+H\` (menu bar), plus \`Up\`/\`Down\`/\`Enter\` in Atlas, arrow keys/\`Enter\`/\`Esc\` in **Landmark Shots**, and \`Left\`/\`Right\`/\`Home\`/\`End\` on the split-view divider.
 
 ---
 
@@ -105,11 +106,14 @@ Generates a tiled JPEG contact sheet across a clip or time range (\`--from\`, \`
 
 ### Spatial Archive (\`node:sqlite\`)
 
+Use \`--media-type photo\`, \`video\`, or \`all\` (default) for searches and map or track exports. Geotagged photos become GPX waypoints or GeoJSON and KML points.
+
 \`\`\`sh
 # 1. Index a footage folder recursively (skips unchanged files and *_map.mp4 outputs)
 drone-path archive scan /path/to/footage --recurse --json
 
-# 2. Query clips grouped into inferred flights or ranked by kinematic shot smoothness
+# 2. List photos, group recordings by flight, or filter videos by shot smoothness
+drone-path archive list --media-type photo --json
 drone-path archive list --group-by flight
 drone-path archive list --segment-type smooth-glide --min-smoothness 0.8 --json
 
@@ -129,6 +133,7 @@ drone-path archive shots-at 46.7554,14.4532 --min-duration 4 --min-smoothness 0.
 drone-path archive export-markers shots.csv --segment-type smooth-glide
 drone-path archive export-map flights.html --include-gaze --redact-launch 150
 drone-path archive export-tracks flights.gpx --redact-launch 150
+drone-path archive export-tracks photos.gpx --media-type photo
 \`\`\`
 
 - **Kinematic shot segmentation:** Classifies segments into \`takeoff\`, \`landing\`, \`hover\`, \`smooth-glide\`, \`orbit\`, \`gimbal-reveal\`, and \`reposition\` with smoothness scores from 0 to 1.
@@ -169,7 +174,7 @@ The Model Context Protocol server runs locally and uses JSON-RPC 2.0 over stdio.
 
 - \`--allow-root <dir...>\` (Required): One or more existing directories confining all tool inputs and outputs (verified canonically via \`realpath\` after resolving symlinks and \`..\` segments)
 - \`--archive-db <path>\` (Optional): Override the default per-user SQLite archive database path
-- \`DRONE_PATH_MCP_ALLOW_OVERWRITE\` (Optional: \`1\` / \`true\`): Allow \`export_markers\` and \`render_map_video\` to overwrite existing files
+- \`DRONE_PATH_MCP_ALLOW_OVERWRITE\` (Optional: \`1\` / \`true\`): Allow \`clip_extract_keyframes\`, \`clip_extract_contact_sheet\`, \`export_markers\`, and \`render_map_video\` to overwrite existing files
 
 ### Safety Boundaries
 
@@ -180,17 +185,19 @@ The Model Context Protocol server runs locally and uses JSON-RPC 2.0 over stdio.
 
 ### Fifteen Exposed MCP Tools
 
-1. \`archive_scan\`: Index MP4 folders into the SQLite archive (\`dirs\`, \`recurse?\`, \`prune?\`, \`limit?\`, \`offset?\`)
-2. \`archive_list_clips\`: List matching indexed clips (\`bbox?\`, \`after?\`/\`afterMs?\`, \`before?\`/\`beforeMs?\`, \`minDistanceM?\`, \`availability?\`, \`segmentType?\`, \`minSmoothness?\`, \`tags?\`, \`limit?\` (default 100, up to 1000), \`offset?\`; results omit tracks)
-3. \`archive_list_flights\`: List matching clips grouped into inferred flights, including custom flight names (same filter fields as \`archive_list_clips\`)
-4. \`archive_find_at_point\`: Find clips passing near or viewing a coordinate (\`lat\`, \`lon\`, \`radiusM?\`, \`includeGaze?\`)
-5. \`archive_find_shots_at_point\`: Find continuous camera-view shot ranges covering a coordinate (\`lat\`, \`lon\`, \`minDurationSec?\`, \`segmentType?\`, \`minSmoothness?\`, \`sortBy?\` (\`duration\` | \`smoothness\` | \`closest-to-center\`), \`availability?\`, \`tags?\`, \`limit?\`, \`offset?\`)
-6. \`archive_list_segments\`: List kinematic shot segments ordered by smoothness (same filter fields as \`archive_list_clips\`)
+Set \`mediaType\` to \`photo\`, \`video\`, or \`all\` in archive searches. For photos, omit segment and smoothness filters. Pass the JPEG or DNG path in \`videoPath\` to \`clip_get_telemetry\`.
+
+1. \`archive_scan\`: Index MP4 videos and DJI photos (JPEG/DNG) in SQLite (\`dirs\`, \`recurse?\`, \`prune?\`, \`limit?\`, \`offset?\`)
+2. \`archive_list_clips\`: List matching indexed videos and photos (\`bbox?\`, \`after?\`/\`afterMs?\`, \`before?\`/\`beforeMs?\`, \`minDistanceM?\`, \`availability?\`, \`mediaType?\`, \`segmentType?\`, \`minSmoothness?\`, \`tags?\`, \`limit?\` (default 100, up to 1000), \`offset?\`; results omit tracks)
+3. \`archive_list_flights\`: List matching videos and photos grouped into inferred flights, including custom flight names (same filter fields as \`archive_list_clips\`)
+4. \`archive_find_at_point\`: Find videos or photos taken near or looking at a coordinate (\`lat\`, \`lon\`, \`radiusM?\`, \`includeGaze?\`, \`mediaType?\`)
+5. \`archive_find_shots_at_point\`: Find video passes or photos showing a coordinate (\`lat\`, \`lon\`, \`minDurationSec?\`, \`segmentType?\`, \`minSmoothness?\`, \`sortBy?\` (\`duration\` | \`smoothness\` | \`closest-to-center\`), \`availability?\`, \`mediaType?\`, \`tags?\`, \`limit?\`, \`offset?\`)
+6. \`archive_list_segments\`: List video segments by smoothness (same filters as \`archive_list_clips\`, except \`mediaType: "photo"\` is not supported)
 7. \`archive_tag_clip\`: Add tags to an indexed recording and return its current tags (\`clipPath\`, \`tags\`)
 8. \`archive_untag_clip\`: Remove tags from an indexed recording and return its current tags (\`clipPath\`, \`tags\`)
 9. \`archive_analyze_sharpness\`: Opt in to clip-wide sharpness analysis and cache the timeline in SQLite (\`videoPath\`, \`mode?\`, \`analysisWidth?\`, \`minEdgeCoverage?\`, \`force?\`)
 10. \`archive_get_sharpness\`: Query stored sharpness timelines offline (bounded) or export full NDJSON (\`videoPath\`, \`mode?\`, \`startSec?\`, \`endSec?\`, \`limit?\`, \`offset?\`, \`outPath?\`)
-11. \`clip_get_telemetry\`: Probe a clip and return telemetry summary, shot segments, and sampled track records (\`videoPath\`, \`includeSamples?\`, \`maxSamples?\` 1–2000)
+11. \`clip_get_telemetry\`: Read video or photo telemetry, including shot segments for videos (\`videoPath\`, \`includeSamples?\`, \`maxSamples?\` 1–2000)
 12. \`clip_extract_keyframes\`: Extract JPEG keyframes, telemetry snapshots, and optional sharpness scores (\`videoPath\`, \`at\`, \`maxWidth?\`, \`outDir?\`, \`sharpness?\`)
 13. \`clip_extract_contact_sheet\`: Generate a tiled JPEG contact sheet with optional timestamp labels and per-tile metadata (\`videoPath\`, \`fromSec?\`, \`toSec?\`, \`cols?\`, \`rows?\`, \`tileWidth?\`, \`timestamps?\`, \`outPath?\`)
 14. \`export_markers\`: Write DaVinci Resolve CSV or FCPXML markers from explicit ranges or archive filters (\`outputPath\`, \`ranges?\` or \`filters?\`)

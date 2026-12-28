@@ -51,7 +51,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.7.1',
+  softwareVersion: '2.8.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -71,6 +71,8 @@ const softwareJsonLd = {
     url: 'https://github.com/MrManny',
   },
   screenshot: [
+    'https://dronepath.dev/images/app-archive-compact.jpg',
+    'https://dronepath.dev/images/app-review-photo.jpg',
     'https://dronepath.dev/images/app-archive-workspace.jpg',
     'https://dronepath.dev/images/app-archive-point-search.jpg',
     'https://dronepath.dev/images/app-share-connect.jpg',
@@ -80,12 +82,13 @@ const softwareJsonLd = {
     'https://dronepath.dev/images/example-map-topo-hud.jpg',
   ],
   featureList: [
+    'Index DJI JPEG and DNG photos alongside MP4 videos, search by location, and export photo positions as GPX waypoints or GeoJSON and KML points',
     'Extract GPS telemetry from DJI videos: embedded CAM meta (DVTM) and .SRT subtitle files',
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
     'Three-mode Desktop workspace (Atlas, Player, and Share & Connect) with persistent Folders popover, custom flight names, and offline drive support',
     'Landmark Shots camera-gaze finder in Atlas with per-pass camera view cones, Centered/Smoothest/Longest pass cards, and 250 m .SRT proximity fallback',
-    'Unified Player with Side-by-Side, PiP, and 3D maps, J/K/L playback speed, Save Still Frame, zoomable timeline with dynamic filmstrip stills, and collapsible Shots & Markers and Map Studio inspectors',
+    'Player with geotagged JPEG previews, Side-by-Side, PiP, and 3D maps, Save Still Frame, zoomable video timeline, and collapsible Shots & Markers and Map Studio inspectors',
     'Integrated Map Studio inside Player with reusable .dronepath.json presets, live styling, sidecar track exports, and single-clip or whole-flight batch rendering',
     'Share & Connect multi-flight exports (GPX, GeoJSON, KML, KMZ, standalone HTML web maps) with live 0–250 m launch-privacy redaction preview and one-click Connect AI Assistants MCP setup',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings and trees',
@@ -195,7 +198,7 @@ export default function HomePage() {
             <p className="section-kicker">Desktop Archive App (Windows, Linux)</p>
             <h2 id="desktop-archive-heading">Find your flights on a map</h2>
             <p>
-              Add footage from local folders or external drives to a searchable flight library.
+              Add DJI photos and videos from local folders or external drives to a searchable flight library.
             </p>
             <Link href="/desktop/#archive-heading" className={`card-link ${styles.archiveCta}`}>
               <span>Explore Desktop Archive</span>
@@ -239,29 +242,41 @@ export default function HomePage() {
           <div className={styles.highlights}>
             <div className={styles.featured}>
               <div>
-                <h3>Generate video contact sheets <span className={styles.version}>v2.7.0</span></h3>
+                <h3>Map your DJI photos <span className={styles.version}>v2.8.0</span></h3>
                 <p>
-                  Preview an entire clip or time range at a glance as a tiled JPEG contact sheet with optional timestamp overlays in a single fast FFmpeg pass. Run <code>drone-path contact-sheet &lt;video&gt;</code> from the CLI or call <code>clip_extract_contact_sheet</code> over MCP with configurable grid dimensions, time range, and tile width.
+                  Index JPEG and DNG photos alongside your videos. Choose <strong>Photos</strong> in Atlas and zoom in to find a shot. Open a JPEG in Player to see the image and its GPS location side by side.
                 </p>
               </div>
-              <div>
-                <h3>Find landmark shots in Atlas <span className={styles.version}>v2.6.0</span></h3>
-                <p>
-                  The redesigned Desktop workspace opens in <strong>Atlas</strong> with a persistent <strong>Folders</strong> popover, custom flight names, and a <strong>Landmark Shots</strong> rail. Click any map point to drop a pin, toggle per-pass camera view cones, and browse keyframe pass cards sorted by Centered, Smoothest, or Longest—falling back to 250 m proximity matches for <code>.SRT</code> clips.
-                </p>
-              </div>
-              <div>
-                <h3>Review and render in the unified Player <span className={styles.version}>v2.6.0</span></h3>
-                <p>
-                  Open any shot in <strong>Player</strong> to scrub Side-by-Side, Picture-in-Picture, or 3D maps with J/K/L playback speed, <strong>Save Still Frame</strong>, and a zoomable timeline. Expand collapsible <strong>Shots</strong> (DaVinci Resolve CSV, Final Cut Pro FCPXML, telemetry JSON) and <strong>Map Studio</strong> inspectors for live styling, reusable <code>.dronepath.json</code> presets, and single-clip or whole-flight batch rendering.
-                </p>
+              <div className="card-grid-2" style={{ alignItems: 'center' }}>
+                <ExpandableScreenshot
+                  frameClassName={styles.featureMedia}
+                  src="/images/app-archive-compact.jpg"
+                  alt="Atlas filtered to Photos, with three thumbnails marking capture locations on the satellite map"
+                  width={1024}
+                  height={700}
+                  loading="lazy"
+                />
+                <ExpandableScreenshot
+                  frameClassName={styles.featureMedia}
+                  src="/images/app-review-photo.jpg"
+                  alt="Player showing a JPEG of rolling hills beside the drone’s position on the map"
+                  width={1440}
+                  height={900}
+                  loading="lazy"
+                />
               </div>
             </div>
             <ul className={styles.secondary}>
-              <li><strong>Launch-privacy redaction &amp; AI setup</strong> <span className={styles.version}>v2.6.0</span> – Export multi-flight tracks or standalone HTML maps in Share &amp; Connect with a live 0–250 m launch-privacy preview, and copy one-click MCP setup snippets.</li>
-              <li><strong>Custom flight names everywhere</strong> <span className={styles.version}>v2.6.0</span> – Name flights in Atlas and see them across search, Player breadcrumbs, Share &amp; Connect pickers, CLI, and MCP queries.</li>
-              <li><strong>Localized offline manual</strong> <span className={styles.version}>v2.6.0</span> – Read the offline user manual in English, German, or Spanish inside the Desktop app.</li>
-              <li><strong>Zoomable timeline &amp; framing lane</strong> <span className={styles.version}>v2.4.2 · v2.5.0</span> – Zoom and pan the timeline with dynamic filmstrip stills, shot details, sharpness analysis, and a Distance from frame center lane.</li>
+              <li>
+                <strong>Generate video contact sheets</strong> <span className={styles.version}>v2.7.0</span>
+                <br />
+                Use the <Link href="/cli/#tracks-heading">CLI</Link> or <Link href="/mcp/#tools-heading">MCP server</Link> to preview a clip or time range as a grid of frames with optional timestamps.
+              </li>
+              <li>
+                <strong>Find landmark shots in Atlas</strong> <span className={styles.version}>v2.6.0</span>
+                <br />
+                Drop a pin on the map to see which passes framed a landmark and sort them by centering, smoothness, or duration.
+              </li>
             </ul>
           </div>
         </div>
