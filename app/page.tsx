@@ -51,7 +51,7 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Drone Path',
-  softwareVersion: '2.8.1',
+  softwareVersion: '3.0.0',
   applicationCategory: 'MultimediaApplication',
   operatingSystem:
     'Windows, Linux (Desktop app); Windows, Linux, macOS (CLI and MCP server)',
@@ -82,17 +82,17 @@ const softwareJsonLd = {
     'https://dronepath.dev/images/example-map-topo-hud.jpg',
   ],
   featureList: [
-    'Index DJI JPEG and DNG photos alongside MP4 videos, search by location, and export photo positions as GPX waypoints or GeoJSON and KML points',
+    'Index DJI JPEG and DNG photos alongside MP4 videos with preview thumbnails, location search, and photo track export to GPX, GeoJSON, KML, and KMZ',
     'Extract GPS telemetry from DJI videos: embedded CAM meta (DVTM) and .SRT subtitle files',
     'Frame-accurate satellite and topographic flight-path map overlay videos for DJI footage',
     'Convert DJI telemetry to GPX, KML, KMZ, GeoJSON, and per-frame JSON tracks',
-    'Three-mode Desktop workspace (Atlas, Player, and Share & Connect) with persistent Folders popover, custom flight names, and offline drive support',
+    'Three-mode Desktop workspace (Atlas, Player, and Share & Connect) with Map-First browsing, preview thumbnails, split Open/Export button, custom flight names, and offline drive support',
     'Landmark Shots camera-gaze finder in Atlas with per-pass camera view cones, Centered/Smoothest/Longest pass cards, and 250 m .SRT proximity fallback',
-    'Player with geotagged JPEG previews, Side-by-Side, PiP, and 3D maps, Save Still Frame, zoomable video timeline, and collapsible Shots & Markers and Map Studio inspectors',
+    'Player with geotagged JPEG previews, Side-by-Side, PiP, and 3D maps, Save Still Frame, zoomable video timeline, and a unified right rail for Map, Shots, and Map Studio',
     'Integrated Map Studio inside Player with reusable .dronepath.json presets, live styling, sidecar track exports, and single-clip or whole-flight batch rendering',
-    'Share & Connect multi-flight exports (GPX, GeoJSON, KML, KMZ, standalone HTML web maps) with live 0–250 m launch-privacy redaction preview and one-click Connect AI Assistants MCP setup',
+    'Share & Connect multi-flight exports (GPX, GeoJSON, KML, KMZ, standalone HTML web maps) with live map preview and one-click Connect AI Assistants MCP setup',
     '3D flight replay over satellite imagery and terrain with Overview and Follow cameras and optional OpenStreetMap buildings and trees',
-    'FFmpeg blurdetect keyframe and clip-wide sharpness scoring cached in SQLite, tiled JPEG video contact sheets, plus DaVinci Resolve CSV and Final Cut Pro FCPXML timeline marker export',
+    'Lean default archive --json output with --fields selection, interval keyframe sampling (--range), telemetry-annotated contact sheets (--telemetry), FFmpeg blurdetect sharpness scoring, and DaVinci Resolve CSV / Final Cut Pro FCPXML marker export',
     'Local Model Context Protocol (MCP) server with 15 tools so AI assistants like Claude, Cursor, and Codex can search and cull your drone footage',
   ],
   description:
@@ -225,13 +225,13 @@ export default function HomePage() {
           <div>
             <h3>Three-mode desktop workspace</h3>
             <p>
-              <strong>Atlas</strong> groups flights on a Canvas map with search, sort, availability pills, <strong>Sync with map</strong>, custom flight names, and offline drive support. Switch to <strong>Player</strong> for synchronized review and <strong>Map Studio</strong> rendering, or <strong>Share &amp; Connect</strong> for launch-redacted exports and AI assistant setup.
+              <strong>Atlas</strong> puts the map first with preview thumbnails, map-synced flight browsing (<strong>Show all</strong> turns this off), a split <strong>Open</strong>/export button, custom flight names, and offline drive support. Switch to <strong>Player</strong> for synchronized review with a unified <strong>Map</strong>, <strong>Shots</strong>, and <strong>Studio</strong> right rail, or <strong>Share &amp; Connect</strong> for multi-flight exports and AI assistant setup.
             </p>
           </div>
           <ul className="feature-list">
-            <li><strong>Landmark Shots:</strong> Click any spot on the Atlas map to drop a pin, toggle <em>Camera view cones</em>, and sort continuous passes by Centered, Smoothest, or Longest—with 250 m proximity fallback for <code>.SRT</code> clips.</li>
-            <li><strong>Filters &amp; Folders:</strong> Filter flights by duration, GPS availability, date range, tags, location, or current map bounds, and manage watched folders from the persistent <strong>Folders</strong> popover in any mode.</li>
-            <li><strong>Share &amp; Connect:</strong> Export combined GPX, GeoJSON, KML, KMZ, or standalone HTML maps with a live 0–250 m launch-privacy preview, or copy one-click MCP setup snippets for AI assistants.</li>
+            <li><strong>Landmark Shots:</strong> Click any empty spot on the Atlas map to drop a pin, toggle <em>Camera view cones</em>, and sort continuous passes by Centered, Smoothest, or Longest—with 250 m proximity fallback for <code>.SRT</code> clips.</li>
+            <li><strong>Filters &amp; Folders:</strong> Filter flights by media type, availability, duration, GPS, date range, tags, or location from one unified <strong>Filters</strong> popover, and manage watched folders from the <strong>Folders</strong> popover once added.</li>
+            <li><strong>Share &amp; Connect:</strong> Export combined GPX, GeoJSON, KML, KMZ, or standalone HTML maps with a live map preview, or copy one-click MCP setup snippets for AI assistants.</li>
           </ul>
         </div>
       </section>
@@ -242,24 +242,24 @@ export default function HomePage() {
           <div className={styles.highlights}>
             <div className={styles.featured}>
               <div>
-                <h3>Map your DJI photos <span className={styles.version}>v2.8.0</span></h3>
+                <h3>Leaner agent CLI, photo tracks &amp; refreshed workspace <span className={styles.version}>v3.0.0</span></h3>
                 <p>
-                  Index JPEG and DNG photos alongside your videos. Choose <strong>Photos</strong> in Atlas and zoom in to find a shot. Open a JPEG in Player to see the image and its GPS location side by side.
+                  Archive <code>--json</code> output is now lean by default for agentic sessions—pick extra properties with <code>--fields</code>, sample evenly spaced keyframes with <code>extract-frame --range</code>, and attach per-tile telemetry with <code>contact-sheet --telemetry</code>. Photos gain Atlas thumbnails and GPX, GeoJSON, KML, and KMZ track export, while Atlas and Player get Map-First previews, a split <strong>Open</strong>/export button, and a unified Player right rail.
                 </p>
               </div>
               <div className="card-grid-2" style={{ alignItems: 'center' }}>
                 <ExpandableScreenshot
                   frameClassName={styles.featureMedia}
-                  src="/images/app-archive-compact.jpg"
-                  alt="Atlas filtered to Photos, with three thumbnails marking capture locations on the satellite map"
-                  width={1024}
-                  height={700}
+                  src="/images/app-archive-workspace.jpg"
+                  alt="Map-First Atlas workspace showing preview thumbnails in the flight list beside a satellite map with photo thumbnails"
+                  width={1600}
+                  height={950}
                   loading="lazy"
                 />
                 <ExpandableScreenshot
                   frameClassName={styles.featureMedia}
                   src="/images/app-review-photo.jpg"
-                  alt="Player showing a JPEG of rolling hills beside the drone’s position on the map"
+                  alt="Player showing a DJI JPEG photo beside the unified Map and Telemetry right rail"
                   width={1440}
                   height={900}
                   loading="lazy"
@@ -268,14 +268,14 @@ export default function HomePage() {
             </div>
             <ul className={styles.secondary}>
               <li>
-                <strong>Generate video contact sheets</strong> <span className={styles.version}>v2.7.0</span>
+                <strong>Map your DJI photos</strong> <span className={styles.version}>v2.8.0</span>
                 <br />
-                Use the <Link href="/cli/#tracks-heading">CLI</Link> or <Link href="/mcp/#tools-heading">MCP server</Link> to preview a clip or time range as a grid of frames with optional timestamps.
+                Index JPEG and DNG photos alongside your videos, filter by <strong>Photos</strong> in Atlas, and open JPEGs beside their GPS position in Player.
               </li>
               <li>
-                <strong>Find landmark shots in Atlas</strong> <span className={styles.version}>v2.6.0</span>
+                <strong>Generate video contact sheets</strong> <span className={styles.version}>v2.7.0</span>
                 <br />
-                Drop a pin on the map to see which passes framed a landmark and sort them by centering, smoothness, or duration.
+                Use the <Link href="/cli/#tracks-heading">CLI</Link> or <Link href="/mcp/#tools-heading">MCP server</Link> to preview a clip or time range as a grid of frames with optional timestamps and telemetry.
               </li>
             </ul>
           </div>
@@ -362,7 +362,7 @@ export default function HomePage() {
               </div>
               <h3>Desktop app</h3>
               <p>
-                The Electron app for Windows and Linux pairs three modes: <strong>Atlas</strong> for browsing flights and <strong>Landmark Shots</strong>, <strong>Player</strong> for synchronized Side-by-Side, PiP, or 3D review and <strong>Map Studio</strong> rendering, and <strong>Share &amp; Connect</strong> for launch-redacted exports and AI setup.
+                The Electron app for Windows and Linux pairs three modes: <strong>Atlas</strong> for Map-First flight browsing and <strong>Landmark Shots</strong>, <strong>Player</strong> for synchronized Side-by-Side, PiP, or 3D review and <strong>Map Studio</strong> rendering, and <strong>Share &amp; Connect</strong> for combined multi-flight exports and AI setup.
               </p>
               <Link href="/desktop/" className="card-link">
                 <span>Explore desktop app</span>
@@ -455,7 +455,7 @@ export default function HomePage() {
             </li>
             <li>
               <span className="format-ext">.html</span>
-              <span>Standalone offline Leaflet archive maps with optional launch-zone redaction</span>
+              <span>Standalone offline Leaflet archive maps with interactive flight tracks and camera view cones</span>
             </li>
             <li>
               <span className="format-ext">.csv</span>

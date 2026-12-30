@@ -218,13 +218,13 @@ export default function McpPage() {
                 </tr>
                 <tr>
                   <th scope="row"><code>clip_extract_keyframes</code></th>
-                  <td>Extract JPEG keyframes, telemetry snapshots, and optional sharpness scores</td>
-                  <td><code>videoPath</code>, <code>at</code> (string or array), <code>maxWidth?</code>, <code>outDir?</code>, <code>sharpness?</code></td>
+                  <td>Extract JPEG keyframes by timestamp/frame or interval range, with telemetry snapshots and optional sharpness scores</td>
+                  <td><code>videoPath</code>, <code>at?</code> (string or array) or <code>range?</code>, <code>maxWidth?</code>, <code>outDir?</code>, <code>sharpness?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>clip_extract_contact_sheet</code></th>
-                  <td>Generate a tiled JPEG contact sheet with optional timestamp labels and per-tile metadata</td>
-                  <td><code>videoPath</code>, <code>fromSec?</code>, <code>toSec?</code>, <code>cols?</code>, <code>rows?</code>, <code>tileWidth?</code>, <code>timestamps?</code>, <code>outPath?</code></td>
+                  <td>Generate a tiled JPEG contact sheet with optional timestamp labels, per-tile metadata, and optional telemetry</td>
+                  <td><code>videoPath</code>, <code>fromSec?</code>, <code>toSec?</code>, <code>cols?</code>, <code>rows?</code>, <code>tileWidth?</code>, <code>timestamps?</code>, <code>includeTelemetry?</code>, <code>outPath?</code></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>export_markers</code></th>

@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = createPageMetadata({
   absoluteTitle: 'Free DJI Flight Replay & Map Overlay App | Drone Path',
   description:
-    'Free Windows and Linux app for DJI footage: replay video beside a 2D/3D flight map, render flight-path overlays, find landmark shots, and hide home points.',
+    'Free Windows and Linux app for DJI footage: replay video beside a 2D/3D flight map, render flight-path overlays, find landmark shots, and export combined tracks.',
   path: '/desktop/',
   image: {
     url: '/images/app-archive-workspace.jpg',
@@ -77,7 +77,7 @@ export default function DesktopPage() {
               Free DJI flight archive &amp; synchronized telemetry overlay app.
             </h1>
             <p className="hero-lead">
-              Drone Path is a free, open-source desktop app for Windows and Linux built around three modes: <strong>Atlas</strong> to browse flights and find <strong>Landmark Shots</strong>, <strong>Player</strong> to scrub beside a synchronized 2D or 3D map and render overlays in <strong>Map Studio</strong>, and <strong>Share &amp; Connect</strong> to export privacy-redacted tracks or wire up AI assistants.
+              Drone Path is a free, open-source desktop app for Windows and Linux built around three modes: <strong>Atlas</strong> to browse flights and find <strong>Landmark Shots</strong>, <strong>Player</strong> to scrub beside a synchronized 2D or 3D map and render overlays in <strong>Map Studio</strong>, and <strong>Share &amp; Connect</strong> to export combined tracks or wire up AI assistants.
             </p>
             <div className="cta-row">
               <a
@@ -111,10 +111,10 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="archive-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Atlas · Photo support in v2.8.0</p>
+            <p className="section-kicker">Atlas · Map-first refresh in v3.0.0</p>
             <h2 id="archive-heading">Find photos and videos on the map</h2>
             <p>
-              Add footage from local folders and external drives via the persistent <strong>Folders</strong> popover. Name flights, filter by tags or map bounds, or drop a pin to find every pass that framed a landmark.
+              Add footage from local folders and external drives, then manage watched folders from the <strong>Folders</strong> popover in the top bar. Preview flights by thumbnail, filter from one unified popover, or click any empty spot on the map to find every pass that framed a landmark.
             </p>
           </div>
 
@@ -122,23 +122,23 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-photo.jpg"
-                alt="Player showing a JPEG of rolling hills beside the drone’s position on the map"
+                alt="Player showing a JPEG of rolling hills beside the unified Map and Telemetry right rail"
                 width={1440}
                 height={900}
                 loading="lazy"
               />
               <figcaption className="media-caption">
-                A photo pin marks the drone’s position, not the subject.
+                A photo pin marks the drone’s position, not the subject. Switch to the <strong>Telemetry</strong> tab to inspect camera metadata or export the photo’s track.
               </figcaption>
             </figure>
 
             <div className="split-copy">
-              <h3>Browse photos from a flight</h3>
+              <h3>Browse photos and export photo tracks</h3>
               <p>
-                Add a folder of DJI JPEGs, DNGs, and MP4s. Choose <strong>Photos</strong> in Atlas and zoom in to see individual thumbnails. Open a JPEG in <strong>Player</strong> to see the full image. Atlas indexes DNG metadata, but Player needs a JPEG to display the photo.
+                Add a folder of DJI JPEGs, DNGs, and MP4s. Browse photos by thumbnail in the Atlas flight list, filter by <strong>Photos</strong> in the <strong>Filters</strong> popover, and zoom in to see individual thumbnails on the map. Open a JPEG in <strong>Player</strong> to inspect the full image beside its <strong>Map</strong> and <strong>Telemetry</strong> tabs (preserving gimbal roll, ISO, and shutter time). Atlas indexes DNG metadata, while Player needs a JPEG to display the image.
               </p>
               <p>
-                Export photo locations as GPX waypoints or GeoJSON and KML points. If a flight contains just one photo, launch redaction removes its only point.
+                Export a photo&apos;s position, altitude, and gimbal angles directly from Player as GPX, GeoJSON, KML, or KMZ, or export photo locations across your archive from <strong>Share &amp; Connect</strong>. Photos taken without a GPS lock are indexed cleanly as <code>no-gps</code> instead of appearing at <code>0, 0</code>.
               </p>
             </div>
           </div>
@@ -152,21 +152,21 @@ export default function DesktopPage() {
                 height={950}
               />
               <figcaption className="media-caption">
-                <strong>Landmark Shots (v2.6.0):</strong> Click any spot on the Atlas map to drop a pin, toggle <strong>Camera view cones</strong>, and browse keyframe pass cards sorted by <strong>Centered</strong>, <strong>Smoothest</strong>, or <strong>Longest</strong>.
+                <strong>Landmark Shots:</strong> Click any empty spot on the Atlas map to drop a pin, toggle <strong>Camera view cones</strong>, and browse keyframe pass cards sorted by <strong>Centered</strong>, <strong>Smoothest</strong>, or <strong>Longest</strong>.
               </figcaption>
             </figure>
 
             <div className="split-copy">
-              <h3>Landmark Shots, custom flight names &amp; Atlas filters</h3>
+              <h3>Map-first Atlas, Landmark Shots &amp; unified filters</h3>
               <p>
-                Browse grouped flights on a Canvas map with Satellite or Topographic tiles. A non-blocking indexing strip tracks OK, No GPS, and Error counts with expandable warnings while you keep browsing.
+                Atlas keeps the flight list synced to the current map view by default (<strong>Show all</strong> turns this off) and shows preview thumbnails right in the list plus a collapsible preview above the map readout. Drag the divider to resize the list.
               </p>
               <ul className="feature-list">
-                <li><strong>Landmark Shots (v2.6.0):</strong> Switch to the <strong>Landmark Shots</strong> rail and click any point on the map (or aim the center reticle with arrow keys and press Enter) to drop a pin, toggle per-pass <strong>Camera view cones</strong>, and browse keyframe pass cards sorted by <strong>Centered</strong>, <strong>Smoothest</strong>, or <strong>Longest</strong>—with offline placeholders and 250 m proximity fallback for <code>.SRT</code> clips.</li>
-                <li><strong>Custom flight names (v2.6.0):</strong> Name flights directly in Atlas and see those names across search, map readouts, Player breadcrumbs, Share &amp; Connect pickers, CLI, and MCP queries.</li>
-                <li><strong>Atlas toolbar &amp; filters (v2.6.0):</strong> Search by filename, flight name, or tag with autocomplete, switch <strong>All</strong> / <strong>Online</strong> / <strong>Offline</strong> availability pills, toggle <strong>Sync with map</strong>, or open the floating <strong>Filters</strong> popover for duration, date range, GPS, and location filters.</li>
-                <li><strong>Recording tags &amp; hover previews:</strong> Tag recordings with autocomplete, click tag chips to require multiple tags, and hover or focus a flight row to preview eight stills.</li>
-                <li><strong>Offline drives &amp; quick export:</strong> Disconnected clips stay searchable as <strong>Offline</strong> dashed tracks. Select a flight on the map to open its <strong>Export</strong> menu for a single track or map video, or switch to <a href="#share-connect-heading">Share &amp; Connect</a> for multi-flight exports.</li>
+                <li><strong>Landmark Shots:</strong> Click any empty spot on the map (or aim the center reticle with arrow keys and press Enter) to open <strong>Landmark Shots</strong>, toggle per-pass <strong>Camera view cones</strong>, and browse keyframe pass cards sorted by <strong>Centered</strong>, <strong>Smoothest</strong>, or <strong>Longest</strong>—with offline placeholders and 250 m proximity fallback for <code>.SRT</code> clips.</li>
+                <li><strong>Custom flight names:</strong> Name flights directly in Atlas and see those names across search, map readouts, Player breadcrumbs, Share &amp; Connect pickers, CLI, and MCP queries.</li>
+                <li><strong>Unified Filters popover:</strong> Search by filename, flight name, or tag with autocomplete, and open the <strong>Filters</strong> popover for media type (<strong>All</strong> / <strong>Videos</strong> / <strong>Photos</strong>), availability (<strong>All</strong> / <strong>Online</strong> / <strong>Offline</strong>), duration, date range, GPS, and location filters.</li>
+                <li><strong>Recording tags &amp; preview thumbnails:</strong> Tag recordings with autocomplete, click tag chips to require multiple tags, and click any thumbnail to open the recording.</li>
+                <li><strong>Offline drives &amp; split Open/Export button:</strong> Disconnected clips stay searchable as <strong>Offline</strong> dashed tracks. Select a flight on the map to use the split <strong>Open</strong> button to open it in Player or export a track/map video, or switch to <a href="#share-connect-heading">Share &amp; Connect</a> for multi-flight exports.</li>
               </ul>
               <p>
                 The same local SQLite archive also powers the <Link href="/cli/">CLI</Link> and{' '}
@@ -180,10 +180,10 @@ export default function DesktopPage() {
       <section className="section" aria-labelledby="review-views-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Player workspace · Redesigned in v2.6.0</p>
+            <p className="section-kicker">Player workspace · Unified right rail in v3.0.0</p>
             <h2 id="review-views-heading">Review footage beside a 2D or 3D flight map</h2>
             <p>
-              Open a video from Atlas (or press <kbd>Ctrl+O</kbd>) to enter <strong>Player</strong> with a flight clip switcher breadcrumb, responsive layouts, offline metadata mode for disconnected drives, and collapsible <strong>Shots</strong> and <strong>Map Studio</strong> inspectors.
+              Open a recording from Atlas (or press <kbd>Ctrl+O</kbd>) to enter <strong>Player</strong> with a flight clip switcher breadcrumb, responsive map layouts, playback controls directly below the video, and a unified right rail gathering <strong>Map</strong>, <strong>Shots</strong>, and <strong>Studio</strong> (or <strong>Map</strong> and <strong>Telemetry</strong> for photos).
             </p>
           </div>
 
@@ -191,25 +191,25 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-review-split.jpg"
-                alt="Drone Path Player in Side-by-Side layout showing footage next to a synchronized 2D flight map, with filmstrip stills, labeled shot segments, and altitude, speed, and sharpness lanes below"
+                alt="Drone Path Player in Side-by-Side layout showing footage next to the unified Map, Shots, and Studio right rail, with filmstrip stills, labeled shot segments, and altitude, speed, and sharpness lanes below"
                 width={1440}
                 height={900}
               />
               <figcaption className="media-caption">
-                <strong>Player Side-by-Side (v2.6.0):</strong> Video preview and resizable flight map above the unified timeline with filmstrip stills, consistent motion icons, telemetry curves, and opt-in sharpness analysis.
+                <strong>Player Side-by-Side:</strong> Video preview and resizable right rail (<strong>Map</strong>, <strong>Shots</strong>, <strong>Studio</strong>) above the unified timeline with filmstrip stills, consistent motion icons, telemetry curves, and opt-in sharpness analysis.
               </figcaption>
             </figure>
 
             <div className="split-copy">
-              <h3>Side-by-side footage, unified timeline &amp; Shots inspector</h3>
+              <h3>Side-by-side footage, unified timeline &amp; Shots tab</h3>
               <p>
-                Switch clips within a flight from the Player breadcrumb, capture frames with <strong>Save Still Frame</strong>, or expand <strong>Shots</strong> to export DaVinci Resolve CSV, Final Cut Pro FCPXML, and telemetry JSON.
+                Switch clips within a flight from the Player breadcrumb, capture frames with <strong>Save Still Frame</strong>, or switch to the <strong>Shots</strong> tab in the right rail to export DaVinci Resolve CSV, Final Cut Pro FCPXML, and telemetry JSON.
               </p>
               <ul className="feature-list">
                 <li><strong>Zoomable unified timeline:</strong> Zoom and pan with dynamic filmstrip stills, consistent motion icons, hover/focus shot details, opt-in <strong>Analyze Sharpness</strong>, and a <strong>Distance from frame center</strong> lane when opened from <strong>Landmark Shots</strong>.</li>
-                <li><strong>Click to seek:</strong> Hover the flight path on the 2D map to preview the playback time at the nearest point, then click to jump there.</li>
+                <li><strong>On-map controls &amp; click to seek:</strong> Switch <strong>2D</strong>/<strong>3D</strong>, toggle <strong>Camera view</strong>, and step zoom directly on the map. Hover the 2D flight path to preview playback time and click to jump there.</li>
                 <li><strong>Camera view:</strong> Turn on <strong>Camera view</strong> on the Player map to draw the estimated camera footprint and sightline in Side-by-Side and PiP layouts, with a direction cue in 3D.</li>
-                <li><strong>Live telemetry placement:</strong> In the <strong>View</strong> menu, place live Speed and Altitude readouts below the map toolbar, on the map, or on the footage.</li>
+                <li><strong>Live telemetry placement:</strong> In the <strong>View</strong> menu, place live Speed and Altitude readouts on the map, on the footage, or hide them.</li>
               </ul>
             </div>
           </div>
@@ -218,7 +218,7 @@ export default function DesktopPage() {
             <div className="split-copy">
               <h3>Full-frame footage with Picture-in-Picture or Hidden map</h3>
               <p>
-                Use the Player layout picker, press <kbd>M</kbd> to cycle <strong>Side-by-Side → PiP → Hidden</strong>, or press <kbd>P</kbd> to jump straight to Picture-in-Picture. The map stays in sync as you play or scrub.
+                Use the layout button in the right-rail header (or <strong>View → Map layout</strong>), press <kbd>M</kbd> to cycle <strong>Side-by-Side → PiP → Hidden</strong>, or press <kbd>P</kbd> to jump straight to Picture-in-Picture. The map stays in sync as you play or scrub.
               </p>
               <p>
                 Drag the PiP overlay by its handle to move it, resize it from any edge or corner, and click the reset button to restore its default position and size.
@@ -296,10 +296,10 @@ export default function DesktopPage() {
       <section className="section section-alt" aria-labelledby="appearance-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Map Studio · New in v2.6.0</p>
+            <p className="section-kicker">Map Studio</p>
             <h2 id="appearance-heading">Style the live map and batch-render overlays inside Player</h2>
             <p>
-              Open the docked <strong>Map Studio</strong> inspector right beside your synchronized footage. Save reusable <span className="inline-code">.dronepath.json</span> presets, tweak basemaps and HUD chips live, and render one clip or a whole flight without leaving Player.
+              Switch to the <strong>Studio</strong> tab in Player&apos;s right rail right beside your synchronized footage. Save reusable <span className="inline-code">.dronepath.json</span> presets, tweak basemaps and HUD chips live, and render one clip or a whole flight without leaving Player.
             </p>
           </div>
 
@@ -334,10 +334,10 @@ export default function DesktopPage() {
       <section className="section" aria-labelledby="share-connect-heading">
         <div className="container">
           <div className="section-header">
-            <p className="section-kicker">Share &amp; Connect · New in v2.6.0</p>
-            <h2 id="share-connect-heading">Hide your launch location and connect AI assistants</h2>
+            <p className="section-kicker">Share &amp; Connect</p>
+            <h2 id="share-connect-heading">Export combined tracks and connect AI assistants</h2>
             <p>
-              Switch to <strong>Share &amp; Connect</strong> in the top bar to export multi-flight tracks or standalone HTML maps with a live launch-privacy preview, or configure local MCP access for AI assistants.
+              Switch to <strong>Share &amp; Connect</strong> in the top bar to export multi-flight tracks or standalone HTML maps with a live map preview, or configure local MCP access for AI assistants.
             </p>
           </div>
 
@@ -345,20 +345,20 @@ export default function DesktopPage() {
             <figure className="media-figure">
               <ExpandableScreenshot
                 src="/images/app-share-connect.jpg"
-                alt="Share and Connect workspace showing a live 50 m takeoff and landing privacy preview over satellite imagery beside GPX, GeoJSON, KML, KMZ, and standalone HTML web map export controls"
+                alt="Share and Connect workspace showing a live satellite map preview of all flights beside GPX, GeoJSON, KML, KMZ, and standalone HTML web map export controls"
                 width={1600}
                 height={950}
               />
               <figcaption className="media-caption">
-                <strong>Share &amp; Connect (v2.6.0):</strong> Preview the 0–250 m launch-privacy redaction zone live on the map (50 m recommended) before exporting GPX, GeoJSON, KML, KMZ, or a standalone HTML web map.
+                <strong>Share &amp; Connect:</strong> Preview your selected flights live on the map before exporting combined GPX, GeoJSON, KML, KMZ, or a standalone HTML web map with optional camera view cones.
               </figcaption>
             </figure>
 
             <div className="split-copy">
-              <h3>Privacy-first multi-flight exports &amp; one-click MCP setup</h3>
+              <h3>Multi-flight exports &amp; one-click MCP setup</h3>
               <ul className="feature-list">
-                <li><strong>Flexible export scopes:</strong> Export <strong>All flights</strong>, the <strong>Current Atlas filter</strong>, <strong>By tag</strong>, or <strong>Selected flights</strong> to GPX, GeoJSON, KML, KMZ, or a standalone interactive HTML map (with an offline-only option).</li>
-                <li><strong>Live launch-privacy preview:</strong> Drag the <strong>Hide Takeoff &amp; Landing Zones</strong> slider from 0 m to 250 m (50 m recommended) to see exactly what is redacted before writing a file, with an inline warning if all points would be removed and automatic camera-cone disabling while redaction is active. Your local library stays untouched.</li>
+                <li><strong>Flexible export scopes:</strong> Export <strong>All flights</strong>, the <strong>Current Atlas filter</strong>, <strong>By tag</strong>, or <strong>Selected flights</strong> to GPX, GeoJSON, KML, KMZ, or a standalone interactive HTML map (with <strong>Offline-only</strong> and <strong>Camera view cones</strong> options).</li>
+                <li><strong>Full flight tracks:</strong> Exports always include the full track, including takeoff and landing points, so review files before sharing them publicly.</li>
                 <li><strong>Connect AI Assistants:</strong> Manage persistent <strong>Allowed Folders</strong> with built-in safety guardrails and copy ready-to-paste JSON Config or Codex setup snippets backed by the bundled offline MCP launcher, plus example prompts.</li>
               </ul>
               <p>
