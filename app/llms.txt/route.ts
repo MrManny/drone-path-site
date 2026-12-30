@@ -6,15 +6,15 @@ const LLMS_TXT = `# Drone Path
 
 Drone Path reads embedded DJI CAM meta (DVTM protobuf) from MP4 recordings or telemetry from a matching \`.SRT\` file. It uses recorded telemetry timestamps and leaves gaps in the flight path where telemetry is missing. Every exported map video matches the source recording's exact frame count and frame rate.
 
-- **Latest highlighted release:** [v2.8.0](https://github.com/MrManny/drone-path/releases/tag/v2.8.0) — Index DJI JPEG and DNG photos alongside MP4 videos, find them on the map, preview JPEGs in Player, and export photo locations as GPX waypoints or GeoJSON and KML points.
+- **Latest highlighted release:** [v3.0.0](https://github.com/MrManny/drone-path/releases/tag/v3.0.0) — Lean default archive \`--json\` output (\`--fields\`), interval keyframe extraction (\`extract-frame --range\`), telemetry-annotated contact sheets (\`contact-sheet --telemetry\`), photo thumbnails and GPX/GeoJSON/KML/KMZ photo track exports, plus Map-First Atlas and unified Player right-rail refresh.
 - **Quick start (CLI):** \`npx drone-path "my-flight.mp4"\`
 - **Quick start (MCP):** \`npx drone-path mcp --allow-root /path/to/footage\`
 
 ## Site Pages
 
 - [Overview](https://dronepath.dev/): Project overview, Desktop Archive spotlight, DJI telemetry extraction (DVTM and \`.SRT\`), map rendering styles, supported export formats, and release highlights.
-- [Desktop app](https://dronepath.dev/desktop/): Electron app for Windows (NSIS / portable) and Linux (AppImage) featuring **Atlas** (persistent Folders popover, multi-flight map, Landmark Shots with camera view cones, custom flight names, filters), **Player** (Side-by-Side/PiP/3D playback, JPEG previews, Save Still Frame, Shots & Markers, docked Map Studio with presets and batch rendering), and **Share & Connect** (multi-flight exports with live 0–250 m launch-privacy preview and Connect AI Assistants MCP setup).
-- [CLI & spatial archive](https://dronepath.dev/cli/): Command-line reference for Windows, Linux, and macOS (Node.js 24 or 26) covering batch map rendering, track exports, keyframe extraction with \`--sharpness\`, tiled JPEG contact sheets, clip-wide sharpness timelines, and the \`node:sqlite\` spatial archive.
+- [Desktop app](https://dronepath.dev/desktop/): Electron app for Windows (NSIS / portable) and Linux (AppImage) featuring **Atlas** (Map-First browsing with preview thumbnails, unified Filters popover, split Open/Export button, Landmark Shots with camera view cones, custom flight names), **Player** (Side-by-Side/PiP/3D playback, JPEG previews with photo track export, Save Still Frame, unified Map/Shots/Studio right rail), and **Share & Connect** (multi-flight exports with live map preview and Connect AI Assistants MCP setup).
+- [CLI & spatial archive](https://dronepath.dev/cli/): Command-line reference for Windows, Linux, and macOS (Node.js 24 or 26) covering batch map rendering, track exports (including photo GPX/GeoJSON/KML/KMZ), lean default archive \`--json\` output (\`--fields\`), keyframe extraction (\`--at\`, \`--range\`, \`--sharpness\`), tiled JPEG contact sheets (\`--telemetry\`), clip-wide sharpness timelines, and the \`node:sqlite\` spatial archive.
 - [MCP server](https://dronepath.dev/mcp/): Root-confined stdio JSON-RPC 2.0 Model Context Protocol server exposing 15 structured tools for AI agents (Claude Desktop, Cursor, and other MCP hosts).
 - [News](https://dronepath.dev/news/): Drone Path release highlights and development notes.
 - [Examples](https://dronepath.dev/examples/): Real-world Drone Path reports documenting workflows.

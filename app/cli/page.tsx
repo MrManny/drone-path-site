@@ -63,22 +63,34 @@ const keyframeExample: TerminalExample[] = [
     result: 'Extracted 2 JPEGs with telemetry snapshots and sharpness scores',
   },
   {
-    note: 'Generate a tiled JPEG contact sheet with burned-in timestamps',
-    command: 'drone-path contact-sheet "flight.mp4" --cols 4 --rows 3 --tile-width 480 --json',
+    note: 'Sample evenly spaced frames across a time range',
+    command: 'drone-path extract-frame "flight.mp4" --range 10-20@2 --max-width 640 --json',
+    processing: 'Extracting frames from 10 s to 20 s every 2 s…',
+    result: 'Extracted 6 JPEGs with telemetry snapshots',
+  },
+  {
+    note: 'Generate a tiled JPEG contact sheet with burned-in timestamps and per-tile telemetry',
+    command: 'drone-path contact-sheet "flight.mp4" --cols 4 --rows 3 --tile-width 480 --telemetry --json',
     processing: 'Sampling 12 evenly spaced tiles in one FFmpeg pass…',
-    result: 'Wrote flight_sheet.jpg (1920x810, 4x3)',
+    result: 'Wrote flight_sheet.jpg (1920x810, 4x3) with per-tile telemetry',
   },
 ];
 
 const archiveExamples: TerminalExample[] = [
   {
-    note: 'Index footage recursively, skipping unchanged files and *_map.mp4 outputs',
+    note: 'Index footage recursively (lean --json output by default for agentic sessions)',
     command: 'drone-path archive scan /path/to/footage --recurse --json',
     processing: 'Reading telemetry from new and changed clips…',
     result: 'Archive index updated',
   },
   {
-    note: 'Export photo locations as GPX waypoints',
+    note: 'Pick extra JSON fields with --fields (or --fields all for full records)',
+    command: 'drone-path archive list --fields path,tags,video.fps --json',
+    processing: 'Reading selected fields from the archive…',
+    result: 'Returned lean JSON clip list',
+  },
+  {
+    note: 'Export photo positions, altitude, and gimbal data as GPX, GeoJSON, KML, or KMZ',
     command: 'drone-path archive export-tracks photos.gpx --media-type photo',
     processing: 'Reading geotagged photos from the archive…',
     result: 'Wrote photos.gpx',
@@ -126,15 +138,15 @@ const archiveExamples: TerminalExample[] = [
     result: 'Wrote shots.csv',
   },
   {
-    note: 'Export a standalone map with camera gaze and launch redaction',
-    command: 'drone-path archive export-map flights.html --include-gaze --redact-launch 150',
-    processing: 'Building map and redacting launch zones…',
+    note: 'Export a standalone interactive HTML map with camera gaze footprints',
+    command: 'drone-path archive export-map flights.html --include-gaze',
+    processing: 'Building standalone flight map…',
     result: 'Wrote flights.html',
   },
   {
-    note: 'Export combined tracks with launch redaction',
-    command: 'drone-path archive export-tracks flights.gpx --redact-launch 150',
-    processing: 'Combining tracks and redacting launch zones…',
+    note: 'Export combined flight tracks (GPX, GeoJSON, KML, or KMZ)',
+    command: 'drone-path archive export-tracks flights.gpx',
+    processing: 'Combining full flight tracks…',
     result: 'Wrote flights.gpx',
   },
 ];
@@ -358,7 +370,7 @@ export default function CliPage() {
             <div className="card">
               <h3>Extract keyframes, contact sheets &amp; sharpness</h3>
               <p>
-                Extract JPEGs at an exact time in seconds (<span className="inline-code">2.5</span>) or by a zero-based frame number (<span className="inline-code">f90</span>) with <span className="inline-code">extract-frame</span>—seeking directly without decoding earlier GOPs and optionally scoring luminance sharpness (<span className="inline-code">--sharpness</span>). Or run <span className="inline-code">contact-sheet</span> to tile evenly spaced frames across a clip or time range (<span className="inline-code">--from</span>/<span className="inline-code">--to</span>, <span className="inline-code">--cols</span>/<span className="inline-code">--rows</span>, <span className="inline-code">--tile-width</span>) with optional timestamps.
+                Extract JPEGs at exact times (<span className="inline-code">--at 2.5,f90</span>) or uniform intervals (<span className="inline-code">--range 10-20@2</span>) with <span className="inline-code">extract-frame</span>—seeking directly without decoding earlier GOPs and optionally scoring luminance sharpness (<span className="inline-code">--sharpness</span>). Or run <span className="inline-code">contact-sheet</span> to tile evenly spaced frames across a clip or time range (<span className="inline-code">--from</span>/<span className="inline-code">--to</span>, <span className="inline-code">--cols</span>/<span className="inline-code">--rows</span>, <span className="inline-code">--tile-width</span>) with optional timestamps and per-tile telemetry (<span className="inline-code">--telemetry --json</span>).
               </p>
               <TerminalDemo label="Extract keyframes and contact sheet examples" examples={keyframeExample} />
             </div>
@@ -372,7 +384,7 @@ export default function CliPage() {
             <p className="section-kicker">Footage library</p>
             <h2 id="archive-heading">Organize and search your drone footage by location</h2>
             <p>
-              <span className="inline-code">drone-path archive</span> indexes MP4 videos and DJI photos (JPEG and DNG) in a local SQLite database. Search by location even when the drive is offline. Use <span className="inline-code">--media-type photo</span> to find just photos or export their locations as GPX waypoints or GeoJSON and KML points.
+              <span className="inline-code">drone-path archive</span> indexes MP4 videos and DJI photos (JPEG and DNG) in a local SQLite database. Search by location even when the drive is offline. Use <span className="inline-code">--media-type photo</span> to find photos or export their positions, altitude, and gimbal data to GPX, GeoJSON, KML, or KMZ; photos taken without a GPS lock are indexed cleanly as <span className="inline-code">no-gps</span>.
             </p>
           </div>
 
@@ -396,9 +408,9 @@ export default function CliPage() {
             </article>
 
             <article>
-              <h3>NLE markers &amp; privacy redaction</h3>
+              <h3>Lean JSON for agents &amp; NLE markers</h3>
               <p>
-                Export shot segments as DaVinci Resolve CSV (<span className="inline-code">.csv</span>) or Final Cut Pro XML 1.10 (<span className="inline-code">.fcpxml</span>) markers, or strip launch/landing geometry from shared maps with <span className="inline-code">--redact-launch &lt;m&gt;</span>.
+                <span className="inline-code">archive scan</span>, <span className="inline-code">list</span>, <span className="inline-code">near</span>, and <span className="inline-code">shots-at</span> emit lean <span className="inline-code">--json</span> records by default to save context in agentic sessions; pass <span className="inline-code">--fields &lt;list&gt;</span> or <span className="inline-code">--fields all</span> when you need extra properties. Export shot segments as DaVinci Resolve CSV (<span className="inline-code">.csv</span>) or Final Cut Pro XML 1.10 (<span className="inline-code">.fcpxml</span>) markers.
               </p>
             </article>
           </div>
